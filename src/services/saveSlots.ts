@@ -38,7 +38,7 @@ import {
   GameSaveData,
   SaveManager,
 } from '../renderCommon/game/saveManager';
-import { WORLD_CONFIG } from '../renderCommon/game/data/worldConfig';
+import { WORLD_CONFIG, createRandomWorldSeeds } from '../renderCommon/game/data/worldConfig';
 import { Player } from '../renderCommon/game/player';
 import { walletToCopper } from '../renderCommon/game/data/economy';
 import { WellDungeonManager, getWellInMacroCell } from '../renderCommon/world/wellDungeon';
@@ -433,8 +433,8 @@ export async function createCharacterInSlot(
 
   SaveManager.setActiveStorageKey(storageKey);
 
-  // Patch 5.1 Etapa E.4: O jogo inicia no novo formato lateral (2.5D dentro de O Poço Ancestral - Andar 1)
-  const lateralSeeds = { ...WORLD_CONFIG.defaultSeeds };
+  // Patch 5.1 Etapa E.4 + Fase 5: Cada Novo Jogo gera seeds aleatórias únicas via Date.now() + Math.random()
+  const lateralSeeds = createRandomWorldSeeds();
   const tempWellDungeon = new WellDungeonManager(lateralSeeds);
   const starterWell = getWellInMacroCell(0, 0, lateralSeeds.seed_bioma);
   tempWellDungeon.buildDescentStairs(starterWell.id, 0);
@@ -651,7 +651,7 @@ export function activateSaveSlot(
   SaveManager.setActiveStorageKey(storageKey);
 
   if (typeof localStorage !== 'undefined' && !hasLocalSave && !slot.isEmpty) {
-    const lateralSeeds = { ...WORLD_CONFIG.defaultSeeds };
+    const lateralSeeds = createRandomWorldSeeds();
     const tempWellDungeon = new WellDungeonManager(lateralSeeds);
     const starterWell = getWellInMacroCell(0, 0, lateralSeeds.seed_bioma);
     tempWellDungeon.buildDescentStairs(starterWell.id, 0);

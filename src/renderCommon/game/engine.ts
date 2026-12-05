@@ -13,7 +13,13 @@ import { GameRenderer } from '../../render2d';
 import { createRenderer25DOrFallback } from '../../render25d';
 import { IRenderer, RenderMode, getStoredRenderMode } from '../renderConfig';
 import { SaveManager, GameSaveData } from './saveManager';
-import { WORLD_CONFIG, TileType, TILE_DEFINITIONS } from './data/worldConfig';
+import {
+  WORLD_CONFIG,
+  TileType,
+  TILE_DEFINITIONS,
+  createRandomWorldSeeds,
+} from './data/worldConfig';
+import { GameRegistry } from './data/customRegistry';
 import { Z_LAYER_INFO, getZLayerName, LOCAL_Z_MIN, LOCAL_Z_MAX } from '../world/data/wfcRules';
 import { MobManager } from './mobs';
 import { CombatManager } from './combat';
@@ -455,7 +461,9 @@ export class GameEngine {
       this.worldTimeSec = this.totalTimeSec % WORLD_CONFIG.cycleDurationSec;
       this.lastNotifiedDay = Math.floor(this.totalTimeSec / WORLD_CONFIG.cycleDurationSec) + 1;
     } else {
-      this.world = new WorldManager();
+      const freshSeeds = createRandomWorldSeeds();
+      GameRegistry.worldSeeds = { ...freshSeeds };
+      this.world = new WorldManager(freshSeeds);
       this.player = new Player({ tileX: 50, tileY: 51, facing: 'right' });
       this.initLateralStartState();
       this.totalTimeSec = 60;
@@ -5384,16 +5392,8 @@ export class GameEngine {
   public resetWorld(_archiveLegacy: boolean = false): void {
     SaveManager.clearOutdatedSave(false);
     SaveManager.clear();
-    const freshSeeds = {
-      seed_montanha: Math.floor(Math.random() * 1000000),
-      seed_rio: Math.floor(Math.random() * 1000000),
-      seed_floresta: Math.floor(Math.random() * 1000000),
-      seed_bioma: Math.floor(Math.random() * 1000000),
-      seed_recursos: Math.floor(Math.random() * 1000000),
-      seed_mobs: Math.floor(Math.random() * 1000000),
-      seed_estruturas: Math.floor(Math.random() * 1000000),
-      seed_cidade: Math.floor(Math.random() * 1000000),
-    };
+    const freshSeeds = createRandomWorldSeeds();
+    GameRegistry.worldSeeds = { ...freshSeeds };
     this.world = new WorldManager(freshSeeds);
     this.player = new Player({ tileX: 50, tileY: 51, facing: 'right' });
     this.totalTimeSec = 60;

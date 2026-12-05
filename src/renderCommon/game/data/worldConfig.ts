@@ -17,6 +17,28 @@ export interface WorldSeeds {
   seed_cidade: number;
 }
 
+/**
+ * Gera um conjunto único de 8 seeds aleatórias usando Date.now() + Math.random().
+ * Usado em toda inicialização de Novo Jogo para garantir um mundo diferente a cada partida.
+ */
+export function createRandomWorldSeeds(): WorldSeeds {
+  const timeSalt = Date.now() & 0x7fffffff;
+  const roll = (salt: number): number =>
+    (((timeSalt ^ Math.floor(Math.random() * 0x7fffffff) ^ Math.imul(salt, 2654435761)) >>> 0) %
+      99_999_999) +
+    1;
+  return {
+    seed_bioma: roll(1),
+    seed_floresta: roll(2),
+    seed_montanha: roll(3),
+    seed_rio: roll(4),
+    seed_recursos: roll(5),
+    seed_mobs: roll(6),
+    seed_estruturas: roll(7),
+    seed_cidade: roll(8),
+  };
+}
+
 export interface DayNightPeriod {
   id: 'morning' | 'afternoon' | 'evening' | 'dawn';
   name: 'Manhã' | 'Tarde' | 'Noite' | 'Madrugada';

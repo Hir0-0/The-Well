@@ -11,6 +11,7 @@ import * as THREE from 'three';
 import { SpriteManager } from '../renderCommon/game/sprites';
 import { Model3DManager } from '../renderCommon/game/models3d';
 import { GameRegistry } from '../renderCommon/game/data/customRegistry';
+import { MOBS } from '../renderCommon/game/data/mobData';
 import type { Player, Direction } from '../renderCommon/game/player';
 import type { MobInstance } from '../renderCommon/game/mobs';
 import type { MerchantNPC } from '../renderCommon/game/npcManager';
@@ -61,12 +62,13 @@ export function resolvePlayerDir8(player: Player, targetMob?: MobInstance | null
 
 export function resolveMobDir8(mob: MobInstance, player: Player): Dir8 {
   if (mob.isMoving) {
-    return vectorToDir8(mob.targetTileX - mob.startTileX, mob.targetTileY - mob.startTileY, 'down');
+    return vectorToDir8(mob.targetTileX - mob.startTileX, mob.targetTileY - mob.startTileY, 'right');
   }
   if (mob.isAggro) {
-    return vectorToDir8(player.renderX - mob.renderX, player.renderY - mob.renderY, 'down');
+    return vectorToDir8(player.renderX - mob.renderX, player.renderY - mob.renderY, 'right');
   }
-  return ((Math.abs(mob.tileX * 3 + mob.tileY * 5) % 8) as Dir8);
+  // Direção determinística (Leste = 2) para evitar variação visual aleatória entre mobs do mesmo tipo
+  return 2;
 }
 
 export function resolveNpcDir8(
@@ -103,6 +105,7 @@ export function applySpriteFrame(
 ) {
   if (slotTex.source !== atlasTex.source) {
     slotTex.source = atlasTex.source;
+    slotTex.source.needsUpdate = true;
     slotTex.needsUpdate = true;
   }
   const safeCols = Math.max(1, cols);
@@ -135,6 +138,7 @@ interface HumanoidStyle {
 export class BillboardSpriteBank25D {
   private readonly atlasCache: Map<string, THREE.CanvasTexture> = new Map();
   private readonly customTextureCache: Map<string, { dataUrl: string; tex: THREE.Texture }> = new Map();
+  private readonly emptyTex: THREE.CanvasTexture;
 
   private readonly lootBagTex: THREE.CanvasTexture;
   private readonly lootCorpseTex: THREE.CanvasTexture;
@@ -142,6 +146,10 @@ export class BillboardSpriteBank25D {
   private readonly projectileTextures: Record<CombatProjectile['kind'], THREE.CanvasTexture>;
 
   constructor() {
+    const emptyCanvas = document.createElement('canvas');
+    emptyCanvas.width = 1;
+    emptyCanvas.height = 1;
+    this.emptyTex = this.createCanvasTex(emptyCanvas);
     this.lootBagTex = this.buildLootTexture('bag');
     this.lootCorpseTex = this.buildLootTexture('corpse');
     this.lootRareTex = this.buildLootTexture('rare');
@@ -215,40 +223,17 @@ export class BillboardSpriteBank25D {
   }
 
   public bindPlayer(slotTex: THREE.Texture, player: Player, dir8: Dir8, gameTime: number) {
-    const hasArmor = player.equipment.armor?.itemId === 'iron_chestplate';
-    const hasHelmet = player.equipment.helmet?.itemId === 'iron_helmet';
-    const sig = appearanceSignature(player.appearance);
-    const key = `hero_${sig}_${hasArmor ? 'a' : 't'}_${hasHelmet ? 'h' : 'c'}`;
-    let atlas = this.atlasCache.get(key);
-    if (!atlas) {
-      const canvas = buildCharacterAtlasCanvas(player.appearance, {
-        hasIronArmor: hasArmor,
-        hasIronHelmet: hasHelmet,
-        drawShadow: true,
-        drawWeapon: true,
-      });
-      atlas = this.createCanvasTex(canvas);
-      this.atlasCache.set(key, atlas);
-    }
-
     const overrideId =
       Model3DManager.getInstance().getSprite2DOverride('sprite_player') ||
       GameRegistry.playerSpriteId ||
       undefined;
 
-    this.bindCustomOrProcedural(
-      slotTex,
-      overrideId,
-      atlas,
-      3,
-      8,
-      dir8,
-      player.isMoving,
-      gameTime
-    );
-  }
+    if (overrideId) {
+      // Ignora completamente o fallback procedural quando existe sprite do Tibia/customizado
+      this.bindCustomOrProcedural(slotTex, overrideId, this.emptyTex, 1, 1, dir8, player.isMoving, gameTime);
+      return;
+    }
 
-  public bindPlayerLateral(slotTex: THREE.Texture, player: Player, gameTime: number) {
     const hasArmor = player.equipment.armor?.itemId === 'iron_chestplate';
     const hasHelmet = player.equipment.helmet?.itemId === 'iron_helmet';
     const sig = appearanceSignature(player.appearance);
@@ -265,6 +250,10 @@ export class BillboardSpriteBank25D {
       this.atlasCache.set(key, atlas);
     }
 
+    this.bindCustomOrProcedural(slotTex, undefined, atlas, 3, 8, dir8, player.isMoving, gameTime);
+  }
+
+  public bindPlayerLateral(slotTex: THREE.Texture, player: Player, gameTime: number) {
     const overrideId =
       Model3DManager.getInstance().getSprite2DOverride('sprite_player') ||
       GameRegistry.playerSpriteId ||
@@ -298,6 +287,25 @@ export class BillboardSpriteBank25D {
         }
         return;
       }
+      // Aguarda carregamento da sprite 32x32 do Tibia sem sobrepor ou piscar fallback procedural
+      applySpriteFrame(slotTex, this.emptyTex, 0, 0, 1, 1, false);
+      return;
+    }
+
+    const hasArmor = player.equipment.armor?.itemId === 'iron_chestplate';
+    const hasHelmet = player.equipment.helmet?.itemId === 'iron_helmet';
+    const sig = appearanceSignature(player.appearance);
+    const key = `hero_${sig}_${hasArmor ? 'a' : 't'}_${hasHelmet ? 'h' : 'c'}`;
+    let atlas = this.atlasCache.get(key);
+    if (!atlas) {
+      const canvas = buildCharacterAtlasCanvas(player.appearance, {
+        hasIronArmor: hasArmor,
+        hasIronHelmet: hasHelmet,
+        drawShadow: true,
+        drawWeapon: true,
+      });
+      atlas = this.createCanvasTex(canvas);
+      this.atlasCache.set(key, atlas);
     }
 
     const walkCol = player.isMoving ? 1 + (Math.floor(gameTime * 8) % 2) : 0;
@@ -429,27 +437,54 @@ export class BillboardSpriteBank25D {
   }
 
   public bindMob(slotTex: THREE.Texture, mob: MobInstance, dir8: Dir8, gameTime: number) {
-    const key = `mob_${mob.def.id}_${mob.def.spriteColor || '#ef4444'}_${mob.def.isBoss ? 'boss' : 'n'}`;
+    const canonicalId = mob.mobId || mob.def.id;
+    const canonicalDef = GameRegistry.mobs[canonicalId] || MOBS[canonicalId] || mob.def;
+    const spritePath = canonicalDef.spritePath || mob.def.spritePath;
+    const customId =
+      Model3DManager.getInstance().getSprite2DOverride(`mob_${canonicalId}`) ||
+      canonicalDef.customSpriteId ||
+      mob.def.customSpriteId ||
+      (spritePath ? `tibia_path_${canonicalId}` : undefined);
+
+    const isAnimated =
+      mob.isMoving || canonicalId === 'green_slime' || canonicalId === 'loot_slime' || canonicalId === 'tibia_slime';
+
+    if (spritePath || customId) {
+      // Se existe sprite do Tibia (spritePath/customSpriteId), ignora 100% o fallback procedural
+      const resolvedId = customId!;
+      if (spritePath && !SpriteManager.getInstance().getSprite(resolvedId)) {
+        SpriteManager.getInstance().registerSprite(
+          {
+            id: resolvedId,
+            name: canonicalDef.name,
+            category: 'mob',
+            type: 'single',
+            frameWidth: 32,
+            frameHeight: 32,
+            frameCount: 1,
+            columns: 1,
+            rows: 1,
+            fps: 6,
+            loop: true,
+            dataUrl: spritePath,
+            isPreset: true,
+          },
+          false
+        );
+      }
+      this.bindCustomOrProcedural(slotTex, resolvedId, this.emptyTex, 1, 1, dir8, isAnimated, gameTime);
+      return;
+    }
+
+    // Fallback procedural APENAS se o mob não possuir spritePath nem customSpriteId
+    const key = `mob_${canonicalId}_${canonicalDef.spriteColor || '#ef4444'}_${canonicalDef.isBoss ? 'boss' : 'n'}`;
     let atlas = this.atlasCache.get(key);
     if (!atlas) {
       atlas = this.buildMobAtlas(mob);
       this.atlasCache.set(key, atlas);
     }
 
-    const customId =
-      Model3DManager.getInstance().getSprite2DOverride(`mob_${mob.def.id}`) ||
-      mob.def.customSpriteId;
-
-    this.bindCustomOrProcedural(
-      slotTex,
-      customId,
-      atlas,
-      3,
-      8,
-      dir8,
-      mob.isMoving || mob.def.id === 'green_slime' || mob.def.id === 'loot_slime',
-      gameTime
-    );
+    this.bindCustomOrProcedural(slotTex, undefined, atlas, 3, 8, dir8, isAnimated, gameTime);
   }
 
   public bindLoot(slotTex: THREE.Texture, isCorpse: boolean, isRare: boolean, gameTime: number = 0) {

@@ -44,6 +44,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 5,
     customSpriteId: getTibiaItemSpriteId('tibia_cheese'),
+    spritePath: './assets/tibia/items/' + 'tibia_cheese' + '.png',
   },
   tibia_meat: {
     id: 'tibia_meat',
@@ -59,6 +60,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 10,
     customSpriteId: getTibiaItemSpriteId('tibia_meat'),
+    spritePath: './assets/tibia/items/' + 'tibia_meat' + '.png',
   },
   tibia_ham: {
     id: 'tibia_ham',
@@ -74,6 +76,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 18,
     customSpriteId: getTibiaItemSpriteId('tibia_ham'),
+    spritePath: './assets/tibia/items/' + 'tibia_ham' + '.png',
   },
   tibia_dragon_ham: {
     id: 'tibia_dragon_ham',
@@ -91,6 +94,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 65,
     customSpriteId: getTibiaItemSpriteId('tibia_dragon_ham'),
+    spritePath: './assets/tibia/items/' + 'tibia_dragon_ham' + '.png',
   },
   tibia_life_fluid: {
     id: 'tibia_life_fluid',
@@ -105,6 +109,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 45,
     customSpriteId: getTibiaItemSpriteId('tibia_life_fluid'),
+    spritePath: './assets/tibia/items/' + 'tibia_life_fluid' + '.png',
   },
   tibia_mana_fluid: {
     id: 'tibia_mana_fluid',
@@ -120,6 +125,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 50,
     customSpriteId: getTibiaItemSpriteId('tibia_mana_fluid'),
+    spritePath: './assets/tibia/items/' + 'tibia_mana_fluid' + '.png',
   },
 
   // --- TESOUROS E COMMODITIES DE EXTRAÇÃO (3) ---
@@ -135,6 +141,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 12,
     customSpriteId: getTibiaItemSpriteId('tibia_gold_coin'),
+    spritePath: './assets/tibia/items/' + 'tibia_gold_coin' + '.png',
   },
   tibia_scarab_coin: {
     id: 'tibia_scarab_coin',
@@ -149,6 +156,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 85,
     customSpriteId: getTibiaItemSpriteId('tibia_scarab_coin'),
+    spritePath: './assets/tibia/items/' + 'tibia_scarab_coin' + '.png',
   },
   tibia_small_emerald: {
     id: 'tibia_small_emerald',
@@ -163,6 +171,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 140,
     customSpriteId: getTibiaItemSpriteId('tibia_small_emerald'),
+    spritePath: './assets/tibia/items/' + 'tibia_small_emerald' + '.png',
   },
 
   // --- ARMAS CLÁSSICAS (12) ---
@@ -180,6 +189,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 28,
     customSpriteId: getTibiaItemSpriteId('tibia_short_sword'),
+    spritePath: './assets/tibia/items/' + 'tibia_short_sword' + '.png',
   },
   tibia_mace: {
     id: 'tibia_mace',
@@ -195,6 +205,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 45,
     customSpriteId: getTibiaItemSpriteId('tibia_mace'),
+    spritePath: './assets/tibia/items/' + 'tibia_mace' + '.png',
   },
   tibia_katana: {
     id: 'tibia_katana',
@@ -211,6 +222,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 60,
     customSpriteId: getTibiaItemSpriteId('tibia_katana'),
+    spritePath: './assets/tibia/items/' + 'tibia_katana' + '.png',
   },
   tibia_spike_sword: {
     id: 'tibia_spike_sword',
@@ -227,6 +239,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 140,
     customSpriteId: getTibiaItemSpriteId('tibia_spike_sword'),
+    spritePath: './assets/tibia/items/' + 'tibia_spike_sword' + '.png',
   },
   tibia_broadsword: {
     id: 'tibia_broadsword',
@@ -242,6 +255,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 190,
     customSpriteId: getTibiaItemSpriteId('tibia_broadsword'),
+    spritePath: './assets/tibia/items/' + 'tibia_broadsword' + '.png',
   },
   tibia_battle_hammer: {
     id: 'tibia_battle_hammer',
@@ -257,6 +271,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 210,
     customSpriteId: getTibiaItemSpriteId('tibia_battle_hammer'),
+    spritePath: './assets/tibia/items/' + 'tibia_battle_hammer' + '.png',
   },
   tibia_halberd: {
     id: 'tibia_halberd',
@@ -272,6 +287,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 260,
     customSpriteId: getTibiaItemSpriteId('tibia_halberd'),
+    spritePath: './assets/tibia/items/' + 'tibia_halberd' + '.png',
   },
   tibia_two_handed_sword: {
     id: 'tibia_two_handed_sword',
@@ -288,6 +304,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 310,
     customSpriteId: getTibiaItemSpriteId('tibia_two_handed_sword'),
+    spritePath: './assets/tibia/items/' + 'tibia_two_handed_sword' + '.png',
   },
   tibia_fire_sword: {
     id: 'tibia_fire_sword',
@@ -304,6 +321,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 520,
     customSpriteId: getTibiaItemSpriteId('tibia_fire_sword'),
+    spritePath: './assets/tibia/items/' + 'tibia_fire_sword' + '.png',
   },
   tibia_skull_staff: {
     id: 'tibia_skull_staff',
@@ -320,6 +338,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 560,
     customSpriteId: getTibiaItemSpriteId('tibia_skull_staff'),
+    spritePath: './assets/tibia/items/' + 'tibia_skull_staff' + '.png',
   },
   tibia_giant_sword: {
     id: 'tibia_giant_sword',
@@ -336,6 +355,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 920,
     customSpriteId: getTibiaItemSpriteId('tibia_giant_sword'),
+    spritePath: './assets/tibia/items/' + 'tibia_giant_sword' + '.png',
   },
   tibia_magic_sword: {
     id: 'tibia_magic_sword',
@@ -352,6 +372,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 2200,
     customSpriteId: getTibiaItemSpriteId('tibia_magic_sword'),
+    spritePath: './assets/tibia/items/' + 'tibia_magic_sword' + '.png',
   },
 
   // --- ELMOS CLÁSSICOS (6) ---
@@ -369,6 +390,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 45,
     customSpriteId: getTibiaItemSpriteId('tibia_brass_helmet'),
+    spritePath: './assets/tibia/items/' + 'tibia_brass_helmet' + '.png',
   },
   tibia_viking_helmet: {
     id: 'tibia_viking_helmet',
@@ -385,6 +407,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 75,
     customSpriteId: getTibiaItemSpriteId('tibia_viking_helmet'),
+    spritePath: './assets/tibia/items/' + 'tibia_viking_helmet' + '.png',
   },
   tibia_steel_helmet: {
     id: 'tibia_steel_helmet',
@@ -400,6 +423,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 130,
     customSpriteId: getTibiaItemSpriteId('tibia_steel_helmet'),
+    spritePath: './assets/tibia/items/' + 'tibia_steel_helmet' + '.png',
   },
   tibia_crown_helmet: {
     id: 'tibia_crown_helmet',
@@ -416,6 +440,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 360,
     customSpriteId: getTibiaItemSpriteId('tibia_crown_helmet'),
+    spritePath: './assets/tibia/items/' + 'tibia_crown_helmet' + '.png',
   },
   tibia_royal_helmet: {
     id: 'tibia_royal_helmet',
@@ -432,6 +457,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 820,
     customSpriteId: getTibiaItemSpriteId('tibia_royal_helmet'),
+    spritePath: './assets/tibia/items/' + 'tibia_royal_helmet' + '.png',
   },
   tibia_demon_helmet: {
     id: 'tibia_demon_helmet',
@@ -448,6 +474,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 1850,
     customSpriteId: getTibiaItemSpriteId('tibia_demon_helmet'),
+    spritePath: './assets/tibia/items/' + 'tibia_demon_helmet' + '.png',
   },
 
   // --- ARMADURAS CLÁSSICAS (7) ---
@@ -465,6 +492,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 95,
     customSpriteId: getTibiaItemSpriteId('tibia_brass_armor'),
+    spritePath: './assets/tibia/items/' + 'tibia_brass_armor' + '.png',
   },
   tibia_scale_armor: {
     id: 'tibia_scale_armor',
@@ -480,6 +508,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 125,
     customSpriteId: getTibiaItemSpriteId('tibia_scale_armor'),
+    spritePath: './assets/tibia/items/' + 'tibia_scale_armor' + '.png',
   },
   tibia_plate_armor: {
     id: 'tibia_plate_armor',
@@ -495,6 +524,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 240,
     customSpriteId: getTibiaItemSpriteId('tibia_plate_armor'),
+    spritePath: './assets/tibia/items/' + 'tibia_plate_armor' + '.png',
   },
   tibia_knight_armor: {
     id: 'tibia_knight_armor',
@@ -511,6 +541,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 460,
     customSpriteId: getTibiaItemSpriteId('tibia_knight_armor'),
+    spritePath: './assets/tibia/items/' + 'tibia_knight_armor' + '.png',
   },
   tibia_crown_armor: {
     id: 'tibia_crown_armor',
@@ -527,6 +558,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 780,
     customSpriteId: getTibiaItemSpriteId('tibia_crown_armor'),
+    spritePath: './assets/tibia/items/' + 'tibia_crown_armor' + '.png',
   },
   tibia_golden_armor: {
     id: 'tibia_golden_armor',
@@ -543,6 +575,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 1350,
     customSpriteId: getTibiaItemSpriteId('tibia_golden_armor'),
+    spritePath: './assets/tibia/items/' + 'tibia_golden_armor' + '.png',
   },
   tibia_magic_plate_armor: {
     id: 'tibia_magic_plate_armor',
@@ -559,6 +592,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 2800,
     customSpriteId: getTibiaItemSpriteId('tibia_magic_plate_armor'),
+    spritePath: './assets/tibia/items/' + 'tibia_magic_plate_armor' + '.png',
   },
 
   // --- ESCUDOS CLÁSSICOS (10) ---
@@ -577,6 +611,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 38,
     customSpriteId: getTibiaItemSpriteId('tibia_brass_shield'),
+    spritePath: './assets/tibia/items/' + 'tibia_brass_shield' + '.png',
   },
   tibia_plate_shield: {
     id: 'tibia_plate_shield',
@@ -592,6 +627,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 68,
     customSpriteId: getTibiaItemSpriteId('tibia_plate_shield'),
+    spritePath: './assets/tibia/items/' + 'tibia_plate_shield' + '.png',
   },
   tibia_battle_shield: {
     id: 'tibia_battle_shield',
@@ -607,6 +643,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 95,
     customSpriteId: getTibiaItemSpriteId('tibia_battle_shield'),
+    spritePath: './assets/tibia/items/' + 'tibia_battle_shield' + '.png',
   },
   tibia_dwarven_shield: {
     id: 'tibia_dwarven_shield',
@@ -623,6 +660,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 175,
     customSpriteId: getTibiaItemSpriteId('tibia_dwarven_shield'),
+    spritePath: './assets/tibia/items/' + 'tibia_dwarven_shield' + '.png',
   },
   tibia_beholder_shield: {
     id: 'tibia_beholder_shield',
@@ -639,6 +677,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 280,
     customSpriteId: getTibiaItemSpriteId('tibia_beholder_shield'),
+    spritePath: './assets/tibia/items/' + 'tibia_beholder_shield' + '.png',
   },
   tibia_guardian_shield: {
     id: 'tibia_guardian_shield',
@@ -655,6 +694,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 340,
     customSpriteId: getTibiaItemSpriteId('tibia_guardian_shield'),
+    spritePath: './assets/tibia/items/' + 'tibia_guardian_shield' + '.png',
   },
   tibia_dragon_shield: {
     id: 'tibia_dragon_shield',
@@ -671,6 +711,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 540,
     customSpriteId: getTibiaItemSpriteId('tibia_dragon_shield'),
+    spritePath: './assets/tibia/items/' + 'tibia_dragon_shield' + '.png',
   },
   tibia_tower_shield: {
     id: 'tibia_tower_shield',
@@ -687,6 +728,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 680,
     customSpriteId: getTibiaItemSpriteId('tibia_tower_shield'),
+    spritePath: './assets/tibia/items/' + 'tibia_tower_shield' + '.png',
   },
   tibia_vampire_shield: {
     id: 'tibia_vampire_shield',
@@ -703,6 +745,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 980,
     customSpriteId: getTibiaItemSpriteId('tibia_vampire_shield'),
+    spritePath: './assets/tibia/items/' + 'tibia_vampire_shield' + '.png',
   },
   tibia_mastermind_shield: {
     id: 'tibia_mastermind_shield',
@@ -719,6 +762,7 @@ export const TIBIA_ITEMS: Record<TibiaItemAssetKey, ItemDefinition> = {
     tradeable: true,
     basePrice: 2100,
     customSpriteId: getTibiaItemSpriteId('tibia_mastermind_shield'),
+    spritePath: './assets/tibia/items/' + 'tibia_mastermind_shield' + '.png',
   },
 };
 
@@ -885,6 +929,7 @@ export const TIBIA_MOBS: Record<string, MobDefinition> = {
     eyeColor: '#ef4444',
     archetype: 'critter',
     customSpriteId: TIBIA_MOB_SPRITE_META.tibia_rat.spriteId,
+    spritePath: TIBIA_MOB_SPRITE_META.tibia_rat.url,
     diet: 'herbivore',
     trophicLevel: 1,
     isSocialHerd: true,
@@ -908,6 +953,7 @@ export const TIBIA_MOBS: Record<string, MobDefinition> = {
     eyeColor: '#ef4444',
     archetype: 'critter',
     customSpriteId: TIBIA_MOB_SPRITE_META.cave_rat.spriteId,
+    spritePath: TIBIA_MOB_SPRITE_META.cave_rat.url,
     diet: 'omnivore',
     trophicLevel: 1,
     isSocialHerd: true,
@@ -931,6 +977,7 @@ export const TIBIA_MOBS: Record<string, MobDefinition> = {
     eyeColor: '#facc15',
     archetype: 'humanoid',
     customSpriteId: TIBIA_MOB_SPRITE_META.tibia_troll.spriteId,
+    spritePath: TIBIA_MOB_SPRITE_META.tibia_troll.url,
     diet: 'carnivore',
     trophicLevel: 2,
   },
@@ -955,6 +1002,7 @@ export const TIBIA_MOBS: Record<string, MobDefinition> = {
     eyeColor: '#fde047',
     archetype: 'arachnid',
     customSpriteId: TIBIA_MOB_SPRITE_META.tibia_scarab.spriteId,
+    spritePath: TIBIA_MOB_SPRITE_META.tibia_scarab.url,
     diet: 'omnivore',
     trophicLevel: 2,
   },
@@ -977,6 +1025,7 @@ export const TIBIA_MOBS: Record<string, MobDefinition> = {
     eyeColor: '#ef4444',
     archetype: 'humanoid',
     customSpriteId: TIBIA_MOB_SPRITE_META.tibia_minotaur.spriteId,
+    spritePath: TIBIA_MOB_SPRITE_META.tibia_minotaur.url,
     diet: 'carnivore',
     trophicLevel: 3,
   },
@@ -1001,6 +1050,7 @@ export const TIBIA_MOBS: Record<string, MobDefinition> = {
     eyeColor: '#a3e635',
     archetype: 'arachnid',
     customSpriteId: TIBIA_MOB_SPRITE_META.tibia_poison_spider.spriteId,
+    spritePath: TIBIA_MOB_SPRITE_META.tibia_poison_spider.url,
     diet: 'carnivore',
     trophicLevel: 2,
   },
@@ -1023,6 +1073,7 @@ export const TIBIA_MOBS: Record<string, MobDefinition> = {
     eyeColor: '#dc2626',
     archetype: 'beast',
     customSpriteId: TIBIA_MOB_SPRITE_META.tibia_rotworm.spriteId,
+    spritePath: TIBIA_MOB_SPRITE_META.tibia_rotworm.url,
     diet: 'carnivore',
     trophicLevel: 2,
   },
@@ -1045,6 +1096,7 @@ export const TIBIA_MOBS: Record<string, MobDefinition> = {
     eyeColor: '#ecfccb',
     archetype: 'slime',
     customSpriteId: TIBIA_MOB_SPRITE_META.tibia_slime.spriteId,
+    spritePath: TIBIA_MOB_SPRITE_META.tibia_slime.url,
     diet: 'monster',
     trophicLevel: 2,
   },
@@ -1069,6 +1121,7 @@ export const TIBIA_MOBS: Record<string, MobDefinition> = {
     eyeColor: '#ef4444',
     archetype: 'humanoid',
     customSpriteId: TIBIA_MOB_SPRITE_META.tibia_orc.spriteId,
+    spritePath: TIBIA_MOB_SPRITE_META.tibia_orc.url,
     diet: 'carnivore',
     trophicLevel: 2,
   },
@@ -1091,6 +1144,7 @@ export const TIBIA_MOBS: Record<string, MobDefinition> = {
     eyeColor: '#38bdf8',
     archetype: 'beast',
     customSpriteId: TIBIA_MOB_SPRITE_META.tibia_yeti.spriteId,
+    spritePath: TIBIA_MOB_SPRITE_META.tibia_yeti.url,
     diet: 'carnivore',
     trophicLevel: 3,
   },
@@ -1115,6 +1169,7 @@ export const TIBIA_MOBS: Record<string, MobDefinition> = {
     eyeColor: '#84cc16',
     archetype: 'humanoid',
     customSpriteId: TIBIA_MOB_SPRITE_META.tibia_ghoul.spriteId,
+    spritePath: TIBIA_MOB_SPRITE_META.tibia_ghoul.url,
     diet: 'monster',
     trophicLevel: 2,
   },
@@ -1137,6 +1192,7 @@ export const TIBIA_MOBS: Record<string, MobDefinition> = {
     eyeColor: '#facc15',
     archetype: 'humanoid',
     customSpriteId: TIBIA_MOB_SPRITE_META.tibia_mummy.spriteId,
+    spritePath: TIBIA_MOB_SPRITE_META.tibia_mummy.url,
     diet: 'monster',
     trophicLevel: 3,
   },
@@ -1159,6 +1215,7 @@ export const TIBIA_MOBS: Record<string, MobDefinition> = {
     eyeColor: '#ec4899',
     archetype: 'demon',
     customSpriteId: TIBIA_MOB_SPRITE_META.tibia_beholder.spriteId,
+    spritePath: TIBIA_MOB_SPRITE_META.tibia_beholder.url,
     diet: 'monster',
     trophicLevel: 3,
   },
@@ -1183,6 +1240,7 @@ export const TIBIA_MOBS: Record<string, MobDefinition> = {
     eyeColor: '#fef08a',
     archetype: 'demon',
     customSpriteId: TIBIA_MOB_SPRITE_META.tibia_fire_devil.spriteId,
+    spritePath: TIBIA_MOB_SPRITE_META.tibia_fire_devil.url,
     diet: 'monster',
     trophicLevel: 3,
   },
@@ -1205,6 +1263,7 @@ export const TIBIA_MOBS: Record<string, MobDefinition> = {
     eyeColor: '#facc15',
     archetype: 'reptile',
     customSpriteId: TIBIA_MOB_SPRITE_META.tibia_dragon.spriteId,
+    spritePath: TIBIA_MOB_SPRITE_META.tibia_dragon.url,
     diet: 'carnivore',
     trophicLevel: 3,
   },
@@ -1229,6 +1288,7 @@ export const TIBIA_MOBS: Record<string, MobDefinition> = {
     eyeColor: '#1e293b',
     archetype: 'humanoid',
     customSpriteId: TIBIA_MOB_SPRITE_META.tibia_cyclops.spriteId,
+    spritePath: TIBIA_MOB_SPRITE_META.tibia_cyclops.url,
     diet: 'omnivore',
     trophicLevel: 3,
   },
@@ -1251,6 +1311,7 @@ export const TIBIA_MOBS: Record<string, MobDefinition> = {
     eyeColor: '#ef4444',
     archetype: 'humanoid',
     customSpriteId: TIBIA_MOB_SPRITE_META.tibia_vampire.spriteId,
+    spritePath: TIBIA_MOB_SPRITE_META.tibia_vampire.url,
     diet: 'monster',
     trophicLevel: 3,
   },
@@ -1275,6 +1336,7 @@ export const TIBIA_MOBS: Record<string, MobDefinition> = {
     eyeColor: '#fef08a',
     archetype: 'humanoid',
     customSpriteId: TIBIA_MOB_SPRITE_META.tibia_demon_skeleton.spriteId,
+    spritePath: TIBIA_MOB_SPRITE_META.tibia_demon_skeleton.url,
     diet: 'monster',
     trophicLevel: 3,
   },
@@ -1297,6 +1359,7 @@ export const TIBIA_MOBS: Record<string, MobDefinition> = {
     eyeColor: '#c084fc',
     archetype: 'humanoid',
     customSpriteId: TIBIA_MOB_SPRITE_META.tibia_necromancer.spriteId,
+    spritePath: TIBIA_MOB_SPRITE_META.tibia_necromancer.url,
     diet: 'monster',
     trophicLevel: 3,
   },
@@ -1321,6 +1384,7 @@ export const TIBIA_MOBS: Record<string, MobDefinition> = {
     eyeColor: '#4ade80',
     archetype: 'reptile',
     customSpriteId: TIBIA_MOB_SPRITE_META.tibia_dragon_lord.spriteId,
+    spritePath: TIBIA_MOB_SPRITE_META.tibia_dragon_lord.url,
     diet: 'carnivore',
     trophicLevel: 3,
   },
@@ -1345,6 +1409,7 @@ export const TIBIA_MOBS: Record<string, MobDefinition> = {
     eyeColor: '#38bdf8',
     archetype: 'humanoid',
     customSpriteId: TIBIA_MOB_SPRITE_META.tibia_warlock.spriteId,
+    spritePath: TIBIA_MOB_SPRITE_META.tibia_warlock.url,
     diet: 'monster',
     trophicLevel: 3,
   },
@@ -1367,6 +1432,7 @@ export const TIBIA_MOBS: Record<string, MobDefinition> = {
     eyeColor: '#84cc16',
     archetype: 'demon',
     customSpriteId: TIBIA_MOB_SPRITE_META.tibia_demon.spriteId,
+    spritePath: TIBIA_MOB_SPRITE_META.tibia_demon.url,
     diet: 'monster',
     trophicLevel: 3,
   },

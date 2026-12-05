@@ -2251,12 +2251,39 @@ export class GameRenderer implements IRenderer {
     ignoreCustomSprite: boolean = false
   ) {
     const def = mob.def;
+    const canonicalMobId = mob.mobId || def.id;
+    const canonicalDef = GameRegistry.mobs[canonicalMobId] || def;
+    const resolvedSpritePath = canonicalDef.spritePath || def.spritePath;
+    const resolvedSpriteId = canonicalDef.customSpriteId || def.customSpriteId || (resolvedSpritePath ? `tibia_path_${canonicalMobId}` : undefined);
 
-    // Se o mob tiver um sprite ou spritesheet customizado (PNG ou Aseprite)
-    if (!ignoreCustomSprite && def.customSpriteId) {
-      const drawn = SpriteManager.getInstance().drawSprite(
+    // Se o mob possui sprite real do Tibia (spritePath ou customSpriteId), ignora 100% o fallback procedural
+    if (!ignoreCustomSprite && (resolvedSpritePath || resolvedSpriteId)) {
+      const spriteId = resolvedSpriteId!;
+      if (resolvedSpritePath && !SpriteManager.getInstance().getSprite(spriteId)) {
+        SpriteManager.getInstance().registerSprite(
+          {
+            id: spriteId,
+            name: canonicalDef.name,
+            category: 'mob',
+            type: 'single',
+            frameWidth: 32,
+            frameHeight: 32,
+            frameCount: 1,
+            columns: 1,
+            rows: 1,
+            fps: 6,
+            loop: true,
+            dataUrl: resolvedSpritePath,
+            isPreset: true,
+          },
+          false
+        );
+      }
+      ctx.save();
+      ctx.imageSmoothingEnabled = false;
+      SpriteManager.getInstance().drawSprite(
         ctx,
-        def.customSpriteId,
+        spriteId,
         x,
         y,
         this.tileSize,
@@ -2264,7 +2291,8 @@ export class GameRenderer implements IRenderer {
         gameTime,
         mob.isMoving
       );
-      if (drawn) return;
+      ctx.restore();
+      return;
     }
 
     const bounce = mob.isMoving ? Math.sin(mob.walkCycleTimer * 4) * 2 : 0;
@@ -3796,12 +3824,13 @@ export class GameRenderer implements IRenderer {
 
     if (!ignoreCustomSprite && GameRegistry.playerSpriteId) {
       ctx.save();
+      ctx.imageSmoothingEnabled = false;
       if (flipLateral) {
         ctx.translate(x + 16, 0);
         ctx.scale(-1, 1);
         ctx.translate(-(x + 16), 0);
       }
-      const drawn = SpriteManager.getInstance().drawSprite(
+      SpriteManager.getInstance().drawSprite(
         ctx,
         GameRegistry.playerSpriteId,
         x,
@@ -3812,17 +3841,15 @@ export class GameRenderer implements IRenderer {
         player.isMoving
       );
       ctx.restore();
-      if (drawn) {
-        if (!hideName) {
-          ctx.font = 'bold 11px Tahoma, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillStyle = '#000000';
-          ctx.fillText(player.name, x + 16, y - 5);
-          ctx.fillStyle = '#6ee7b7';
-          ctx.fillText(player.name, x + 16, y - 5);
-        }
-        return;
+      if (!hideName) {
+        ctx.font = 'bold 11px Tahoma, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#000000';
+        ctx.fillText(player.name, x + 16, y - 5);
+        ctx.fillStyle = '#6ee7b7';
+        ctx.fillText(player.name, x + 16, y - 5);
       }
+      return;
     }
 
     const frame = player.isMoving ? (player.walkStepFrame === 2 ? 2 : player.walkStepFrame === 1 ? 1 : 0) : 0;

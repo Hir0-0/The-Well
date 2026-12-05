@@ -2,7 +2,7 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * tibiaAssetsRegistry.ts - Registro central de URLs e metadados dos assets visuais
+ * tibiaAssetsRegistry.ts - Registro central 100% 32x32 Pixel Art dos assets visuais
  * migrados dos repositórios do Tibia (Tibia 7.40 + protótipos HTML5/Phaser) para `public/assets/tibia/`.
  */
 
@@ -20,10 +20,16 @@ export interface TibiaMobSpriteMeta {
   fps: number;
 }
 
-export interface TibiaItemSpriteMeta {
+export interface TibiaCharSpriteMeta {
   spriteId: string;
   label: string;
   url: string;
+  frameWidth: number;
+  frameHeight: number;
+  frameCount: number;
+  columns: number;
+  rows: number;
+  fps: number;
 }
 
 /**
@@ -37,301 +43,190 @@ export function resolveTibiaAssetUrl(relativePath: string): string {
   return `${normalizedBase}assets/tibia/${clean}`;
 }
 
+export function getTibiaMobSpriteId(mobId: string): string {
+  return mobId.startsWith('tibia_') ? `tibia_mob_${mobId.slice(6)}` : `tibia_mob_${mobId}`;
+}
+
+export function getTibiaItemSpriteId(itemId: string): string {
+  return `tibia_item_${itemId}`;
+}
+
+export function getTibiaCharSpriteId(charId: string): string {
+  return `tibia_char_${charId}`;
+}
+
+function makeMobMeta(
+  mobId: string,
+  frameCount: number = 3,
+  fps: number = 6
+): TibiaMobSpriteMeta {
+  return {
+    spriteId: getTibiaMobSpriteId(mobId),
+    label: `Tibia 32x32: ${mobId}`,
+    url: resolveTibiaAssetUrl(`mobs/${mobId}.png`),
+    frameWidth: 32,
+    frameHeight: 32,
+    frameCount,
+    columns: frameCount,
+    rows: 1,
+    fps,
+  };
+}
+
+function makeCharMeta(charId: string, frameCount: number = 3, fps: number = 7): TibiaCharSpriteMeta {
+  return {
+    spriteId: getTibiaCharSpriteId(charId),
+    label: `Tibia Char 32x32: ${charId}`,
+    url: resolveTibiaAssetUrl(`characters/${charId}.png`),
+    frameWidth: 32,
+    frameHeight: 32,
+    frameCount,
+    columns: frameCount,
+    rows: 1,
+    fps,
+  };
+}
+
 // ============================================================================
-// 1. MOBS CLÁSSICOS DO TIBIA 7.4 (22 spritesheets animados em public/assets/tibia/mobs/)
+// 1. MOBS 32x32 PADRONIZADOS (22 mobs Tibia + 66 mobs nativos de mobData.ts = 88)
 // ============================================================================
 
 export const TIBIA_MOB_SPRITE_META = {
-  tibia_rat: {
-    spriteId: 'tibia_mob_rat',
-    label: 'Tibia Rat (3 frames)',
-    url: resolveTibiaAssetUrl('mobs/tibia_rat.png'),
-    frameWidth: 32,
-    frameHeight: 32,
-    frameCount: 3,
-    columns: 3,
-    rows: 1,
-    fps: 6,
-  },
-  cave_rat: {
-    spriteId: 'tibia_mob_cave_rat',
-    label: 'Tibia Cave Rat (3 frames)',
-    url: resolveTibiaAssetUrl('mobs/cave_rat.png'),
-    frameWidth: 32,
-    frameHeight: 32,
-    frameCount: 3,
-    columns: 3,
-    rows: 1,
-    fps: 6,
-  },
-  tibia_troll: {
-    spriteId: 'tibia_mob_troll',
-    label: 'Tibia Troll (3 frames)',
-    url: resolveTibiaAssetUrl('mobs/tibia_troll.png'),
-    frameWidth: 32,
-    frameHeight: 32,
-    frameCount: 3,
-    columns: 3,
-    rows: 1,
-    fps: 6,
-  },
-  tibia_scarab: {
-    spriteId: 'tibia_mob_scarab',
-    label: 'Tibia Scarab (3 frames)',
-    url: resolveTibiaAssetUrl('mobs/tibia_scarab.png'),
-    frameWidth: 32,
-    frameHeight: 32,
-    frameCount: 3,
-    columns: 3,
-    rows: 1,
-    fps: 7,
-  },
-  tibia_minotaur: {
-    spriteId: 'tibia_mob_minotaur',
-    label: 'Tibia Minotaur (3 frames)',
-    url: resolveTibiaAssetUrl('mobs/tibia_minotaur.png'),
-    frameWidth: 32,
-    frameHeight: 32,
-    frameCount: 3,
-    columns: 3,
-    rows: 1,
-    fps: 6,
-  },
-  tibia_poison_spider: {
-    spriteId: 'tibia_mob_poison_spider',
-    label: 'Tibia Poison Spider (3 frames)',
-    url: resolveTibiaAssetUrl('mobs/tibia_poison_spider.png'),
-    frameWidth: 32,
-    frameHeight: 32,
-    frameCount: 3,
-    columns: 3,
-    rows: 1,
-    fps: 8,
-  },
-  tibia_rotworm: {
-    spriteId: 'tibia_mob_rotworm',
-    label: 'Tibia Rotworm (6 frames)',
-    url: resolveTibiaAssetUrl('mobs/tibia_rotworm.png'),
-    frameWidth: 32,
-    frameHeight: 32,
-    frameCount: 6,
-    columns: 6,
-    rows: 1,
-    fps: 7,
-  },
-  tibia_slime: {
-    spriteId: 'tibia_mob_slime',
-    label: 'Tibia Slime (6 frames)',
-    url: resolveTibiaAssetUrl('mobs/tibia_slime.png'),
-    frameWidth: 32,
-    frameHeight: 32,
-    frameCount: 6,
-    columns: 6,
-    rows: 1,
-    fps: 6,
-  },
-  tibia_orc: {
-    spriteId: 'tibia_mob_orc',
-    label: 'Tibia Orc (3 frames)',
-    url: resolveTibiaAssetUrl('mobs/tibia_orc.png'),
-    frameWidth: 32,
-    frameHeight: 32,
-    frameCount: 3,
-    columns: 3,
-    rows: 1,
-    fps: 6,
-  },
-  tibia_yeti: {
-    spriteId: 'tibia_mob_yeti',
-    label: 'Tibia Yeti (64x64, 3 frames)',
-    url: resolveTibiaAssetUrl('mobs/tibia_yeti.png'),
-    frameWidth: 64,
-    frameHeight: 64,
-    frameCount: 3,
-    columns: 3,
-    rows: 1,
-    fps: 5,
-  },
-  tibia_ghoul: {
-    spriteId: 'tibia_mob_ghoul',
-    label: 'Tibia Ghoul (3 frames)',
-    url: resolveTibiaAssetUrl('mobs/tibia_ghoul.png'),
-    frameWidth: 32,
-    frameHeight: 32,
-    frameCount: 3,
-    columns: 3,
-    rows: 1,
-    fps: 5,
-  },
-  tibia_mummy: {
-    spriteId: 'tibia_mob_mummy',
-    label: 'Tibia Mummy (3 frames)',
-    url: resolveTibiaAssetUrl('mobs/tibia_mummy.png'),
-    frameWidth: 32,
-    frameHeight: 32,
-    frameCount: 3,
-    columns: 3,
-    rows: 1,
-    fps: 5,
-  },
-  tibia_beholder: {
-    spriteId: 'tibia_mob_beholder',
-    label: 'Tibia Beholder (64x64, 3 frames)',
-    url: resolveTibiaAssetUrl('mobs/tibia_beholder.png'),
-    frameWidth: 64,
-    frameHeight: 64,
-    frameCount: 3,
-    columns: 3,
-    rows: 1,
-    fps: 6,
-  },
-  tibia_fire_devil: {
-    spriteId: 'tibia_mob_fire_devil',
-    label: 'Tibia Fire Devil (3 frames)',
-    url: resolveTibiaAssetUrl('mobs/tibia_fire_devil.png'),
-    frameWidth: 32,
-    frameHeight: 32,
-    frameCount: 3,
-    columns: 3,
-    rows: 1,
-    fps: 7,
-  },
-  tibia_dragon: {
-    spriteId: 'tibia_mob_dragon',
-    label: 'Tibia Dragon (64x64, 3 frames)',
-    url: resolveTibiaAssetUrl('mobs/tibia_dragon.png'),
-    frameWidth: 64,
-    frameHeight: 64,
-    frameCount: 3,
-    columns: 3,
-    rows: 1,
-    fps: 6,
-  },
-  tibia_cyclops: {
-    spriteId: 'tibia_mob_cyclops',
-    label: 'Tibia Cyclops (64x64, 3 frames)',
-    url: resolveTibiaAssetUrl('mobs/tibia_cyclops.png'),
-    frameWidth: 64,
-    frameHeight: 64,
-    frameCount: 3,
-    columns: 3,
-    rows: 1,
-    fps: 5,
-  },
-  tibia_vampire: {
-    spriteId: 'tibia_mob_vampire',
-    label: 'Tibia Vampire (3 frames)',
-    url: resolveTibiaAssetUrl('mobs/tibia_vampire.png'),
-    frameWidth: 32,
-    frameHeight: 32,
-    frameCount: 3,
-    columns: 3,
-    rows: 1,
-    fps: 7,
-  },
-  tibia_demon_skeleton: {
-    spriteId: 'tibia_mob_demon_skeleton',
-    label: 'Tibia Demon Skeleton (3 frames)',
-    url: resolveTibiaAssetUrl('mobs/tibia_demon_skeleton.png'),
-    frameWidth: 32,
-    frameHeight: 32,
-    frameCount: 3,
-    columns: 3,
-    rows: 1,
-    fps: 6,
-  },
-  tibia_necromancer: {
-    spriteId: 'tibia_mob_necromancer',
-    label: 'Tibia Necromancer (3 frames)',
-    url: resolveTibiaAssetUrl('mobs/tibia_necromancer.png'),
-    frameWidth: 32,
-    frameHeight: 32,
-    frameCount: 3,
-    columns: 3,
-    rows: 1,
-    fps: 6,
-  },
-  tibia_dragon_lord: {
-    spriteId: 'tibia_mob_dragon_lord',
-    label: 'Tibia Dragon Lord (64x64, 3 frames)',
-    url: resolveTibiaAssetUrl('mobs/tibia_dragon_lord.png'),
-    frameWidth: 64,
-    frameHeight: 64,
-    frameCount: 3,
-    columns: 3,
-    rows: 1,
-    fps: 6,
-  },
-  tibia_warlock: {
-    spriteId: 'tibia_mob_warlock',
-    label: 'Tibia Warlock (3 frames)',
-    url: resolveTibiaAssetUrl('mobs/tibia_warlock.png'),
-    frameWidth: 32,
-    frameHeight: 32,
-    frameCount: 3,
-    columns: 3,
-    rows: 1,
-    fps: 6,
-  },
-  tibia_demon: {
-    spriteId: 'tibia_mob_demon',
-    label: 'Tibia Demon (64x64, 3 frames)',
-    url: resolveTibiaAssetUrl('mobs/tibia_demon.png'),
-    frameWidth: 64,
-    frameHeight: 64,
-    frameCount: 3,
-    columns: 3,
-    rows: 1,
-    fps: 6,
-  },
+  // --- 22 Mobs Clássicos de tibiaData.ts ---
+  tibia_rat: makeMobMeta('tibia_rat', 3, 6),
+  cave_rat: makeMobMeta('cave_rat', 3, 6),
+  tibia_troll: makeMobMeta('tibia_troll', 3, 6),
+  tibia_scarab: makeMobMeta('tibia_scarab', 3, 7),
+  tibia_minotaur: makeMobMeta('tibia_minotaur', 3, 6),
+  tibia_poison_spider: makeMobMeta('tibia_poison_spider', 3, 8),
+  tibia_rotworm: makeMobMeta('tibia_rotworm', 6, 7),
+  tibia_slime: makeMobMeta('tibia_slime', 6, 6),
+  tibia_orc: makeMobMeta('tibia_orc', 3, 6),
+  tibia_yeti: makeMobMeta('tibia_yeti', 3, 5),
+  tibia_ghoul: makeMobMeta('tibia_ghoul', 3, 5),
+  tibia_mummy: makeMobMeta('tibia_mummy', 3, 5),
+  tibia_beholder: makeMobMeta('tibia_beholder', 3, 6),
+  tibia_fire_devil: makeMobMeta('tibia_fire_devil', 3, 7),
+  tibia_dragon: makeMobMeta('tibia_dragon', 3, 6),
+  tibia_cyclops: makeMobMeta('tibia_cyclops', 3, 5),
+  tibia_vampire: makeMobMeta('tibia_vampire', 3, 7),
+  tibia_demon_skeleton: makeMobMeta('tibia_demon_skeleton', 3, 6),
+  tibia_necromancer: makeMobMeta('tibia_necromancer', 3, 6),
+  tibia_dragon_lord: makeMobMeta('tibia_dragon_lord', 3, 6),
+  tibia_warlock: makeMobMeta('tibia_warlock', 3, 6),
+  tibia_demon: makeMobMeta('tibia_demon', 3, 6),
+
+  // --- 66 Mobs Nativos de mobData.ts (100% 32x32 Tibia Pixel Art) ---
+  training_dummy: makeMobMeta('training_dummy', 1, 1),
+  green_slime: makeMobMeta('green_slime', 3, 6),
+  wild_rabbit: makeMobMeta('wild_rabbit', 3, 7),
+  wild_wolf: makeMobMeta('wild_wolf', 3, 7),
+  cave_skeleton: makeMobMeta('cave_skeleton', 3, 6),
+  brown_bear: makeMobMeta('brown_bear', 3, 5),
+  giant_spider: makeMobMeta('giant_spider', 3, 7),
+  goblin_scout: makeMobMeta('goblin_scout', 3, 6),
+  bandit_raider: makeMobMeta('bandit_raider', 3, 6),
+  desert_outlaw: makeMobMeta('desert_outlaw', 3, 6),
+  corsair_renegade: makeMobMeta('corsair_renegade', 3, 6),
+  boss_crypt_lich: makeMobMeta('boss_crypt_lich', 3, 6),
+  boss_frost_giant: makeMobMeta('boss_frost_giant', 3, 5),
+  boss_sand_leviathan: makeMobMeta('boss_sand_leviathan', 3, 6),
+  boss_swamp_hydra: makeMobMeta('boss_swamp_hydra', 3, 6),
+  world_boss_ignis: makeMobMeta('world_boss_ignis', 3, 6),
+  forest_deer: makeMobMeta('forest_deer', 3, 6),
+  meadow_sheep: makeMobMeta('meadow_sheep', 3, 5),
+  wild_boar: makeMobMeta('wild_boar', 3, 6),
+  red_fox: makeMobMeta('red_fox', 3, 7),
+  forest_squirrel: makeMobMeta('forest_squirrel', 3, 7),
+  meadow_pheasant: makeMobMeta('meadow_pheasant', 2, 7),
+  prairie_bison: makeMobMeta('prairie_bison', 3, 5),
+  dire_owl: makeMobMeta('dire_owl', 3, 6),
+  honey_badger: makeMobMeta('honey_badger', 3, 6),
+  mountain_elk: makeMobMeta('mountain_elk', 3, 6),
+  snow_hare: makeMobMeta('snow_hare', 3, 7),
+  arctic_fox: makeMobMeta('arctic_fox', 3, 7),
+  tundra_reindeer: makeMobMeta('tundra_reindeer', 3, 6),
+  ice_lynx: makeMobMeta('ice_lynx', 3, 7),
+  mountain_goat: makeMobMeta('mountain_goat', 3, 6),
+  golden_eagle: makeMobMeta('golden_eagle', 2, 7),
+  alpine_marmot: makeMobMeta('alpine_marmot', 3, 6),
+  dire_cougar: makeMobMeta('dire_cougar', 3, 7),
+  desert_gazelle: makeMobMeta('desert_gazelle', 3, 7),
+  dune_camel: makeMobMeta('dune_camel', 3, 5),
+  sand_scorpion: makeMobMeta('sand_scorpion', 3, 7),
+  desert_fennec: makeMobMeta('desert_fennec', 3, 7),
+  dune_lizard: makeMobMeta('dune_lizard', 3, 6),
+  swamp_frog: makeMobMeta('swamp_frog', 6, 6),
+  marsh_heron: makeMobMeta('marsh_heron', 2, 6),
+  swamp_croc: makeMobMeta('swamp_croc', 3, 6),
+  bog_turtle: makeMobMeta('bog_turtle', 3, 5),
+  moss_beetle: makeMobMeta('moss_beetle', 3, 6),
+  coast_crab: makeMobMeta('coast_crab', 3, 6),
+  river_otter: makeMobMeta('river_otter', 3, 6),
+  cave_bat: makeMobMeta('cave_bat', 3, 8),
+  blind_salamander: makeMobMeta('blind_salamander', 3, 6),
+  loot_slime: makeMobMeta('loot_slime', 3, 4),
+  abyss_crawler: makeMobMeta('abyss_crawler', 3, 7),
+  poco_greenshell: makeMobMeta('poco_greenshell', 3, 5),
+  poco_dune_scarab: makeMobMeta('poco_dune_scarab', 3, 7),
+  poco_frost_mite: makeMobMeta('poco_frost_mite', 3, 6),
+  poco_dune_stalker: makeMobMeta('poco_dune_stalker', 3, 7),
+  poco_frost_wraith: makeMobMeta('poco_frost_wraith', 3, 6),
+  poco_magma_hound: makeMobMeta('poco_magma_hound', 2, 7),
+  boss_poco_verde: makeMobMeta('boss_poco_verde', 3, 6),
+  boss_poco_deserto: makeMobMeta('boss_poco_deserto', 3, 6),
+  boss_poco_pantano: makeMobMeta('boss_poco_pantano', 3, 6),
+  boss_poco_tundra: makeMobMeta('boss_poco_tundra', 3, 5),
+  boss_poco_cripta: makeMobMeta('boss_poco_cripta', 3, 6),
+  boss_poco_vulcao: makeMobMeta('boss_poco_vulcao', 3, 5),
+  boss_poco_cristal: makeMobMeta('boss_poco_cristal', 3, 6),
+  boss_poco_ruinas: makeMobMeta('boss_poco_ruinas', 3, 6),
+  boss_poco_rubi: makeMobMeta('boss_poco_rubi', 3, 6),
+  boss_poco_coracao: makeMobMeta('boss_poco_coracao', 3, 6),
 } as const satisfies Record<string, TibiaMobSpriteMeta>;
 
 export type TibiaMobAssetKey = keyof typeof TIBIA_MOB_SPRITE_META;
 
-export const TIBIA_MOB_ASSETS: Record<TibiaMobAssetKey, string> = {
-  tibia_rat: TIBIA_MOB_SPRITE_META.tibia_rat.url,
-  cave_rat: TIBIA_MOB_SPRITE_META.cave_rat.url,
-  tibia_troll: TIBIA_MOB_SPRITE_META.tibia_troll.url,
-  tibia_scarab: TIBIA_MOB_SPRITE_META.tibia_scarab.url,
-  tibia_minotaur: TIBIA_MOB_SPRITE_META.tibia_minotaur.url,
-  tibia_poison_spider: TIBIA_MOB_SPRITE_META.tibia_poison_spider.url,
-  tibia_rotworm: TIBIA_MOB_SPRITE_META.tibia_rotworm.url,
-  tibia_slime: TIBIA_MOB_SPRITE_META.tibia_slime.url,
-  tibia_orc: TIBIA_MOB_SPRITE_META.tibia_orc.url,
-  tibia_yeti: TIBIA_MOB_SPRITE_META.tibia_yeti.url,
-  tibia_ghoul: TIBIA_MOB_SPRITE_META.tibia_ghoul.url,
-  tibia_mummy: TIBIA_MOB_SPRITE_META.tibia_mummy.url,
-  tibia_beholder: TIBIA_MOB_SPRITE_META.tibia_beholder.url,
-  tibia_fire_devil: TIBIA_MOB_SPRITE_META.tibia_fire_devil.url,
-  tibia_dragon: TIBIA_MOB_SPRITE_META.tibia_dragon.url,
-  tibia_cyclops: TIBIA_MOB_SPRITE_META.tibia_cyclops.url,
-  tibia_vampire: TIBIA_MOB_SPRITE_META.tibia_vampire.url,
-  tibia_demon_skeleton: TIBIA_MOB_SPRITE_META.tibia_demon_skeleton.url,
-  tibia_necromancer: TIBIA_MOB_SPRITE_META.tibia_necromancer.url,
-  tibia_dragon_lord: TIBIA_MOB_SPRITE_META.tibia_dragon_lord.url,
-  tibia_warlock: TIBIA_MOB_SPRITE_META.tibia_warlock.url,
-  tibia_demon: TIBIA_MOB_SPRITE_META.tibia_demon.url,
-};
+export const TIBIA_MOB_ASSETS: Record<TibiaMobAssetKey, string> = Object.fromEntries(
+  Object.entries(TIBIA_MOB_SPRITE_META).map(([k, v]) => [k, v.url])
+) as Record<TibiaMobAssetKey, string>;
 
 // ============================================================================
-// 2. ITENS CLÁSSICOS DO TIBIA 7.4 (44 ícones 32x32 em public/assets/tibia/items/)
+// 2. PERSONAGENS & NPCs 32x32 (public/assets/tibia/characters/)
+// ============================================================================
+
+export const TIBIA_CHAR_SPRITE_META = {
+  player_knight: makeCharMeta('player_knight', 3, 7),
+  player_mage: makeCharMeta('player_mage', 3, 7),
+  player_hunter: makeCharMeta('player_hunter', 3, 7),
+  player_citizen: makeCharMeta('player_citizen', 3, 7),
+  npc_merchant: makeCharMeta('npc_merchant', 3, 6),
+  npc_blacksmith: makeCharMeta('npc_blacksmith', 3, 6),
+  npc_alchemist: makeCharMeta('npc_alchemist', 3, 6),
+  npc_guard: makeCharMeta('npc_guard', 3, 6),
+} as const satisfies Record<string, TibiaCharSpriteMeta>;
+
+export type TibiaCharAssetKey = keyof typeof TIBIA_CHAR_SPRITE_META;
+
+export const TIBIA_CHAR_ASSETS: Record<TibiaCharAssetKey, string> = Object.fromEntries(
+  Object.entries(TIBIA_CHAR_SPRITE_META).map(([k, v]) => [k, v.url])
+) as Record<TibiaCharAssetKey, string>;
+
+// ============================================================================
+// 3. ITENS 32x32 (44 Tibia + 105 Nativos de itemData.ts = 149 ícones 32x32)
 // ============================================================================
 
 export const TIBIA_ITEM_ASSETS = {
-  // Consumíveis (6)
+  // --- 44 Itens Clássicos de tibiaData.ts ---
   tibia_cheese: resolveTibiaAssetUrl('items/tibia_cheese.png'),
   tibia_meat: resolveTibiaAssetUrl('items/tibia_meat.png'),
   tibia_ham: resolveTibiaAssetUrl('items/tibia_ham.png'),
   tibia_dragon_ham: resolveTibiaAssetUrl('items/tibia_dragon_ham.png'),
   tibia_life_fluid: resolveTibiaAssetUrl('items/tibia_life_fluid.png'),
   tibia_mana_fluid: resolveTibiaAssetUrl('items/tibia_mana_fluid.png'),
-
-  // Tesouros e Moedas (3)
   tibia_gold_coin: resolveTibiaAssetUrl('items/tibia_gold_coin.png'),
   tibia_scarab_coin: resolveTibiaAssetUrl('items/tibia_scarab_coin.png'),
   tibia_small_emerald: resolveTibiaAssetUrl('items/tibia_small_emerald.png'),
-
-  // Armas (12)
   tibia_short_sword: resolveTibiaAssetUrl('items/tibia_short_sword.png'),
   tibia_mace: resolveTibiaAssetUrl('items/tibia_mace.png'),
   tibia_katana: resolveTibiaAssetUrl('items/tibia_katana.png'),
@@ -344,16 +239,12 @@ export const TIBIA_ITEM_ASSETS = {
   tibia_skull_staff: resolveTibiaAssetUrl('items/tibia_skull_staff.png'),
   tibia_giant_sword: resolveTibiaAssetUrl('items/tibia_giant_sword.png'),
   tibia_magic_sword: resolveTibiaAssetUrl('items/tibia_magic_sword.png'),
-
-  // Elmos (6)
   tibia_brass_helmet: resolveTibiaAssetUrl('items/tibia_brass_helmet.png'),
   tibia_viking_helmet: resolveTibiaAssetUrl('items/tibia_viking_helmet.png'),
   tibia_steel_helmet: resolveTibiaAssetUrl('items/tibia_steel_helmet.png'),
   tibia_crown_helmet: resolveTibiaAssetUrl('items/tibia_crown_helmet.png'),
   tibia_royal_helmet: resolveTibiaAssetUrl('items/tibia_royal_helmet.png'),
   tibia_demon_helmet: resolveTibiaAssetUrl('items/tibia_demon_helmet.png'),
-
-  // Armaduras (7)
   tibia_brass_armor: resolveTibiaAssetUrl('items/tibia_brass_armor.png'),
   tibia_scale_armor: resolveTibiaAssetUrl('items/tibia_scale_armor.png'),
   tibia_plate_armor: resolveTibiaAssetUrl('items/tibia_plate_armor.png'),
@@ -361,8 +252,6 @@ export const TIBIA_ITEM_ASSETS = {
   tibia_crown_armor: resolveTibiaAssetUrl('items/tibia_crown_armor.png'),
   tibia_golden_armor: resolveTibiaAssetUrl('items/tibia_golden_armor.png'),
   tibia_magic_plate_armor: resolveTibiaAssetUrl('items/tibia_magic_plate_armor.png'),
-
-  // Escudos (10)
   tibia_brass_shield: resolveTibiaAssetUrl('items/tibia_brass_shield.png'),
   tibia_plate_shield: resolveTibiaAssetUrl('items/tibia_plate_shield.png'),
   tibia_battle_shield: resolveTibiaAssetUrl('items/tibia_battle_shield.png'),
@@ -377,12 +266,120 @@ export const TIBIA_ITEM_ASSETS = {
 
 export type TibiaItemAssetKey = keyof typeof TIBIA_ITEM_ASSETS;
 
-export function getTibiaItemSpriteId(itemId: TibiaItemAssetKey): string {
-  return `tibia_item_${itemId}`;
-}
+export const NATIVE_ITEM_TIBIA_IDS = [
+  'wood_log',
+  'raw_stone',
+  'iron_ore',
+  'copper_ore',
+  'coal',
+  'herbs',
+  'plant_fiber',
+  'leather',
+  'bone',
+  'wheat',
+  'raw_fish',
+  'plank',
+  'stone_brick',
+  'iron_bar',
+  'copper_bar',
+  'flour',
+  'string',
+  'slime_goo',
+  'wolf_pelt',
+  'spider_silk',
+  'wheat_seeds',
+  'wooden_sword',
+  'iron_sword',
+  'battle_axe',
+  'hunting_bow',
+  'apprentice_staff',
+  'stone_axe',
+  'copper_axe',
+  'iron_axe',
+  'stone_pickaxe',
+  'copper_pickaxe',
+  'iron_pickaxe',
+  'iron_sickle',
+  'leather_helmet',
+  'leather_armor',
+  'iron_helmet',
+  'iron_chestplate',
+  'wooden_shield',
+  'wooden_wall_item',
+  'wooden_floor_item',
+  'campfire_item',
+  'farm_plot_item',
+  'wooden_fence_item',
+  'stone_wall_item',
+  'stone_floor_item',
+  'wooden_door_item',
+  'wooden_chest_item',
+  'wall_torch_item',
+  'wooden_chair',
+  'wooden_table',
+  'wall_torch',
+  'flower_pot',
+  'banner_red',
+  'healing_potion_minor',
+  'healing_potion_greater',
+  'mana_potion',
+  'stamina_elixir',
+  'warmth_brew',
+  'wild_berries',
+  'bread',
+  'cooked_meat',
+  'fish_stew',
+  'wolf_meat',
+  'wheat_beer',
+  'berry_wine',
+  'herbal_tea',
+  'witch_brew',
+  'skill_manual_power_strike',
+  'skill_manual_shield_wall',
+  'skill_manual_quick_snipe',
+  'skill_manual_first_aid',
+  'skill_manual_second_wind',
+  'skill_manual_arcane_spark',
+  'skill_manual_fireball',
+  'skill_manual_ice_shard',
+  'skill_manual_poison_dart',
+  'skill_manual_lightning',
+  'hearthstone_item',
+  'ruby_gem',
+  'sapphire_gem',
+  'gold_ore',
+  'ice_crystal_item',
+  'speed_ring',
+  'house_bed_item',
+  'crown_of_ancients',
+  'frostbite_greataxe',
+  'sunfire_blade',
+  'venom_fang_shield',
+  'dragonscale_armor',
+  'dragon_heart',
+  'toxic_herb_item',
+  'wild_apple',
+  'regen_leaf',
+  'thorn_resin',
+  'moon_nectar',
+  'grappling_hook',
+  'dungeon_bridge_kit',
+  'dungeon_stairs_kit',
+  'dungeon_base_kit',
+  'dungeon_rope_kit',
+  'abyssal_aether_crystal',
+  'rift_shard',
+  'rift_blade',
+  'rift_aegis',
+  'rift_elixir',
+] as const;
+
+export const NATIVE_ITEM_TIBIA_ASSETS: Record<string, string> = Object.fromEntries(
+  NATIVE_ITEM_TIBIA_IDS.map((id) => [id, resolveTibiaAssetUrl(`items/${id}.png`)])
+);
 
 // ============================================================================
-// 3. UI, STATUS E SPRITESHEETS COPIADOS DOS PROTÓTIPOS HTML5/PHASER
+// 4. UI, STATUS E SPRITESHEETS COPIADOS DOS PROTÓTIPOS HTML5/PHASER
 // ============================================================================
 
 export const TIBIA_UI_ASSETS = {
@@ -423,9 +420,39 @@ export const TIBIA_SHEET_ASSETS = {
   atlas: resolveTibiaAssetUrl('sheets/atlas.png'),
 } as const;
 
+export const TIBIA_TERRAIN_ASSETS = {
+  grass: resolveTibiaAssetUrl('terrain/grass.png'),
+  grass_mossy: resolveTibiaAssetUrl('terrain/grass_mossy.png'),
+  dirt: resolveTibiaAssetUrl('terrain/dirt.png'),
+  mud: resolveTibiaAssetUrl('terrain/mud.png'),
+  cobblestone: resolveTibiaAssetUrl('terrain/cobblestone.png'),
+  stone_wall: resolveTibiaAssetUrl('terrain/stone_wall.png'),
+  sand: resolveTibiaAssetUrl('terrain/sand.png'),
+  snow: resolveTibiaAssetUrl('terrain/snow.png'),
+  ice: resolveTibiaAssetUrl('terrain/ice.png'),
+  swamp: resolveTibiaAssetUrl('terrain/swamp.png'),
+  water: resolveTibiaAssetUrl('terrain/water.png'),
+  deep_water: resolveTibiaAssetUrl('terrain/deep_water.png'),
+  wood_floor: resolveTibiaAssetUrl('terrain/wood_floor.png'),
+  wood_wall: resolveTibiaAssetUrl('terrain/wood_wall.png'),
+  cave_floor: resolveTibiaAssetUrl('terrain/cave_floor.png'),
+  cave_wall: resolveTibiaAssetUrl('terrain/cave_wall.png'),
+  mountain_rock: resolveTibiaAssetUrl('terrain/mountain_rock.png'),
+  bedrock: resolveTibiaAssetUrl('terrain/bedrock.png'),
+  lava: resolveTibiaAssetUrl('terrain/lava.png'),
+} as const;
+
+export type TibiaTerrainAssetKey = keyof typeof TIBIA_TERRAIN_ASSETS;
+
+export function getTibiaTerrainSpriteId(key: TibiaTerrainAssetKey): string {
+  return `tibia_tile_${key}`;
+}
+
 export const TIBIA_ASSETS = {
   mobs: TIBIA_MOB_ASSETS,
-  items: TIBIA_ITEM_ASSETS,
+  characters: TIBIA_CHAR_ASSETS,
+  items: { ...TIBIA_ITEM_ASSETS, ...NATIVE_ITEM_TIBIA_ASSETS },
+  terrain: TIBIA_TERRAIN_ASSETS,
   ui: TIBIA_UI_ASSETS,
   status: TIBIA_STATUS_ASSETS,
   sheets: TIBIA_SHEET_ASSETS,
@@ -434,8 +461,8 @@ export const TIBIA_ASSETS = {
 let _tibiaSpritesRegistered = false;
 
 /**
- * Registra todos os sprites de Mobs e Itens do Tibia no SpriteManager nativo do The Well
- * como presets (não persiste no localStorage, evitando sobrecarga de cota).
+ * Registra todos os sprites 32x32 de Mobs (88), Personagens (8), Itens (149) e Terreno (19) do Tibia
+ * no SpriteManager nativo do The Well como presets (sem poluir o localStorage).
  */
 export function registerTibiaSprites(): void {
   if (_tibiaSpritesRegistered) return;
@@ -449,6 +476,27 @@ export function registerTibiaSprites(): void {
         id: meta.spriteId,
         name: meta.label,
         category: 'mob',
+        type: meta.frameCount > 1 ? 'sheet' : 'single',
+        frameWidth: meta.frameWidth,
+        frameHeight: meta.frameHeight,
+        frameCount: meta.frameCount,
+        columns: meta.columns,
+        rows: meta.rows,
+        fps: meta.fps,
+        loop: true,
+        dataUrl: meta.url,
+        isPreset: true,
+      },
+      false
+    );
+  }
+
+  for (const meta of Object.values(TIBIA_CHAR_SPRITE_META)) {
+    manager.registerSprite(
+      {
+        id: meta.spriteId,
+        name: meta.label,
+        category: 'character',
         type: 'sheet',
         frameWidth: meta.frameWidth,
         frameHeight: meta.frameHeight,
@@ -464,12 +512,37 @@ export function registerTibiaSprites(): void {
     );
   }
 
-  for (const [itemKey, url] of Object.entries(TIBIA_ITEM_ASSETS) as Array<[TibiaItemAssetKey, string]>) {
+  const allItems: Record<string, string> = {
+    ...TIBIA_ITEM_ASSETS,
+    ...NATIVE_ITEM_TIBIA_ASSETS,
+  };
+  for (const [itemKey, url] of Object.entries(allItems)) {
     manager.registerSprite(
       {
         id: getTibiaItemSpriteId(itemKey),
-        name: `Tibia Item: ${itemKey}`,
+        name: `Tibia 32x32 Item: ${itemKey}`,
         category: 'item',
+        type: 'single',
+        frameWidth: 32,
+        frameHeight: 32,
+        frameCount: 1,
+        columns: 1,
+        rows: 1,
+        fps: 1,
+        loop: false,
+        dataUrl: url,
+        isPreset: true,
+      },
+      false
+    );
+  }
+
+  for (const [terrainKey, url] of Object.entries(TIBIA_TERRAIN_ASSETS) as Array<[TibiaTerrainAssetKey, string]>) {
+    manager.registerSprite(
+      {
+        id: getTibiaTerrainSpriteId(terrainKey),
+        name: `Tibia 32x32 Tile: ${terrainKey}`,
+        category: 'tile',
         type: 'single',
         frameWidth: 32,
         frameHeight: 32,

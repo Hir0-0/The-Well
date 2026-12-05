@@ -9,7 +9,7 @@
 import { ITEMS, ItemDefinition } from './itemData';
 import { MOBS, MobDefinition } from './mobData';
 import { RECIPES, CraftingRecipe } from './recipeData';
-import { WORLD_CONFIG, WorldConfig, WorldSeeds } from './worldConfig';
+import { WORLD_CONFIG, WorldConfig, WorldSeeds, TileType } from './worldConfig';
 import { COMMODITY_BASE_PRICES, DUNGEON_COMMODITIES } from './economy';
 import {
   TIBIA_ITEMS,
@@ -17,7 +17,7 @@ import {
   TIBIA_COMMODITY_PRICES,
   TIBIA_DUNGEON_COMMODITY_IDS,
 } from './tibiaData';
-import { registerTibiaSprites } from './tibiaAssetsRegistry';
+import { registerTibiaSprites, getTibiaTerrainSpriteId } from './tibiaAssetsRegistry';
 import {
   DEFAULT_WFC_RULESETS,
   DEFAULT_WFC_HIERARCHY_CONFIG,
@@ -170,9 +170,40 @@ export class GameRegistry {
   public static wfcHierarchyConfig: WfcHierarchyConfig = cloneWfcHierarchyConfig(DEFAULT_WFC_HIERARCHY_CONFIG);
   public static cityConfig: CityGeneratorConfig = cloneCityGeneratorConfig(DEFAULT_CITY_GENERATOR_CONFIG);
   public static roadGraphOverrides: RoadGraphOverrides = cloneRoadGraphOverrides(DEFAULT_ROAD_GRAPH_OVERRIDES);
-  public static playerSpriteId: string = '';
-  public static npcSprites: Record<string, string> = {};
-  public static tileSprites: Record<number, string> = {};
+  public static playerSpriteId: string = 'tibia_char_player_knight';
+  public static npcSprites: Record<string, string> = {
+    ambient_guard: 'tibia_char_npc_guard',
+    ambient_farmer: 'tibia_char_player_citizen',
+    ambient_noble: 'tibia_char_npc_merchant',
+    ambient_scholar: 'tibia_char_player_mage',
+  };
+  public static tileSprites: Record<number, string> = {
+    [TileType.GRASS]: getTibiaTerrainSpriteId('grass'),
+    [TileType.GRASS_LUSH]: getTibiaTerrainSpriteId('grass_mossy'),
+    [TileType.GRASS_CLOVER]: getTibiaTerrainSpriteId('grass_mossy'),
+    [TileType.GRASS_WILD]: getTibiaTerrainSpriteId('grass'),
+    [TileType.GRASS_MOSSY]: getTibiaTerrainSpriteId('grass_mossy'),
+    [TileType.GRASS_SHRUB]: getTibiaTerrainSpriteId('grass_mossy'),
+    [TileType.DIRT_PATH]: getTibiaTerrainSpriteId('dirt'),
+    [TileType.COBBLESTONE]: getTibiaTerrainSpriteId('cobblestone'),
+    [TileType.WATER]: getTibiaTerrainSpriteId('water'),
+    [TileType.DEEP_WATER]: getTibiaTerrainSpriteId('deep_water'),
+    [TileType.SAND]: getTibiaTerrainSpriteId('sand'),
+    [TileType.SAND_DUNES]: getTibiaTerrainSpriteId('sand'),
+    [TileType.WOOD_FLOOR]: getTibiaTerrainSpriteId('wood_floor'),
+    [TileType.STONE_WALL]: getTibiaTerrainSpriteId('stone_wall'),
+    [TileType.WOOD_WALL]: getTibiaTerrainSpriteId('wood_wall'),
+    [TileType.MOUNTAIN_ROCK]: getTibiaTerrainSpriteId('mountain_rock'),
+    [TileType.MOUNTAIN_PEAK]: getTibiaTerrainSpriteId('mountain_rock'),
+    [TileType.CAVE_FLOOR]: getTibiaTerrainSpriteId('cave_floor'),
+    [TileType.CAVE_WALL]: getTibiaTerrainSpriteId('cave_wall'),
+    [TileType.SNOW_GROUND]: getTibiaTerrainSpriteId('snow'),
+    [TileType.SNOW_DRIFT]: getTibiaTerrainSpriteId('snow'),
+    [TileType.ICE_CRYSTAL]: getTibiaTerrainSpriteId('ice'),
+    [TileType.SWAMP_MUD]: getTibiaTerrainSpriteId('swamp'),
+    [TileType.DUNGEON_BEDROCK]: getTibiaTerrainSpriteId('bedrock'),
+    [TileType.WELL_RIM]: getTibiaTerrainSpriteId('cobblestone'),
+  };
 
   public static spells: Record<string, CustomSpell> = {
     arcane_bolt: {
@@ -406,17 +437,37 @@ export class GameRegistry {
       if (!raw) return false;
       const parsed = JSON.parse(raw) as ModPackageJSON;
       if (parsed && parsed.items && parsed.mobs && parsed.recipes) {
-        this.items = { ...ITEMS, ...TIBIA_ITEMS, ...parsed.items };
-        this.mobs = { ...MOBS, ...TIBIA_MOBS, ...parsed.mobs };
+        const mergedItems: Record<string, ItemDefinition> = { ...ITEMS, ...TIBIA_ITEMS, ...parsed.items };
+        for (const [id, def] of Object.entries(mergedItems)) {
+          const baseDef = ITEMS[id] || TIBIA_ITEMS[id as keyof typeof TIBIA_ITEMS];
+          if (baseDef) {
+            if (!def.customSpriteId && baseDef.customSpriteId) def.customSpriteId = baseDef.customSpriteId;
+            if (!def.spritePath && baseDef.spritePath) def.spritePath = baseDef.spritePath;
+          }
+        }
+        this.items = mergedItems;
+
+        const mergedMobs: Record<string, MobDefinition> = { ...MOBS, ...TIBIA_MOBS, ...parsed.mobs };
+        for (const [id, def] of Object.entries(mergedMobs)) {
+          const baseDef = MOBS[id] || TIBIA_MOBS[id];
+          if (baseDef) {
+            if (!def.customSpriteId && baseDef.customSpriteId) def.customSpriteId = baseDef.customSpriteId;
+            if (!def.spritePath && baseDef.spritePath) def.spritePath = baseDef.spritePath;
+          }
+        }
+        this.mobs = mergedMobs;
+
         this.recipes = parsed.recipes;
         if (parsed.spells) this.spells = { ...this.spells, ...parsed.spells };
         if (parsed.biomes) this.biomes = { ...DEFAULT_BIOMES, ...parsed.biomes };
         if (parsed.worldSeeds) this.worldSeeds = { ...this.worldSeeds, ...parsed.worldSeeds };
         if (parsed.chunkOverrides) this.chunkOverrides = parsed.chunkOverrides;
-        if (typeof parsed.playerSpriteId === 'string') this.playerSpriteId = parsed.playerSpriteId;
-        if (parsed.npcSprites) this.npcSprites = { ...parsed.npcSprites };
+        if (typeof parsed.playerSpriteId === 'string' && parsed.playerSpriteId.length > 0) {
+          this.playerSpriteId = parsed.playerSpriteId;
+        }
+        if (parsed.npcSprites) this.npcSprites = { ...this.npcSprites, ...parsed.npcSprites };
         if (parsed.tileSprites) {
-          const loadedTiles: Record<number, string> = {};
+          const loadedTiles: Record<number, string> = { ...this.tileSprites };
           for (const [tk, sv] of Object.entries(parsed.tileSprites)) {
             loadedTiles[Number(tk)] = sv;
           }

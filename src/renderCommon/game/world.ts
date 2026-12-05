@@ -5,7 +5,13 @@
  * world.ts - Gerenciador Procedural do Mundo 2D/2.5D em Chunks 100x100 Multi-Z (-3..+10).
  */
 
-import { WORLD_CONFIG, WorldSeeds, TileType, TILE_DEFINITIONS } from './data/worldConfig';
+import {
+  WORLD_CONFIG,
+  WorldSeeds,
+  TileType,
+  TILE_DEFINITIONS,
+  createRandomWorldSeeds,
+} from './data/worldConfig';
 import { GameRegistry } from './data/customRegistry';
 import { SettlementManager } from './settlementManager';
 import {
@@ -217,7 +223,7 @@ export class WorldManager {
   private roadGraphCache: RoadGraph | null = null;
 
   constructor(seeds?: WorldSeeds) {
-    this.seeds = seeds ? { ...seeds } : { ...GameRegistry.worldSeeds };
+    this.seeds = seeds ? { ...seeds } : createRandomWorldSeeds();
     this.wellDungeon = new WellDungeonManager(this.seeds);
   }
 

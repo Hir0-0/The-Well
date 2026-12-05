@@ -217,7 +217,7 @@ export class Renderer25D implements IRenderer {
   private readonly playerBillboard: PooledBillboard;
   private readonly lootGlowTex: THREE.CanvasTexture;
   private readonly elementAuraTextures: Record<ElementType | 'frozen', THREE.CanvasTexture>;
-  private readonly mobPool: Array<PooledBillboard & { hpBg: THREE.Mesh; hpFill: THREE.Mesh; glow: THREE.Sprite; auraSprite: THREE.Sprite }> = [];
+  private readonly mobPool: Array<PooledBillboard & { hpBg: THREE.Mesh; hpFill: THREE.Mesh; glow: THREE.Sprite; auraSprite: THREE.Sprite; boundMobId?: string }> = [];
   private readonly npcPool: PooledBillboard[] = [];
   private readonly lootPool: PooledBillboard[] = [];
   private readonly projectilePool: Array<{ sprite: THREE.Sprite; slotTex: THREE.Texture }> = [];
@@ -571,6 +571,8 @@ export class Renderer25D implements IRenderer {
       alphaTest: 0.15,
     });
     const sprite = new THREE.Sprite(mat);
+    // Pivô exatamente nos pés (base central) para que billboards 32x32 não flutuem no modo lateral do Poço
+    sprite.center.set(0.5, 0);
     sprite.visible = false;
     sprite.renderOrder = renderOrder;
     this.scene.add(sprite);
@@ -1072,7 +1074,7 @@ export class Renderer25D implements IRenderer {
       this.playerBillboard.sprite.visible = true;
       this.playerBillboard.sprite.position.set(
         player.renderX + 0.5,
-        latFeetY + 0.62 + playerBob,
+        latFeetY + playerBob,
         0.14
       );
       this.playerBillboard.shadow.visible = player.isGrounded;
@@ -1089,7 +1091,7 @@ export class Renderer25D implements IRenderer {
       this.playerBillboard.sprite.visible = true;
       this.playerBillboard.sprite.position.set(
         player.renderX + 0.5,
-        targetElevY + 0.58 + playerBob,
+        targetElevY + playerBob,
         player.renderY + 0.5
       );
       this.playerBillboard.shadow.visible = true;
@@ -1145,6 +1147,11 @@ export class Renderer25D implements IRenderer {
         : resolveMobDir8(mob, player);
       const dir8 = (((rawDir8 - camYawStepOffset) % 8 + 8) % 8) as Dir8;
       this.spriteBank.bindMob(slot.slotTex, mob, dir8, gameTime);
+      if (slot.boundMobId !== mob.mobId) {
+        slot.boundMobId = mob.mobId;
+        slot.slotTex.needsUpdate = true;
+        (slot.sprite.material as THREE.SpriteMaterial).needsUpdate = true;
+      }
 
       const isHitFlashing = (mob.hitFlashUntilSec ?? 0) > combatNow;
       const scale = (mob.def.isBoss ? 1.55 : 0.98) * (isHitFlashing ? 1.12 : 1.0);
@@ -1152,7 +1159,7 @@ export class Renderer25D implements IRenderer {
       const wallOffsetX = isInWellDungeon && mob.isClimbingWall ? (mob.climbWallSide || 1) * 0.14 : 0;
       slot.sprite.visible = true;
       slot.sprite.scale.set(scale, scale * 1.1, 1);
-      slot.sprite.position.set(mob.renderX + 0.5 + wallOffsetX, my + 0.52 * scale + bob + (isHitFlashing ? 0.06 : 0), mz);
+      slot.sprite.position.set(mob.renderX + 0.5 + wallOffsetX, my + bob + (isHitFlashing ? 0.06 : 0), mz);
       slot.sprite.material.rotation =
         isInWellDungeon && mob.isClimbingWall ? (mob.climbWallSide || 1) * 0.62 : 0;
       const sprMat = slot.sprite.material as THREE.SpriteMaterial;
@@ -1292,7 +1299,7 @@ export class Renderer25D implements IRenderer {
 
         slot.sprite.visible = true;
         slot.sprite.scale.set(1.02, 1.14, 1);
-        slot.sprite.position.set(nx + 0.5, surfY + 0.55, nz);
+        slot.sprite.position.set(nx + 0.5, surfY, nz);
         slot.shadow.visible = true;
         slot.shadow.position.set(nx + 0.5, surfY + 0.02, nz);
       }
@@ -1321,7 +1328,7 @@ export class Renderer25D implements IRenderer {
         const bob = amb.isMoving ? Math.abs(Math.sin(gameTime * 8 + amb.tileX)) * 0.04 : 0;
         slot.sprite.visible = true;
         slot.sprite.scale.set(0.95, 1.08, 1);
-        slot.sprite.position.set(amb.renderX + 0.5, surfY + 0.52 + bob, az);
+        slot.sprite.position.set(amb.renderX + 0.5, surfY + bob, az);
         slot.shadow.visible = true;
         slot.shadow.position.set(amb.renderX + 0.5, surfY + 0.02, az);
       }
@@ -1338,7 +1345,7 @@ export class Renderer25D implements IRenderer {
         this.spriteBank.bindFactionEnvoy(slot.slotTex, envoy, dir8, gameTime);
         slot.sprite.visible = true;
         slot.sprite.scale.set(1.02, 1.14, 1);
-        slot.sprite.position.set(envoy.tileX + 0.5, surfY + 0.55, envoy.tileY + 0.5);
+        slot.sprite.position.set(envoy.tileX + 0.5, surfY, envoy.tileY + 0.5);
         slot.shadow.visible = true;
         slot.shadow.position.set(envoy.tileX + 0.5, surfY + 0.02, envoy.tileY + 0.5);
       }
@@ -1363,7 +1370,7 @@ export class Renderer25D implements IRenderer {
         const bob = merc.isMoving ? Math.abs(Math.sin(gameTime * 9 + merc.tileX)) * 0.05 : 0;
         slot.sprite.visible = true;
         slot.sprite.scale.set(1.04, 1.16, 1);
-        slot.sprite.position.set(merc.renderX + 0.5, surfY + 0.56 + bob, mz);
+        slot.sprite.position.set(merc.renderX + 0.5, surfY + bob, mz);
         slot.sprite.material.opacity = merc.incapacitated ? 0.45 : 1.0;
         slot.shadow.visible = !isInWellDungeon || merc.isGrounded;
         slot.shadow.position.set(merc.renderX + 0.5, surfY + 0.02, mz);
@@ -1411,7 +1418,7 @@ export class Renderer25D implements IRenderer {
 
         slot.sprite.visible = true;
         slot.sprite.scale.set(0.78, 0.78, 1);
-        slot.sprite.position.set(loot.tileX + 0.5, surfY + 0.4 + hover, lz);
+        slot.sprite.position.set(loot.tileX + 0.5, surfY + 0.05 + Math.max(0, hover), lz);
         slot.shadow.visible = true;
         slot.shadow.position.set(loot.tileX + 0.5, surfY + 0.02, lz);
       }

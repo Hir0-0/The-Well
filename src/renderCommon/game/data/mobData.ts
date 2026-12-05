@@ -33,6 +33,7 @@ export interface MobDefinition {
   minZ?: number;
   maxZ?: number;
   customSpriteId?: string;
+  spritePath?: string;
   isBoss?: boolean;
   isWorldBoss?: boolean;
   bossTitle?: string;
@@ -50,6 +51,8 @@ export const MOBS: Record<string, MobDefinition> = {
   training_dummy: {
     id: 'training_dummy',
     name: 'Boneco de Treino',
+    customSpriteId: 'tibia_mob_training_dummy',
+    spritePath: './assets/tibia/mobs/training_dummy.png',
     maxHp: 9999,
     damage: [0, 0],
     defense: 1,
@@ -66,7 +69,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   green_slime: {
     id: 'green_slime',
-    name: 'Slime Verdejante',
+    name: 'Rat',
+    customSpriteId: 'tibia_mob_green_slime',
+    spritePath: './assets/tibia/mobs/green_slime.png',
     maxHp: 24,
     damage: [2, 5],
     defense: 1,
@@ -86,7 +91,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   wild_rabbit: {
     id: 'wild_rabbit',
-    name: 'Lebre Silvestre',
+    name: 'Rabbit',
+    customSpriteId: 'tibia_mob_wild_rabbit',
+    spritePath: './assets/tibia/mobs/wild_rabbit.png',
     maxHp: 16,
     damage: [0, 0],
     defense: 0,
@@ -111,7 +118,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   wild_wolf: {
     id: 'wild_wolf',
-    name: 'Lobo das Sombras',
+    name: 'Wolf',
+    customSpriteId: 'tibia_mob_wild_wolf',
+    spritePath: './assets/tibia/mobs/wild_wolf.png',
     maxHp: 45,
     damage: [5, 11],
     defense: 2,
@@ -139,7 +148,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   cave_skeleton: {
     id: 'cave_skeleton',
-    name: 'Guerreiro Esqueleto',
+    name: 'Skeleton',
+    customSpriteId: 'tibia_mob_cave_skeleton',
+    spritePath: './assets/tibia/mobs/cave_skeleton.png',
     maxHp: 55,
     damage: [7, 14],
     defense: 3,
@@ -159,7 +170,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   brown_bear: {
     id: 'brown_bear',
-    name: 'Urso Pardo Selvagem',
+    name: 'Bear',
+    customSpriteId: 'tibia_mob_brown_bear',
+    spritePath: './assets/tibia/mobs/brown_bear.png',
     maxHp: 85,
     damage: [10, 18],
     defense: 5,
@@ -185,7 +198,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   giant_spider: {
     id: 'giant_spider',
-    name: 'Aranha Tece-Sombras',
+    name: 'Giant Spider',
+    customSpriteId: 'tibia_mob_giant_spider',
+    spritePath: './assets/tibia/mobs/giant_spider.png',
     maxHp: 38,
     damage: [6, 12],
     defense: 2,
@@ -209,7 +224,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   goblin_scout: {
     id: 'goblin_scout',
-    name: 'Batedor Goblin',
+    name: 'Goblin',
+    customSpriteId: 'tibia_mob_goblin_scout',
+    spritePath: './assets/tibia/mobs/goblin_scout.png',
     maxHp: 42,
     damage: [4, 9],
     defense: 2,
@@ -229,7 +246,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   bandit_raider: {
     id: 'bandit_raider',
-    name: 'Salteador de Estrada',
+    name: 'Wild Warrior',
+    customSpriteId: 'tibia_mob_bandit_raider',
+    spritePath: './assets/tibia/mobs/bandit_raider.png',
     maxHp: 48,
     damage: [6, 11],
     defense: 3,
@@ -251,7 +270,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   desert_outlaw: {
     id: 'desert_outlaw',
-    name: 'Incursor das Dunas',
+    name: 'Hunter',
+    customSpriteId: 'tibia_mob_desert_outlaw',
+    spritePath: './assets/tibia/mobs/desert_outlaw.png',
     maxHp: 56,
     damage: [8, 14],
     defense: 3,
@@ -273,7 +294,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   corsair_renegade: {
     id: 'corsair_renegade',
-    name: 'Corsário Renegado',
+    name: 'Smuggler',
+    customSpriteId: 'tibia_mob_corsair_renegade',
+    spritePath: './assets/tibia/mobs/corsair_renegade.png',
     maxHp: 64,
     damage: [10, 16],
     defense: 4,
@@ -298,6 +321,8 @@ export const MOBS: Record<string, MobDefinition> = {
   boss_crypt_lich: {
     id: 'boss_crypt_lich',
     name: 'Arquilich Malakor',
+    customSpriteId: 'tibia_mob_boss_crypt_lich',
+    spritePath: './assets/tibia/mobs/boss_crypt_lich.png',
     bossTitle: 'Senhor da Cripta dos Antigos',
     maxHp: 420,
     damage: [14, 24],
@@ -328,6 +353,8 @@ export const MOBS: Record<string, MobDefinition> = {
   boss_frost_giant: {
     id: 'boss_frost_giant',
     name: 'Jotun Skadi',
+    customSpriteId: 'tibia_mob_boss_frost_giant',
+    spritePath: './assets/tibia/mobs/boss_frost_giant.png',
     bossTitle: 'Titã da Tundra Glacial',
     maxHp: 520,
     damage: [18, 30],
@@ -355,6 +382,8 @@ export const MOBS: Record<string, MobDefinition> = {
   boss_sand_leviathan: {
     id: 'boss_sand_leviathan',
     name: 'Anúbis Khem',
+    customSpriteId: 'tibia_mob_boss_sand_leviathan',
+    spritePath: './assets/tibia/mobs/boss_sand_leviathan.png',
     bossTitle: 'Guardião das Dunas Escaldantes',
     maxHp: 460,
     damage: [16, 27],
@@ -382,6 +411,8 @@ export const MOBS: Record<string, MobDefinition> = {
   boss_swamp_hydra: {
     id: 'boss_swamp_hydra',
     name: 'Hidra Vespera',
+    customSpriteId: 'tibia_mob_boss_swamp_hydra',
+    spritePath: './assets/tibia/mobs/boss_swamp_hydra.png',
     bossTitle: 'Terror do Pântano dos Murmúrios',
     maxHp: 480,
     damage: [15, 25],
@@ -409,6 +440,8 @@ export const MOBS: Record<string, MobDefinition> = {
   world_boss_ignis: {
     id: 'world_boss_ignis',
     name: 'Ignis Rex',
+    customSpriteId: 'tibia_mob_world_boss_ignis',
+    spritePath: './assets/tibia/mobs/world_boss_ignis.png',
     bossTitle: 'World Boss • Dragão Ancestral do Cataclismo',
     maxHp: 1200,
     damage: [22, 36],
@@ -441,7 +474,9 @@ export const MOBS: Record<string, MobDefinition> = {
   // 1. Floresta e Planícies
   forest_deer: {
     id: 'forest_deer',
-    name: 'Cervo da Floresta',
+    name: 'Deer',
+    customSpriteId: 'tibia_mob_forest_deer',
+    spritePath: './assets/tibia/mobs/forest_deer.png',
     maxHp: 34,
     damage: [0, 0],
     defense: 1,
@@ -467,7 +502,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   meadow_sheep: {
     id: 'meadow_sheep',
-    name: 'Ovelha dos Campos',
+    name: 'Sheep',
+    customSpriteId: 'tibia_mob_meadow_sheep',
+    spritePath: './assets/tibia/mobs/meadow_sheep.png',
     maxHp: 28,
     damage: [0, 0],
     defense: 1,
@@ -492,7 +529,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   wild_boar: {
     id: 'wild_boar',
-    name: 'Javali Selvagem',
+    name: 'Boar',
+    customSpriteId: 'tibia_mob_wild_boar',
+    spritePath: './assets/tibia/mobs/wild_boar.png',
     maxHp: 52,
     damage: [5, 10],
     defense: 3,
@@ -518,7 +557,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   red_fox: {
     id: 'red_fox',
-    name: 'Raposa Vermelha',
+    name: 'Fox',
+    customSpriteId: 'tibia_mob_red_fox',
+    spritePath: './assets/tibia/mobs/red_fox.png',
     maxHp: 26,
     damage: [3, 6],
     defense: 1,
@@ -545,6 +586,8 @@ export const MOBS: Record<string, MobDefinition> = {
   forest_squirrel: {
     id: 'forest_squirrel',
     name: 'Esquilo das Copas',
+    customSpriteId: 'tibia_mob_forest_squirrel',
+    spritePath: './assets/tibia/mobs/forest_squirrel.png',
     maxHp: 12,
     damage: [0, 0],
     defense: 0,
@@ -569,6 +612,8 @@ export const MOBS: Record<string, MobDefinition> = {
   meadow_pheasant: {
     id: 'meadow_pheasant',
     name: 'Faisão Dourado',
+    customSpriteId: 'tibia_mob_meadow_pheasant',
+    spritePath: './assets/tibia/mobs/meadow_pheasant.png',
     maxHp: 16,
     damage: [0, 0],
     defense: 0,
@@ -593,6 +638,8 @@ export const MOBS: Record<string, MobDefinition> = {
   prairie_bison: {
     id: 'prairie_bison',
     name: 'Bisão da Campina',
+    customSpriteId: 'tibia_mob_prairie_bison',
+    spritePath: './assets/tibia/mobs/prairie_bison.png',
     maxHp: 95,
     damage: [8, 15],
     defense: 5,
@@ -619,6 +666,8 @@ export const MOBS: Record<string, MobDefinition> = {
   dire_owl: {
     id: 'dire_owl',
     name: 'Coruja Real Noturna',
+    customSpriteId: 'tibia_mob_dire_owl',
+    spritePath: './assets/tibia/mobs/dire_owl.png',
     maxHp: 24,
     damage: [4, 7],
     defense: 1,
@@ -643,7 +692,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   honey_badger: {
     id: 'honey_badger',
-    name: 'Texugo Feroz',
+    name: 'Badger',
+    customSpriteId: 'tibia_mob_honey_badger',
+    spritePath: './assets/tibia/mobs/honey_badger.png',
     maxHp: 38,
     damage: [5, 9],
     defense: 3,
@@ -671,6 +722,8 @@ export const MOBS: Record<string, MobDefinition> = {
   mountain_elk: {
     id: 'mountain_elk',
     name: 'Alce das Montanhas',
+    customSpriteId: 'tibia_mob_mountain_elk',
+    spritePath: './assets/tibia/mobs/mountain_elk.png',
     maxHp: 62,
     damage: [5, 9],
     defense: 3,
@@ -699,6 +752,8 @@ export const MOBS: Record<string, MobDefinition> = {
   snow_hare: {
     id: 'snow_hare',
     name: 'Lebre Polar',
+    customSpriteId: 'tibia_mob_snow_hare',
+    spritePath: './assets/tibia/mobs/snow_hare.png',
     maxHp: 18,
     damage: [0, 0],
     defense: 0,
@@ -725,7 +780,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   arctic_fox: {
     id: 'arctic_fox',
-    name: 'Raposa do Ártico',
+    name: 'Winter Wolf',
+    customSpriteId: 'tibia_mob_arctic_fox',
+    spritePath: './assets/tibia/mobs/arctic_fox.png',
     maxHp: 28,
     damage: [4, 8],
     defense: 1,
@@ -754,6 +811,8 @@ export const MOBS: Record<string, MobDefinition> = {
   tundra_reindeer: {
     id: 'tundra_reindeer',
     name: 'Rena Boreal',
+    customSpriteId: 'tibia_mob_tundra_reindeer',
+    spritePath: './assets/tibia/mobs/tundra_reindeer.png',
     maxHp: 44,
     damage: [0, 0],
     defense: 2,
@@ -781,7 +840,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   ice_lynx: {
     id: 'ice_lynx',
-    name: 'Lince das Neves',
+    name: 'War Wolf',
+    customSpriteId: 'tibia_mob_ice_lynx',
+    spritePath: './assets/tibia/mobs/ice_lynx.png',
     maxHp: 48,
     damage: [7, 13],
     defense: 2,
@@ -810,6 +871,8 @@ export const MOBS: Record<string, MobDefinition> = {
   mountain_goat: {
     id: 'mountain_goat',
     name: 'Cabra dos Penhascos',
+    customSpriteId: 'tibia_mob_mountain_goat',
+    spritePath: './assets/tibia/mobs/mountain_goat.png',
     maxHp: 36,
     damage: [3, 6],
     defense: 2,
@@ -838,6 +901,8 @@ export const MOBS: Record<string, MobDefinition> = {
   golden_eagle: {
     id: 'golden_eagle',
     name: 'Águia Real dos Picos',
+    customSpriteId: 'tibia_mob_golden_eagle',
+    spritePath: './assets/tibia/mobs/golden_eagle.png',
     maxHp: 32,
     damage: [6, 11],
     defense: 1,
@@ -864,6 +929,8 @@ export const MOBS: Record<string, MobDefinition> = {
   alpine_marmot: {
     id: 'alpine_marmot',
     name: 'Marmota Alpina',
+    customSpriteId: 'tibia_mob_alpine_marmot',
+    spritePath: './assets/tibia/mobs/alpine_marmot.png',
     maxHp: 18,
     damage: [0, 0],
     defense: 1,
@@ -890,7 +957,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   dire_cougar: {
     id: 'dire_cougar',
-    name: 'Puma das Cordilheiras',
+    name: 'Lion',
+    customSpriteId: 'tibia_mob_dire_cougar',
+    spritePath: './assets/tibia/mobs/dire_cougar.png',
     maxHp: 64,
     damage: [9, 16],
     defense: 3,
@@ -922,6 +991,8 @@ export const MOBS: Record<string, MobDefinition> = {
   desert_gazelle: {
     id: 'desert_gazelle',
     name: 'Gazela das Dunas',
+    customSpriteId: 'tibia_mob_desert_gazelle',
+    spritePath: './assets/tibia/mobs/desert_gazelle.png',
     maxHp: 28,
     damage: [0, 0],
     defense: 1,
@@ -947,6 +1018,8 @@ export const MOBS: Record<string, MobDefinition> = {
   dune_camel: {
     id: 'dune_camel',
     name: 'Camelo Selvagem',
+    customSpriteId: 'tibia_mob_dune_camel',
+    spritePath: './assets/tibia/mobs/dune_camel.png',
     maxHp: 78,
     damage: [4, 8],
     defense: 4,
@@ -971,7 +1044,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   sand_scorpion: {
     id: 'sand_scorpion',
-    name: 'Escorpião Escarlate',
+    name: 'Scorpion',
+    customSpriteId: 'tibia_mob_sand_scorpion',
+    spritePath: './assets/tibia/mobs/sand_scorpion.png',
     maxHp: 42,
     damage: [7, 13],
     defense: 4,
@@ -997,6 +1072,8 @@ export const MOBS: Record<string, MobDefinition> = {
   desert_fennec: {
     id: 'desert_fennec',
     name: 'Feneco do Oásis',
+    customSpriteId: 'tibia_mob_desert_fennec',
+    spritePath: './assets/tibia/mobs/desert_fennec.png',
     maxHp: 18,
     damage: [2, 5],
     defense: 0,
@@ -1020,7 +1097,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   dune_lizard: {
     id: 'dune_lizard',
-    name: 'Lagarto das Dunas',
+    name: 'Cobra',
+    customSpriteId: 'tibia_mob_dune_lizard',
+    spritePath: './assets/tibia/mobs/dune_lizard.png',
     maxHp: 22,
     damage: [3, 6],
     defense: 2,
@@ -1046,7 +1125,9 @@ export const MOBS: Record<string, MobDefinition> = {
   // 4. Pântano, Rios e Costa
   swamp_frog: {
     id: 'swamp_frog',
-    name: 'Sapo Gigante do Brejo',
+    name: 'Slime',
+    customSpriteId: 'tibia_mob_swamp_frog',
+    spritePath: './assets/tibia/mobs/swamp_frog.png',
     maxHp: 22,
     damage: [2, 4],
     defense: 1,
@@ -1072,6 +1153,8 @@ export const MOBS: Record<string, MobDefinition> = {
   marsh_heron: {
     id: 'marsh_heron',
     name: 'Garça dos Juncos',
+    customSpriteId: 'tibia_mob_marsh_heron',
+    spritePath: './assets/tibia/mobs/marsh_heron.png',
     maxHp: 24,
     damage: [2, 5],
     defense: 1,
@@ -1096,7 +1179,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   swamp_croc: {
     id: 'swamp_croc',
-    name: 'Crocodilo do Lodo',
+    name: 'Swamp Troll',
+    customSpriteId: 'tibia_mob_swamp_croc',
+    spritePath: './assets/tibia/mobs/swamp_croc.png',
     maxHp: 76,
     damage: [9, 17],
     defense: 5,
@@ -1122,7 +1207,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   bog_turtle: {
     id: 'bog_turtle',
-    name: 'Tartaruga Casco-Musgo',
+    name: 'Tortoise',
+    customSpriteId: 'tibia_mob_bog_turtle',
+    spritePath: './assets/tibia/mobs/bog_turtle.png',
     maxHp: 46,
     damage: [2, 5],
     defense: 6,
@@ -1146,7 +1233,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   moss_beetle: {
     id: 'moss_beetle',
-    name: 'Besouro Esmeralda',
+    name: 'Bug',
+    customSpriteId: 'tibia_mob_moss_beetle',
+    spritePath: './assets/tibia/mobs/moss_beetle.png',
     maxHp: 20,
     damage: [2, 4],
     defense: 3,
@@ -1171,6 +1260,8 @@ export const MOBS: Record<string, MobDefinition> = {
   coast_crab: {
     id: 'coast_crab',
     name: 'Caranguejo da Maré',
+    customSpriteId: 'tibia_mob_coast_crab',
+    spritePath: './assets/tibia/mobs/coast_crab.png',
     maxHp: 24,
     damage: [3, 6],
     defense: 4,
@@ -1194,6 +1285,8 @@ export const MOBS: Record<string, MobDefinition> = {
   river_otter: {
     id: 'river_otter',
     name: 'Lontra Fluvial',
+    customSpriteId: 'tibia_mob_river_otter',
+    spritePath: './assets/tibia/mobs/river_otter.png',
     maxHp: 26,
     damage: [3, 6],
     defense: 1,
@@ -1220,7 +1313,9 @@ export const MOBS: Record<string, MobDefinition> = {
   // 5. Subsolo / Mini-Dungeons (Z = -3 até -1)
   cave_bat: {
     id: 'cave_bat',
-    name: 'Morcego das Cavernas',
+    name: 'Cave Bat',
+    customSpriteId: 'tibia_mob_cave_bat',
+    spritePath: './assets/tibia/mobs/cave_bat.png',
     maxHp: 22,
     damage: [4, 7],
     defense: 1,
@@ -1250,7 +1345,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   blind_salamander: {
     id: 'blind_salamander',
-    name: 'Salamandra Bioluminescente',
+    name: 'Larva',
+    customSpriteId: 'tibia_mob_blind_salamander',
+    spritePath: './assets/tibia/mobs/blind_salamander.png',
     maxHp: 30,
     damage: [3, 6],
     defense: 2,
@@ -1279,6 +1376,8 @@ export const MOBS: Record<string, MobDefinition> = {
   loot_slime: {
     id: 'loot_slime',
     name: 'Loot Slime',
+    customSpriteId: 'tibia_mob_loot_slime',
+    spritePath: './assets/tibia/mobs/loot_slime.png',
     maxHp: 45,
     damage: [0, 0],
     defense: 1,
@@ -1299,7 +1398,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   abyss_crawler: {
     id: 'abyss_crawler',
-    name: 'Rastejante Abissal',
+    name: 'Ancient Scarab',
+    customSpriteId: 'tibia_mob_abyss_crawler',
+    spritePath: './assets/tibia/mobs/abyss_crawler.png',
     maxHp: 38,
     damage: [5, 9],
     defense: 2,
@@ -1327,7 +1428,9 @@ export const MOBS: Record<string, MobDefinition> = {
   // 7. Ecossistema Adaptado por Bioma do Poço (Patch 3.0 - Etapa D.3)
   poco_greenshell: {
     id: 'poco_greenshell',
-    name: 'Casco-Musgo Abissal',
+    name: 'Tortoise Abissal',
+    customSpriteId: 'tibia_mob_poco_greenshell',
+    spritePath: './assets/tibia/mobs/poco_greenshell.png',
     maxHp: 28,
     damage: [1, 3],
     defense: 3,
@@ -1354,7 +1457,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   poco_dune_scarab: {
     id: 'poco_dune_scarab',
-    name: 'Escaravelho das Dunas',
+    name: 'Scarab',
+    customSpriteId: 'tibia_mob_poco_dune_scarab',
+    spritePath: './assets/tibia/mobs/poco_dune_scarab.png',
     maxHp: 32,
     damage: [2, 5],
     defense: 4,
@@ -1379,7 +1484,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   poco_frost_mite: {
     id: 'poco_frost_mite',
-    name: 'Ácaro Glacial',
+    name: 'Frost Troll',
+    customSpriteId: 'tibia_mob_poco_frost_mite',
+    spritePath: './assets/tibia/mobs/poco_frost_mite.png',
     maxHp: 34,
     damage: [3, 6],
     defense: 3,
@@ -1404,7 +1511,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   poco_dune_stalker: {
     id: 'poco_dune_stalker',
-    name: 'Predador das Areias',
+    name: 'Stalker',
+    customSpriteId: 'tibia_mob_poco_dune_stalker',
+    spritePath: './assets/tibia/mobs/poco_dune_stalker.png',
     maxHp: 62,
     damage: [9, 15],
     defense: 4,
@@ -1429,7 +1538,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   poco_frost_wraith: {
     id: 'poco_frost_wraith',
-    name: 'Espectro Gélido',
+    name: 'Ghost',
+    customSpriteId: 'tibia_mob_poco_frost_wraith',
+    spritePath: './assets/tibia/mobs/poco_frost_wraith.png',
     maxHp: 72,
     damage: [11, 18],
     defense: 5,
@@ -1454,7 +1565,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   poco_magma_hound: {
     id: 'poco_magma_hound',
-    name: 'Cão de Basalto',
+    name: 'Fire Elemental',
+    customSpriteId: 'tibia_mob_poco_magma_hound',
+    spritePath: './assets/tibia/mobs/poco_magma_hound.png',
     maxHp: 88,
     damage: [14, 22],
     defense: 6,
@@ -1481,7 +1594,9 @@ export const MOBS: Record<string, MobDefinition> = {
   // 8. 10 Bosses de Arena de O Poço (Andares 10, 20, ..., 100 — Patch 3.0 Etapa D.2)
   boss_poco_verde: {
     id: 'boss_poco_verde',
-    name: 'Guardião Silvestre',
+    name: 'Orc Warlord',
+    customSpriteId: 'tibia_mob_boss_poco_verde',
+    spritePath: './assets/tibia/mobs/boss_poco_verde.png',
     bossTitle: 'Senhor do Andar 10 · Claustro Verdejante',
     maxHp: 320,
     damage: [12, 19],
@@ -1509,7 +1624,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   boss_poco_deserto: {
     id: 'boss_poco_deserto',
-    name: 'Faraó das Dunas',
+    name: 'Pharaoh Ashmunrah',
+    customSpriteId: 'tibia_mob_boss_poco_deserto',
+    spritePath: './assets/tibia/mobs/boss_poco_deserto.png',
     bossTitle: 'Senhor do Andar 20 · Abismo das Dunas',
     maxHp: 440,
     damage: [15, 24],
@@ -1536,7 +1653,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   boss_poco_pantano: {
     id: 'boss_poco_pantano',
-    name: 'Soberano do Lodo',
+    name: 'Elder Beholder',
+    customSpriteId: 'tibia_mob_boss_poco_pantano',
+    spritePath: './assets/tibia/mobs/boss_poco_pantano.png',
     bossTitle: 'Senhor do Andar 30 · Fosso Pantanoso',
     maxHp: 560,
     damage: [17, 27],
@@ -1563,7 +1682,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   boss_poco_tundra: {
     id: 'boss_poco_tundra',
-    name: 'Colosso Glacial',
+    name: 'Yeti Colosso',
+    customSpriteId: 'tibia_mob_boss_poco_tundra',
+    spritePath: './assets/tibia/mobs/boss_poco_tundra.png',
     bossTitle: 'Senhor do Andar 40 · Fenda Glacial',
     maxHp: 680,
     damage: [19, 30],
@@ -1590,7 +1711,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   boss_poco_cripta: {
     id: 'boss_poco_cripta',
-    name: 'Lich do Ossuário',
+    name: 'Lich Lord',
+    customSpriteId: 'tibia_mob_boss_poco_cripta',
+    spritePath: './assets/tibia/mobs/boss_poco_cripta.png',
     bossTitle: 'Senhor do Andar 50 · Ossuário Sombrio',
     maxHp: 820,
     damage: [21, 33],
@@ -1617,7 +1740,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   boss_poco_vulcao: {
     id: 'boss_poco_vulcao',
-    name: 'Titã da Forja',
+    name: 'Behemoth da Forja',
+    customSpriteId: 'tibia_mob_boss_poco_vulcao',
+    spritePath: './assets/tibia/mobs/boss_poco_vulcao.png',
     bossTitle: 'Senhor do Andar 60 · Forja de Basalto',
     maxHp: 960,
     damage: [23, 36],
@@ -1644,7 +1769,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   boss_poco_cristal: {
     id: 'boss_poco_cristal',
-    name: 'Sentinela Prismática',
+    name: 'Blue Djinn Sentinela',
+    customSpriteId: 'tibia_mob_boss_poco_cristal',
+    spritePath: './assets/tibia/mobs/boss_poco_cristal.png',
     bossTitle: 'Senhor do Andar 70 · Gruta Prismática',
     maxHp: 1120,
     damage: [25, 39],
@@ -1671,7 +1798,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   boss_poco_ruinas: {
     id: 'boss_poco_ruinas',
-    name: 'Marechal da Cidadela',
+    name: 'Hero Marechal',
+    customSpriteId: 'tibia_mob_boss_poco_ruinas',
+    spritePath: './assets/tibia/mobs/boss_poco_ruinas.png',
     bossTitle: 'Senhor do Andar 80 · Cidadela Partida',
     maxHp: 1280,
     damage: [27, 42],
@@ -1698,7 +1827,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   boss_poco_rubi: {
     id: 'boss_poco_rubi',
-    name: 'Barão Carmesim',
+    name: 'Demon Barão',
+    customSpriteId: 'tibia_mob_boss_poco_rubi',
+    spritePath: './assets/tibia/mobs/boss_poco_rubi.png',
     bossTitle: 'Senhor do Andar 90 · Abismo Carmesim',
     maxHp: 1450,
     damage: [30, 46],
@@ -1725,7 +1856,9 @@ export const MOBS: Record<string, MobDefinition> = {
   },
   boss_poco_coracao: {
     id: 'boss_poco_coracao',
-    name: 'Núcleo Abissal Eterno',
+    name: 'Orshabaal (Núcleo Abissal)',
+    customSpriteId: 'tibia_mob_boss_poco_coracao',
+    spritePath: './assets/tibia/mobs/boss_poco_coracao.png',
     bossTitle: 'Guardião Supremo do Andar 100 · Coração do Poço',
     maxHp: 1800,
     damage: [34, 52],

@@ -20,6 +20,10 @@ import type { ProceduralTexturePack25D } from './proceduralTextures';
 import type { ModelLoader3D } from './modelLoader3D';
 import { getDungeonBiomeForFloor } from '../renderCommon/world/wellDungeon';
 import {
+  TIBIA_TERRAIN_ASSETS,
+  type TibiaTerrainAssetKey,
+} from '../renderCommon/game/data/tibiaAssetsRegistry';
+import {
   FloraAtlasCell,
   buildCrossPlaneGeometry,
   getAtlasUvRect,
@@ -30,12 +34,106 @@ import {
   syncCrossPlaneOverrides,
 } from './crossPlane25d';
 
+function resolveTerrainTextureKey(
+  tile: TileType,
+  inLateralWell: boolean,
+  biomeId?: string
+): TibiaTerrainAssetKey {
+  if (inLateralWell) {
+    if (tile === TileType.DUNGEON_BEDROCK) return 'bedrock';
+    if (tile === TileType.CAVE_WALL) {
+      if (biomeId === 'poco_vulcao' || biomeId === 'poco_rubi' || biomeId === 'poco_coracao') return 'bedrock';
+      if (biomeId === 'poco_tundra' || biomeId === 'poco_cristal') return 'ice';
+      return 'cave_wall';
+    }
+    if (tile === TileType.MOUNTAIN_PEAK) {
+      return biomeId === 'poco_vulcao' ? 'lava' : 'mountain_rock';
+    }
+    if (tile === TileType.MOUNTAIN_ROCK || tile === TileType.ORE_STONE || tile === TileType.ORE_COPPER || tile === TileType.ORE_IRON || tile === TileType.ORE_GOLD) {
+      return 'mountain_rock';
+    }
+    if (tile === TileType.STONE_WALL) return 'stone_wall';
+    if (tile === TileType.SAND || tile === TileType.SAND_DUNES) return 'sand';
+    if (tile === TileType.SNOW_GROUND || tile === TileType.SNOW_DRIFT) return 'snow';
+    if (tile === TileType.ICE_CRYSTAL || tile === TileType.CAVE_CRYSTAL) return 'ice';
+    if (tile === TileType.SWAMP_MUD) return 'swamp';
+    if (tile === TileType.GRASS_MOSSY || tile === TileType.GRASS_LUSH || tile === TileType.GRASS) return 'grass_mossy';
+    if (tile === TileType.COBBLESTONE) return 'cobblestone';
+    if (tile === TileType.WOOD_FLOOR) return 'wood_floor';
+    if (tile === TileType.WOOD_WALL) return 'wood_wall';
+    if (tile === TileType.DRY_LEAVES) return 'dirt';
+    return 'cave_floor';
+  }
+
+  // Overworld & Subsolo
+  switch (tile) {
+    case TileType.GRASS_LUSH:
+    case TileType.GRASS_CLOVER:
+    case TileType.GRASS_MOSSY:
+    case TileType.GRASS_SHRUB:
+    case TileType.FERN:
+      return 'grass_mossy';
+    case TileType.DIRT_PATH:
+    case TileType.DRY_LEAVES:
+      return 'dirt';
+    case TileType.COBBLESTONE:
+    case TileType.WELL_RIM:
+    case TileType.STAIRS_UP:
+    case TileType.STAIRS_DOWN:
+    case TileType.RAMP_UP:
+    case TileType.RAMP_DOWN:
+      return 'cobblestone';
+    case TileType.SAND:
+    case TileType.SAND_DUNES:
+    case TileType.CACTUS:
+      return 'sand';
+    case TileType.SNOW_GROUND:
+    case TileType.SNOW_DRIFT:
+      return 'snow';
+    case TileType.ICE_CRYSTAL:
+    case TileType.CAVE_CRYSTAL:
+      return 'ice';
+    case TileType.SWAMP_MUD:
+    case TileType.TOXIC_HERB:
+    case TileType.REEDS:
+      return 'swamp';
+    case TileType.WOOD_FLOOR:
+    case TileType.DUNGEON_BRIDGE:
+      return 'wood_floor';
+    case TileType.WOOD_WALL:
+      return 'wood_wall';
+    case TileType.STONE_WALL:
+      return 'stone_wall';
+    case TileType.MOUNTAIN_ROCK:
+    case TileType.MOUNTAIN_PEAK:
+    case TileType.MOSS_STONE:
+    case TileType.ORE_STONE:
+    case TileType.ORE_COPPER:
+    case TileType.ORE_IRON:
+    case TileType.ORE_GOLD:
+      return 'mountain_rock';
+    case TileType.CAVE_WALL:
+      return 'cave_wall';
+    case TileType.CAVE_FLOOR:
+      return 'cave_floor';
+    case TileType.DUNGEON_BEDROCK:
+      return 'bedrock';
+    case TileType.WATER:
+      return 'water';
+    case TileType.DEEP_WATER:
+      return 'deep_water';
+    default:
+      return 'grass';
+  }
+}
+
 export const SECTOR_SIZE = 16;
 export const ELEVATION_STEP_Y = 0.52;
 
 const _dummy = new THREE.Object3D();
 const _color = new THREE.Color();
 const _depthTintColor = new THREE.Color(0x0c1426);
+const _biomeTintColor = new THREE.Color();
 const _occRel = new THREE.Vector3();
 const _hsl = { h: 0, s: 0, l: 0 };
 const _frustum = new THREE.Frustum();
@@ -162,6 +260,9 @@ export class Terrain25DBuilder {
   // Texturas & Materiais compartilhados
   private readonly floraAtlasTex: THREE.CanvasTexture;
   private readonly animatedWaterTex: THREE.CanvasTexture;
+  private readonly tibiaTerrainTextures: Record<TibiaTerrainAssetKey, THREE.Texture>;
+  private readonly tibiaTerrainMaterials: Record<TibiaTerrainAssetKey, THREE.MeshStandardMaterial>;
+  private readonly tibiaWallMaterials: Record<TibiaTerrainAssetKey, THREE.MeshStandardMaterial>;
   private readonly groundMat: THREE.MeshStandardMaterial;
   private readonly waterMat: THREE.MeshStandardMaterial;
   private readonly dungeonWaterMat: THREE.ShaderMaterial;
@@ -245,22 +346,59 @@ export class Terrain25DBuilder {
     this.floraAtlasTex = createCrossPlaneAtlasTexture();
     this.animatedWaterTex = createAnimatedWaterAtlasTexture();
 
+    // Fase 3: Texturas 32x32 Pixel Art do Tibia para terrenos 3D (O Poço + Overworld) com THREE.NearestFilter
+    const tibiaTexLoader = new THREE.TextureLoader();
+    const loadedTextures = {} as Record<TibiaTerrainAssetKey, THREE.Texture>;
+    const loadedGroundMats = {} as Record<TibiaTerrainAssetKey, THREE.MeshStandardMaterial>;
+    const loadedWallMats = {} as Record<TibiaTerrainAssetKey, THREE.MeshStandardMaterial>;
+    for (const key of Object.keys(TIBIA_TERRAIN_ASSETS) as TibiaTerrainAssetKey[]) {
+      const tex = tibiaTexLoader.load(TIBIA_TERRAIN_ASSETS[key]);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.magFilter = THREE.NearestFilter;
+      tex.minFilter = THREE.NearestFilter;
+      tex.generateMipmaps = false;
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      loadedTextures[key] = tex;
+
+      loadedGroundMats[key] = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        map: tex,
+        roughness: 0.92,
+        metalness: 0.02,
+        envMapIntensity: 0.16,
+      });
+
+      const wMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        map: tex,
+        roughness: 0.86,
+        metalness: 0.06,
+        envMapIntensity: 0.22,
+      });
+      this.applyOcclusionShader(wMat, false, 'wall_occlusion_v1');
+      loadedWallMats[key] = wMat;
+    }
+    this.tibiaTerrainTextures = loadedTextures;
+    this.tibiaTerrainMaterials = loadedGroundMats;
+    this.tibiaWallMaterials = loadedWallMats;
+
     this.groundMat = new THREE.MeshStandardMaterial({
       color: 0xffffff,
-      map: textures.tileGrain,
+      map: this.tibiaTerrainTextures.grass,
       roughness: 0.92,
       metalness: 0.02,
       envMapIntensity: 0.18,
     });
 
     this.waterMat = new THREE.MeshStandardMaterial({
-      color: 0x3b82f6,
-      map: this.animatedWaterTex,
-      roughness: 0.14,
-      metalness: 0.14,
+      color: 0xffffff,
+      map: this.tibiaTerrainTextures.water,
+      roughness: 0.18,
+      metalness: 0.12,
       transparent: true,
-      opacity: 0.8,
-      envMapIntensity: 0.48,
+      opacity: 0.88,
+      envMapIntensity: 0.42,
     });
     this.waterMat.onBeforeCompile = (shader) => {
       shader.uniforms.uWaterTime = this.waterShaderUniforms.uTime;
@@ -409,7 +547,7 @@ export class Terrain25DBuilder {
 
     this.wallMat = new THREE.MeshStandardMaterial({
       color: 0xffffff,
-      map: textures.tileGrain,
+      map: this.tibiaTerrainTextures.stone_wall,
       roughness: 0.86,
       metalness: 0.06,
       envMapIntensity: 0.24,
@@ -449,12 +587,14 @@ export class Terrain25DBuilder {
 
     this.biomeWoodMat = new THREE.MeshStandardMaterial({
       color: 0xffffff,
+      map: this.tibiaTerrainTextures.wood_wall,
       roughness: 0.88,
       metalness: 0.04,
       envMapIntensity: 0.2,
     });
     this.biomeBasaltMat = new THREE.MeshStandardMaterial({
       color: 0xffffff,
+      map: this.tibiaTerrainTextures.bedrock,
       roughness: 0.72,
       metalness: 0.2,
       flatShading: true,
@@ -894,12 +1034,26 @@ export class Terrain25DBuilder {
     const animSways: SectorEntry['animSways'] = [];
     const occluders: OccluderEntry[] = [];
 
-    const groundItems: Array<{ x: number; y: number; z: number; syScale?: number; color: number }> = [];
+    const groundItems: Array<{
+      x: number;
+      y: number;
+      z: number;
+      syScale?: number;
+      color: number;
+      texKey: TibiaTerrainAssetKey;
+    }> = [];
     const waterItems: Array<{ x: number; y: number; z: number; color: number }> = [];
     const lateralWaterItems: Array<{ x: number; y: number; z: number; isTop: number; depth: number }> = [];
     const waterfallItems: Array<{ x: number; y: number; z: number; isBottom: number }> = [];
     const waterCrossItems: Array<{ x: number; y: number; z: number; rot: number; scale: number }> = [];
-    const wallItems: Array<{ x: number; y: number; z: number; hScale: number; color: number }> = [];
+    const wallItems: Array<{
+      x: number;
+      y: number;
+      z: number;
+      hScale: number;
+      color: number;
+      texKey: TibiaTerrainAssetKey;
+    }> = [];
     const treeItems: Array<{ x: number; y: number; z: number; scale: number; tint: number; pine: boolean }> = [];
     const floraItems: Array<{ x: number; y: number; z: number; scale: number; rot: number; cell: FloraAtlasCell }> = [];
     const propItems: Array<{ x: number; y: number; z: number; scale: number; color: number }> = [];
@@ -940,32 +1094,41 @@ export class Terrain25DBuilder {
           );
           if (!flData) {
             const gTile = vis.tile;
-            const gDef = TILE_DEFINITIONS[gTile];
-            _color.set(gDef?.colorFallback || '#3a7d34');
-            _color.offsetHSL(0, 0, jitter * 0.3);
-            _color.lerp(_depthTintColor, 0.74);
-            groundItems.push({ x: wx + 0.5, y: baseY, z: wy + 0.5, color: _color.getHex() });
+            _color.setHex(0xffffff).lerp(_depthTintColor, 0.72);
+            groundItems.push({
+              x: wx + 0.5,
+              y: baseY,
+              z: wy + 0.5,
+              color: _color.getHex(),
+              texKey: resolveTerrainTextureKey(gTile, false),
+            });
             continue;
           }
 
           // Piso superior elevado do edifício (2º ou 3º andar) com rua escurecida embaixo
-          _color.set('#334155').lerp(_depthTintColor, 0.72);
-          groundItems.push({ x: wx + 0.5, y: baseY, z: wy + 0.5, color: _color.getHex() });
+          _color.setHex(0xffffff).lerp(_depthTintColor, 0.74);
+          groundItems.push({
+            x: wx + 0.5,
+            y: baseY,
+            z: wy + 0.5,
+            color: _color.getHex(),
+            texKey: 'cobblestone',
+          });
 
           const fTile = flData.floor.grid[flData.localY * flData.floor.width + flData.localX] as TileType;
-          const fDef = TILE_DEFINITIONS[fTile];
           const upperY = buildingFloor * 1.9;
           const fSlot = `tile_${fTile}` as Model3DSlotId;
           const hasFTileModel = this.modelLoader.hasCustomModel(fSlot);
 
-          _color.set(fDef?.colorFallback || '#9e6a38');
-          _color.offsetHSL(0, 0, jitter * 0.35);
+          const fShade = Math.max(0.88, Math.min(1.0, 0.96 + jitter * 0.4));
+          _color.setRGB(fShade, fShade, fShade);
           groundItems.push({
             x: wx + 0.5,
             y: upperY,
             z: wy + 0.5,
             syScale: 0.14,
             color: _color.getHex(),
+            texKey: resolveTerrainTextureKey(fTile, false),
           });
 
           if (fTile === TileType.STONE_WALL || fTile === TileType.WOOD_WALL) {
@@ -980,7 +1143,8 @@ export class Terrain25DBuilder {
                 y: upperY,
                 z: wy + 0.5,
                 hScale: 0.88,
-                color: _color.set(fDef?.colorFallback || '#6d4522').getHex(),
+                color: 0xf8fafc,
+                texKey: resolveTerrainTextureKey(fTile, false),
               });
             }
           } else if (fTile === TileType.STAIRS_UP || fTile === TileType.STAIRS_DOWN) {
@@ -1193,13 +1357,11 @@ export class Terrain25DBuilder {
               }
             }
 
-            _color.set(blockHex);
-            const floorShift = (((world.activeDungeonFloor - 1) % 10) - 4.5) * 0.014;
-            _color.offsetHSL(0, 0, jitter * 0.45 + floorShift);
-            _color.getHSL(_hsl);
-            if (_hsl.l > 0.62) {
-              _color.setHSL(_hsl.h, _hsl.s, 0.62);
-            }
+            // Mantém a pixel art 32x32 do Tibia nítida com leve tingimento atmosférico do bioma do Poço
+            _biomeTintColor.set(blockHex);
+            const floorShift = (((world.activeDungeonFloor - 1) % 10) - 4.5) * 0.012;
+            const wellShade = Math.max(0.82, Math.min(1.0, 0.94 + jitter * 0.6 + floorShift));
+            _color.setRGB(wellShade, wellShade, wellShade).lerp(_biomeTintColor, 0.24);
 
             const hAccent = tileHash01(wx * 3.1, wy * 5.7);
             const aboveSolidCheck =
@@ -1225,6 +1387,7 @@ export class Terrain25DBuilder {
                 y: -wy,
                 z: 0,
                 color: _color.getHex(),
+                texKey: resolveTerrainTextureKey(tile, true, activeDungeonBiome?.id),
               });
             }
 
@@ -1410,13 +1573,19 @@ export class Terrain25DBuilder {
             : 0;
 
         if (tile === TileType.WATER || tile === TileType.DEEP_WATER) {
-          groundItems.push({ x: wx + 0.5, y: surfaceY - 0.36, z: wy + 0.5, color: 0x1e3a5f });
+          groundItems.push({
+            x: wx + 0.5,
+            y: surfaceY - 0.36,
+            z: wy + 0.5,
+            color: 0x94a3b8,
+            texKey: 'deep_water',
+          });
           if (hasTileModel) {
             const wModel = this.modelLoader.instantiate(tileSlot);
             wModel.position.set(wx + 0.5, surfaceY - 0.08, wy + 0.5);
             group.add(wModel);
           } else {
-            _color.setHex(tile === TileType.DEEP_WATER ? 0x1d4ed8 : 0x38bdf8);
+            _color.setHex(tile === TileType.DEEP_WATER ? 0x93c5fd : 0xffffff);
             if (depthFade > 0) _color.lerp(_depthTintColor, depthFade);
             waterItems.push({
               x: wx + 0.5,
@@ -1526,17 +1695,14 @@ export class Terrain25DBuilder {
           tile !== TileType.THORN_SNAPPER &&
           tile !== TileType.CACTUS;
 
-        _color.set(floorHex);
+        // Preserva as cores originais da pixel art 32x32 do Tibia com variação orgânica sutil
+        _biomeTintColor.set(floorHex);
         const floorShift =
           world.activeDungeonFloor > 0
-            ? (((world.activeDungeonFloor - 1) % 10) - 4.5) * 0.014
+            ? (((world.activeDungeonFloor - 1) % 10) - 4.5) * 0.012
             : 0;
-        _color.offsetHSL(0, 0, jitter * 0.5 + floorShift);
-        // Evita estouro difuso (floor de LED) em tiles claros/neve sob bloom PBR
-        _color.getHSL(_hsl);
-        if (_hsl.l > 0.6) {
-          _color.setHSL(_hsl.h, _hsl.s, 0.6);
-        }
+        const surfShade = Math.max(0.84, Math.min(1.0, 0.95 + jitter * 0.65 + floorShift));
+        _color.setRGB(surfShade, surfShade, surfShade).lerp(_biomeTintColor, 0.1);
         if (depthFade > 0) _color.lerp(_depthTintColor, depthFade);
         const pathDrop = tile === TileType.DIRT_PATH ? -0.04 : 0;
         const customGroundDrop =
@@ -1551,6 +1717,7 @@ export class Terrain25DBuilder {
           y: surfaceY + pathDrop + customGroundDrop,
           z: wy + 0.5,
           color: _color.getHex(),
+          texKey: resolveTerrainTextureKey(tile, false),
         });
 
         // D.2: Portão da Arena de Boss (barras fecham automaticamente ao iniciar o combate)
@@ -1611,8 +1778,8 @@ export class Terrain25DBuilder {
             occluders.push(this.prepareOccluder(model, wx + 0.5, surfaceY, wy + 0.5));
             group.add(model);
           } else {
-            _color.set(tile === TileType.CAVE_WALL ? '#182235' : def?.colorFallback || '#555555');
-            _color.offsetHSL(0, 0, jitter * 0.4);
+            const wallShade = Math.max(0.84, Math.min(1.0, 0.94 + jitter * 0.5));
+            _color.setRGB(wallShade, wallShade, wallShade);
             if (depthFade > 0) _color.lerp(_depthTintColor, depthFade);
             wallItems.push({
               x: wx + 0.5,
@@ -1620,6 +1787,7 @@ export class Terrain25DBuilder {
               z: wy + 0.5,
               hScale: tile === TileType.CAVE_WALL ? 1.55 : tile === TileType.MOUNTAIN_ROCK ? 1.25 : 1.0,
               color: _color.getHex(),
+              texKey: resolveTerrainTextureKey(tile, false),
             });
           }
         } else if (
@@ -1798,25 +1966,38 @@ export class Terrain25DBuilder {
 
     if (groundItems.length > 0) {
       const groundGeo = inLateralWell ? this.lateralBlockGeo : this.groundBoxGeo;
-      const groundMesh = new THREE.InstancedMesh(groundGeo, this.groundMat, groundItems.length);
-      groundMesh.receiveShadow = true;
-      groundMesh.castShadow = inLateralWell;
+      const byTex = new Map<TibiaTerrainAssetKey, typeof groundItems>();
       for (let i = 0; i < groundItems.length; i++) {
         const it = groundItems[i];
-        _dummy.position.set(it.x, it.y, it.z);
-        _dummy.rotation.set(0, 0, 0);
-        _dummy.scale.set(1, it.syScale ?? 1, 1);
-        _dummy.updateMatrix();
-        groundMesh.setMatrixAt(i, _dummy.matrix);
-        _color.setHex(it.color);
-        groundMesh.setColorAt(i, _color);
+        let bucket = byTex.get(it.texKey);
+        if (!bucket) {
+          bucket = [];
+          byTex.set(it.texKey, bucket);
+        }
+        bucket.push(it);
       }
-      groundMesh.instanceMatrix.needsUpdate = true;
-      if (groundMesh.instanceColor) groundMesh.instanceColor.needsUpdate = true;
-      groundMesh.computeBoundingBox();
-      groundMesh.computeBoundingSphere();
-      groundMesh.frustumCulled = true;
-      group.add(groundMesh);
+      for (const [texKey, bucket] of byTex) {
+        const mat = this.tibiaTerrainMaterials[texKey] ?? this.groundMat;
+        const groundMesh = new THREE.InstancedMesh(groundGeo, mat, bucket.length);
+        groundMesh.receiveShadow = true;
+        groundMesh.castShadow = inLateralWell;
+        for (let i = 0; i < bucket.length; i++) {
+          const it = bucket[i];
+          _dummy.position.set(it.x, it.y, it.z);
+          _dummy.rotation.set(0, 0, 0);
+          _dummy.scale.set(1, it.syScale ?? 1, 1);
+          _dummy.updateMatrix();
+          groundMesh.setMatrixAt(i, _dummy.matrix);
+          _color.setHex(it.color);
+          groundMesh.setColorAt(i, _color);
+        }
+        groundMesh.instanceMatrix.needsUpdate = true;
+        if (groundMesh.instanceColor) groundMesh.instanceColor.needsUpdate = true;
+        groundMesh.computeBoundingBox();
+        groundMesh.computeBoundingSphere();
+        groundMesh.frustumCulled = true;
+        group.add(groundMesh);
+      }
     }
 
     if (waterItems.length > 0) {
@@ -1944,23 +2125,36 @@ export class Terrain25DBuilder {
     }
 
     if (wallItems.length > 0) {
-      const wallMesh = new THREE.InstancedMesh(this.wallGeo, this.wallMat, wallItems.length);
-      wallMesh.castShadow = true;
-      wallMesh.receiveShadow = true;
+      const byTex = new Map<TibiaTerrainAssetKey, typeof wallItems>();
       for (let i = 0; i < wallItems.length; i++) {
         const it = wallItems[i];
-        _dummy.position.set(it.x, it.y, it.z);
-        _dummy.rotation.set(0, 0, 0);
-        _dummy.scale.set(1, it.hScale, 1);
-        _dummy.updateMatrix();
-        wallMesh.setMatrixAt(i, _dummy.matrix);
-        _color.setHex(it.color);
-        wallMesh.setColorAt(i, _color);
+        let bucket = byTex.get(it.texKey);
+        if (!bucket) {
+          bucket = [];
+          byTex.set(it.texKey, bucket);
+        }
+        bucket.push(it);
       }
-      wallMesh.instanceMatrix.needsUpdate = true;
-      if (wallMesh.instanceColor) wallMesh.instanceColor.needsUpdate = true;
-      wallMesh.computeBoundingSphere();
-      group.add(wallMesh);
+      for (const [texKey, bucket] of byTex) {
+        const mat = this.tibiaWallMaterials[texKey] ?? this.wallMat;
+        const wallMesh = new THREE.InstancedMesh(this.wallGeo, mat, bucket.length);
+        wallMesh.castShadow = true;
+        wallMesh.receiveShadow = true;
+        for (let i = 0; i < bucket.length; i++) {
+          const it = bucket[i];
+          _dummy.position.set(it.x, it.y, it.z);
+          _dummy.rotation.set(0, 0, 0);
+          _dummy.scale.set(1, it.hScale, 1);
+          _dummy.updateMatrix();
+          wallMesh.setMatrixAt(i, _dummy.matrix);
+          _color.setHex(it.color);
+          wallMesh.setColorAt(i, _color);
+        }
+        wallMesh.instanceMatrix.needsUpdate = true;
+        if (wallMesh.instanceColor) wallMesh.instanceColor.needsUpdate = true;
+        wallMesh.computeBoundingSphere();
+        group.add(wallMesh);
+      }
     }
 
     if (treeItems.length > 0) {
@@ -2353,6 +2547,15 @@ export class Terrain25DBuilder {
 
     this.floraAtlasTex.dispose();
     this.animatedWaterTex.dispose();
+    for (const tex of Object.values(this.tibiaTerrainTextures)) {
+      tex.dispose();
+    }
+    for (const mat of Object.values(this.tibiaTerrainMaterials)) {
+      mat.dispose();
+    }
+    for (const mat of Object.values(this.tibiaWallMaterials)) {
+      mat.dispose();
+    }
 
     this.groundMat.dispose();
     this.waterMat.dispose();
