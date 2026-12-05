@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Remix Tibia Survival 2.5D (teste alteraçao de interface de usuario e implementaçoes de login, menu e leaderboards)",
+  "description": "RPG survival 2D estilo Tibia clássico com mundo procedural em chunks, ciclo dia/noite e editor in-game.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

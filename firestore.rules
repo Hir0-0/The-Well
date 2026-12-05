@@ -1,0 +1,349 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Reusable Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // 3. Validation Blueprint: UserProfile
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'role', 'createdAt', 'updatedAt'])
+        && data.uid is string
+        && data.uid == userId
+        && isValidId(data.uid)
+        && data.displayName is string
+        && data.displayName.size() >= 2
+        && data.displayName.size() <= 48
+        && data.role is string
+        && data.role == 'player'
+        && (!('email' in data) || (data.email is string && data.email.size() <= 160))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // 4. Validation Blueprint: SaveSlotRecord, Appearance, CloudSavePayload
+    function isValidHexColor(val) {
+      return val is string && val.size() == 7 && val.matches('^#[0-9a-fA-F]{6}$');
+    }
+
+    function isValidAppearance(app) {
+      return app is map
+        && app.keys().hasAll(['bodyStyle', 'skinColor', 'eyeStyle', 'eyeColor', 'hairStyle', 'hairColor', 'outfitStyle', 'outfitColor', 'outfitAccentColor'])
+        && app.keys().hasOnly(['bodyStyle', 'skinColor', 'eyeStyle', 'eyeColor', 'hairStyle', 'hairColor', 'outfitStyle', 'outfitColor', 'outfitAccentColor'])
+        && app.bodyStyle in ['slim', 'classic', 'bulky']
+        && isValidHexColor(app.skinColor)
+        && app.eyeStyle in ['sharp', 'round', 'scarred', 'glowing']
+        && isValidHexColor(app.eyeColor)
+        && app.hairStyle in ['short', 'long', 'mohawk', 'ponytail', 'bald']
+        && isValidHexColor(app.hairColor)
+        && app.outfitStyle in ['adventurer', 'ranger', 'mage', 'knight', 'nomad']
+        && isValidHexColor(app.outfitColor)
+        && isValidHexColor(app.outfitAccentColor);
+    }
+
+    function isValidSlotSummary(sum) {
+      return sum is map
+        && sum.keys().hasAll(['level', 'daysSurvived', 'dungeonFloor', 'maxCheckpointFloor', 'moneyCopper'])
+        && sum.keys().hasOnly(['level', 'daysSurvived', 'dungeonFloor', 'maxCheckpointFloor', 'moneyCopper'])
+        && sum.level is int && sum.level >= 1 && sum.level <= 999
+        && sum.daysSurvived is int && sum.daysSurvived >= 1 && sum.daysSurvived <= 1000000
+        && sum.dungeonFloor is int && sum.dungeonFloor >= 0 && sum.dungeonFloor <= 100
+        && sum.maxCheckpointFloor is int && sum.maxCheckpointFloor >= 0 && sum.maxCheckpointFloor <= 100
+        && sum.moneyCopper is int && sum.moneyCopper >= 0 && sum.moneyCopper <= 1000000000;
+    }
+
+    function isValidSaveSlot(data, userId, slotId) {
+      return slotId in ['slot_1', 'slot_2', 'slot_3']
+        && data.keys().hasAll(['slotId', 'ownerUid', 'characterName', 'appearance', 'summary', 'updatedAt'])
+        && data.keys().hasOnly(['slotId', 'ownerUid', 'characterName', 'appearance', 'summary', 'updatedAt'])
+        && data.slotId == slotId
+        && data.ownerUid == userId
+        && data.characterName is string
+        && data.characterName.size() >= 1
+        && data.characterName.size() <= 32
+        && isValidAppearance(data.appearance)
+        && isValidSlotSummary(data.summary)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCloudSavePayload(data, userId, slotId) {
+      return slotId in ['slot_1', 'slot_2', 'slot_3']
+        && data.keys().hasAll(['slotId', 'ownerUid', 'checksum', 'savedAtIso', 'summary', 'payload', 'updatedAt'])
+        && data.keys().hasOnly(['slotId', 'ownerUid', 'checksum', 'savedAtIso', 'summary', 'payload', 'updatedAt'])
+        && data.slotId == slotId
+        && data.ownerUid == userId
+        && data.checksum is string && data.checksum.size() > 0 && data.checksum.size() <= 64
+        && data.savedAtIso is string && data.savedAtIso.size() > 0 && data.savedAtIso.size() <= 48
+        && isValidSlotSummary(data.summary)
+        && data.payload is map
+        && data.payload.keys().size() > 0
+        && data.payload.keys().size() <= 32
+        && data.payload.version is int
+        && data.payload.player is map
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAchievementId(achId) {
+      return achId in [
+        'first_step_well',
+        'floor_10',
+        'floor_50',
+        'floor_100',
+        'first_slime',
+        'slime_hunter_5',
+        'first_boss',
+        'boss_slayer_5',
+        'survivor_7_days',
+        'survivor_30_days',
+        'level_10',
+        'wealthy_merchant'
+      ];
+    }
+
+    function isValidUserAchievement(data, userId, achId) {
+      return isValidAchievementId(achId)
+        && data.keys().hasAll(['achievementId', 'ownerUid', 'clientUnlockedAtIso', 'unlockedAt'])
+        && data.keys().hasOnly(['achievementId', 'ownerUid', 'clientUnlockedAtIso', 'unlockedAt'])
+        && data.achievementId == achId
+        && data.ownerUid == userId
+        && data.clientUnlockedAtIso is string
+        && data.clientUnlockedAtIso.size() > 0
+        && data.clientUnlockedAtIso.size() <= 48
+        && data.unlockedAt is timestamp;
+    }
+
+    function isValidLeaderboardEntry(data, entryId) {
+      return data.keys().hasAll([
+          'entryId', 'seasonId', 'ownerUid', 'slotId',
+          'displayName', 'characterName', 'appearance',
+          'level', 'maxFloor', 'daysSurvived',
+          'bossesKilled', 'lootSlimesKilled', 'moneyCopper',
+          'playtimeSec', 'achievementsCount', 'score', 'isPublic', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'entryId', 'seasonId', 'ownerUid', 'slotId',
+          'displayName', 'characterName', 'appearance',
+          'level', 'maxFloor', 'daysSurvived',
+          'bossesKilled', 'lootSlimesKilled', 'moneyCopper',
+          'playtimeSec', 'achievementsCount', 'score', 'isPublic', 'updatedAt'
+        ])
+        && data.entryId == entryId
+        && data.seasonId is string && data.seasonId.matches('^season_[0-9]{4}_[0-9]{2}$')
+        && data.ownerUid is string && data.ownerUid == request.auth.uid && isValidId(data.ownerUid)
+        && data.slotId in ['slot_1', 'slot_2', 'slot_3']
+        && entryId == (data.seasonId + '__' + request.auth.uid + '_' + data.slotId)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 48
+        && data.characterName is string && data.characterName.size() >= 1 && data.characterName.size() <= 32
+        && isValidAppearance(data.appearance)
+        && data.level is int && data.level >= 1 && data.level <= 999
+        && data.maxFloor is int && data.maxFloor >= 0 && data.maxFloor <= 100
+        && data.daysSurvived is int && data.daysSurvived >= 1 && data.daysSurvived <= 100000
+        && data.bossesKilled is int && data.bossesKilled >= 0 && data.bossesKilled <= 100000
+        && data.lootSlimesKilled is int && data.lootSlimesKilled >= 0 && data.lootSlimesKilled <= 100000
+        && data.moneyCopper is int && data.moneyCopper >= 0 && data.moneyCopper <= 1000000000
+        && data.playtimeSec is int && data.playtimeSec >= 0 && data.playtimeSec <= 100000000
+        && data.achievementsCount is int && data.achievementsCount >= 0 && data.achievementsCount <= 12
+        && data.score is int && data.score >= 0 && data.score <= 50000000
+        // Anti-cheat score plausibility ceiling matching deterministic client formula
+        && data.score <= (
+          (data.level * 400) +
+          (data.maxFloor * 600) +
+          (data.daysSurvived * 120) +
+          (data.bossesKilled * 1000) +
+          (data.lootSlimesKilled * 250) +
+          2000
+        )
+        && data.isPublic is bool && data.isPublic == true
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBugReport(data, reportId) {
+      return data.keys().hasAll([
+          'reportId', 'authorUid', 'authorName', 'category',
+          'title', 'description', 'clientVersion', 'status', 'isPublic', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'reportId', 'authorUid', 'authorName', 'category',
+          'title', 'description', 'clientVersion', 'status', 'isPublic', 'createdAt'
+        ])
+        && data.reportId is string && data.reportId == reportId && isValidId(data.reportId)
+        && data.authorUid is string && data.authorUid == request.auth.uid && isValidId(data.authorUid)
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 48
+        && data.category in ['combat', 'inventory', 'dungeon', 'overworld', 'save', 'ui', 'other']
+        && data.title is string && data.title.size() >= 3 && data.title.size() <= 100
+        && data.description is string && data.description.size() >= 10 && data.description.size() <= 2000
+        && data.clientVersion is string && data.clientVersion.size() >= 1 && data.clientVersion.size() <= 32
+        && data.status is string && data.status == 'open'
+        && data.isPublic is bool && data.isPublic == true
+        && data.createdAt is timestamp;
+    }
+
+    // 5. User Profiles (PII Isolated: strict owner-only get, no list)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().role == existing().role
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt']);
+
+      allow delete: if false;
+
+      // 5b. Account Save Slots (Master Gate: owner only, max 3 slots)
+      match /saveSlots/{slotId} {
+        allow get: if isValidId(userId) && isValidId(slotId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId);
+
+        allow create: if isValidId(userId)
+          && isValidId(slotId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isValidSaveSlot(incoming(), userId, slotId)
+          && incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId)
+          && isValidId(slotId)
+          && isOwner(userId)
+          && isValidSaveSlot(incoming(), userId, slotId)
+          && incoming().slotId == existing().slotId
+          && incoming().ownerUid == existing().ownerUid
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['characterName', 'appearance', 'summary', 'updatedAt']);
+
+        allow delete: if isValidId(userId) && isValidId(slotId) && isOwner(userId);
+
+        // 5c. Full Cloud Save Payload (/users/{uid}/saveSlots/{slotId}/cloudData/latest)
+        match /cloudData/{docId} {
+          allow get: if isValidId(userId) && isValidId(slotId) && docId == 'latest' && isOwner(userId);
+          allow list: if false;
+
+          allow create: if isValidId(userId)
+            && isValidId(slotId)
+            && docId == 'latest'
+            && isOwner(userId)
+            && exists(/databases/$(database)/documents/users/$(userId))
+            && isValidCloudSavePayload(incoming(), userId, slotId)
+            && incoming().updatedAt == request.time;
+
+          allow update: if isValidId(userId)
+            && isValidId(slotId)
+            && docId == 'latest'
+            && isOwner(userId)
+            && isValidCloudSavePayload(incoming(), userId, slotId)
+            && incoming().slotId == existing().slotId
+            && incoming().ownerUid == existing().ownerUid
+            && incoming().updatedAt == request.time
+            && incoming().diff(existing()).affectedKeys().hasOnly(['checksum', 'savedAtIso', 'summary', 'payload', 'updatedAt']);
+
+          allow delete: if isValidId(userId) && isValidId(slotId) && docId == 'latest' && isOwner(userId);
+        }
+      }
+
+      // 5d. User Achievements (Immutable once unlocked, owner-only)
+      match /achievements/{achievementId} {
+        allow get, list: if isValidId(userId) && isOwner(userId);
+
+        allow create: if isValidId(userId)
+          && isValidAchievementId(achievementId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isValidUserAchievement(incoming(), userId, achievementId)
+          && incoming().unlockedAt == request.time;
+
+        allow update, delete: if false;
+      }
+    }
+
+    // 6. Global Leaderboards & Monthly Seasons (Anti-cheat validated, non-PII)
+    match /leaderboards/{entryId} {
+      allow get: if isValidId(entryId) && existing().isPublic == true;
+      allow list: if resource.data.isPublic == true;
+
+      allow create: if isSignedIn()
+        && isValidId(entryId)
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && isValidLeaderboardEntry(incoming(), entryId)
+        && incoming().updatedAt == request.time;
+
+      allow update: if isSignedIn()
+        && isValidId(entryId)
+        && existing().ownerUid == request.auth.uid
+        && isValidLeaderboardEntry(incoming(), entryId)
+        && incoming().entryId == existing().entryId
+        && incoming().seasonId == existing().seasonId
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().slotId == existing().slotId
+        && incoming().isPublic == existing().isPublic
+        && incoming().playtimeSec >= existing().playtimeSec
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'characterName', 'appearance',
+          'level', 'maxFloor', 'daysSurvived',
+          'bossesKilled', 'lootSlimesKilled', 'moneyCopper',
+          'playtimeSec', 'achievementsCount', 'score', 'updatedAt'
+        ]);
+
+      allow delete: if false;
+    }
+
+    // 7. Public Version Check (/app_meta/version) - Read-only for clients
+    match /app_meta/{metaId} {
+      allow get: if isValidId(metaId) && metaId == 'version';
+      allow list, write: if false;
+    }
+
+    // 8. Bug Report Forum (/bug_reports/{reportId}) - Signed-in players create, public read
+    match /bug_reports/{reportId} {
+      allow get: if isValidId(reportId) && existing().isPublic == true;
+      allow list: if resource.data.isPublic == true;
+
+      allow create: if isSignedIn()
+        && isValidId(reportId)
+        && isValidBugReport(incoming(), reportId)
+        && incoming().createdAt == request.time;
+
+      allow update, delete: if false;
+    }
+
+    // 9. Connection Health Check Document
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+      allow list, write: if false;
+    }
+  }
+}

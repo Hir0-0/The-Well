@@ -1,0 +1,392 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil privado do jogador autenticado no Tibia Survival 2.5D.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID do proprietário.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Nome público exibido no menu e rankings.",
+          "minLength": 2,
+          "maxLength": 48
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Email do usuário (restrito apenas ao próprio dono).",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["player"],
+          "description": "Papel padrão do jogador."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp de criação gerado pelo servidor."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp da última atualização gerado pelo servidor."
+        }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "SaveSlotRecord": {
+      "title": "SaveSlotRecord",
+      "description": "Metadados do slot de save e customização procedural do personagem por conta.",
+      "type": "object",
+      "properties": {
+        "slotId": {
+          "type": "string",
+          "enum": ["slot_1", "slot_2", "slot_3"]
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "characterName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "appearance": {
+          "type": "object",
+          "description": "Customização procedural em camadas do personagem."
+        },
+        "summary": {
+          "type": "object",
+          "description": "Resumo de progresso do slot (level, daysSurvived, dungeonFloor, maxCheckpointFloor, moneyCopper)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["slotId", "ownerUid", "characterName", "appearance", "summary", "updatedAt"]
+    },
+    "CloudSavePayload": {
+      "title": "CloudSavePayload",
+      "description": "Snapshot completo do mundo e jogador salvo na nuvem como mapa nativo Firestore.",
+      "type": "object",
+      "properties": {
+        "slotId": {
+          "type": "string",
+          "enum": ["slot_1", "slot_2", "slot_3"]
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "checksum": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "savedAtIso": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "summary": {
+          "type": "object",
+          "description": "Resumo numérico do progresso para detecção de conflito."
+        },
+        "payload": {
+          "type": "object",
+          "description": "Objeto GameSaveData nativo sanitizado (mundo, jogador, construções, colheitas, conquistas)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["slotId", "ownerUid", "checksum", "savedAtIso", "summary", "payload", "updatedAt"]
+    },
+    "UserAchievementRecord": {
+      "title": "UserAchievementRecord",
+      "description": "Registro imutável de conquista desbloqueada pelo jogador.",
+      "type": "object",
+      "properties": {
+        "achievementId": {
+          "type": "string",
+          "enum": [
+            "first_step_well",
+            "floor_10",
+            "floor_50",
+            "floor_100",
+            "first_slime",
+            "slime_hunter_5",
+            "first_boss",
+            "boss_slayer_5",
+            "survivor_7_days",
+            "survivor_30_days",
+            "level_10",
+            "wealthy_merchant"
+          ]
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientUnlockedAtIso": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "unlockedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["achievementId", "ownerUid", "clientUnlockedAtIso", "unlockedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Entrada pública do ranking global e temporadas mensais (sem PII).",
+      "type": "object",
+      "properties": {
+        "entryId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "seasonId": {
+          "type": "string",
+          "pattern": "^season_[0-9]{4}_[0-9]{2}$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "slotId": {
+          "type": "string",
+          "enum": ["slot_1", "slot_2", "slot_3"]
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "characterName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "appearance": {
+          "type": "object"
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 999
+        },
+        "maxFloor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "daysSurvived": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "bossesKilled": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "lootSlimesKilled": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "moneyCopper": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "playtimeSec": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000000
+        },
+        "achievementsCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50000000
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "entryId",
+        "seasonId",
+        "ownerUid",
+        "slotId",
+        "displayName",
+        "characterName",
+        "appearance",
+        "level",
+        "maxFloor",
+        "daysSurvived",
+        "bossesKilled",
+        "lootSlimesKilled",
+        "moneyCopper",
+        "playtimeSec",
+        "achievementsCount",
+        "score",
+        "isPublic",
+        "updatedAt"
+      ]
+    },
+    "AppVersionMeta": {
+      "title": "AppVersionMeta",
+      "description": "Metadados de versão publicados para verificar atualizações disponíveis no Menu Principal.",
+      "type": "object",
+      "properties": {
+        "latestVersion": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "minSupportedVersion": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "releaseNotes": {
+          "type": "string",
+          "maxLength": 500
+        }
+      },
+      "required": ["latestVersion"]
+    },
+    "BugReport": {
+      "title": "BugReport",
+      "description": "Relato público de bug enviado pelo jogador autenticado no Fórum de Bug Reports (sem PII).",
+      "type": "object",
+      "properties": {
+        "reportId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorUid": {
+          "type": "string",
+          "description": "Firebase Auth UID do autor do relato.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "category": {
+          "type": "string",
+          "enum": ["combat", "inventory", "dungeon", "overworld", "save", "ui", "other"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2000
+        },
+        "clientVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open"]
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "reportId",
+        "authorUid",
+        "authorName",
+        "category",
+        "title",
+        "description",
+        "clientVersion",
+        "status",
+        "isPublic",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Perfil de conta do usuário (acesso restrito ao próprio UID)."
+    },
+    "/users/{userId}/saveSlots/{slotId}": {
+      "schema": {
+        "$ref": "#/entities/SaveSlotRecord"
+      },
+      "description": "Slots de save (slot_1..slot_3) com customização procedural do personagem."
+    },
+    "/users/{userId}/saveSlots/{slotId}/cloudData/{docId}": {
+      "schema": {
+        "$ref": "#/entities/CloudSavePayload"
+      },
+      "description": "Payload completo do save em nuvem (/cloudData/latest) restrito ao proprietário."
+    },
+    "/users/{userId}/achievements/{achievementId}": {
+      "schema": {
+        "$ref": "#/entities/UserAchievementRecord"
+      },
+      "description": "Conquistas desbloqueadas (imutáveis após criação, restritas ao proprietário)."
+    },
+    "/leaderboards/{entryId}": {
+      "schema": {
+        "$ref": "#/entities/LeaderboardEntry"
+      },
+      "description": "Ranking global e sazonal com validação anti-cheat de pontuação."
+    },
+    "/app_meta/{metaId}": {
+      "schema": {
+        "$ref": "#/entities/AppVersionMeta"
+      },
+      "description": "Documento público somente leitura (/app_meta/version) para verificação de atualização."
+    },
+    "/bug_reports/{reportId}": {
+      "schema": {
+        "$ref": "#/entities/BugReport"
+      },
+      "description": "Fórum de relatos de bugs enviados por jogadores logados."
+    }
+  }
+}
