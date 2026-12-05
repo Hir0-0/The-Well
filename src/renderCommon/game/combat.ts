@@ -10,6 +10,7 @@ import { SoundManager } from './audio';
 import { Player } from './player';
 import { MobManager, MobInstance, RANGED_CAVERN_MOB_IDS } from './mobs';
 import { ITEMS } from './data/itemData';
+import { TIBIA_WELL_BONUS_DROPS } from './data/tibiaData';
 import { TileType } from './data/worldConfig';
 import type { WorldManager } from './world';
 import type { SkillTreeBonuses } from './skillTree8x8';
@@ -50,6 +51,21 @@ export function rollCappedMobDrops(mob: MobInstance): Array<{ itemId: string; qu
       drops.push({ itemId: drop.itemId, quantity: qty });
     }
   }
+
+  // Registro de drops bônus clássicos do Tibia em criaturas derrotadas dentro de O Poço
+  const dFloor = mob.dungeonFloor ?? 0;
+  if (dFloor > 0 && !mob.isLootSlime && !mob.mobId.startsWith('tibia_') && mob.mobId !== 'cave_rat') {
+    const tierKey = dFloor >= 71 ? 'deep' : dFloor >= 31 ? 'mid' : 'early';
+    for (const drop of TIBIA_WELL_BONUS_DROPS[tierKey]) {
+      if (Math.random() <= drop.chance) {
+        const minQ = Math.max(1, Math.min(limiteMaximoDrop, Math.floor(drop.minQty || 1)));
+        const maxQ = Math.max(minQ, Math.min(limiteMaximoDrop, Math.floor(drop.maxQty || minQ)));
+        const qty = Math.floor(Math.random() * (maxQ - minQ + 1)) + minQ;
+        drops.push({ itemId: drop.itemId, quantity: qty });
+      }
+    }
+  }
+
   return drops;
 }
 
@@ -1953,6 +1969,27 @@ export class CombatManager {
       this.onMobKilled(mob);
     }
     mobManager.removeMob(mob.uid);
+
+    // Reforço ocasional de criatura clássica do Tibia no andar do Poço (sem alterar matemática de combate)
+    if (
+      mob.wellId &&
+      (mob.dungeonFloor ?? 0) > 0 &&
+      !mob.isLootSlime &&
+      !mob.def.isBoss &&
+      Math.random() < 0.15
+    ) {
+      const spawnedTibia = mobManager.spawnTibiaMobForWellFloor(
+        mob.wellId,
+        mob.dungeonFloor!,
+        mob.spawnX ?? mob.tileX,
+        mob.spawnY ?? mob.tileY,
+        mob.z,
+        mob.spawnBiomeId
+      );
+      if (spawnedTibia) {
+        onLog(`⚠️ Um ${spawnedTibia.def.name} emergiu das sombras do Andar ${mob.dungeonFloor}!`, 'info');
+      }
+    }
   }
 
   public handlePlayerDeath(

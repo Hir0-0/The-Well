@@ -7,6 +7,13 @@
 
 import { MOBS, MobDefinition, DUNGEON_ARENA_BOSS_BY_BLOCK } from './data/mobData';
 import { GameRegistry } from './data/customRegistry';
+import {
+  TIBIA_RANGED_MOB_IDS,
+  TIBIA_FLYER_MOB_IDS,
+  TIBIA_WALL_CLIMBER_MOB_IDS,
+  TIBIA_CHARGER_MOB_IDS,
+} from './data/tibiaData';
+import { getWellFloorTibiaMobPool, pickTibiaMobForWellFloor } from '../world/wellDungeon';
 import type { WorldManager } from './world';
 import type { Player } from './player';
 import type { MapManager } from './mapManager';
@@ -151,12 +158,14 @@ export const RANGED_CAVERN_MOB_IDS = new Set([
   'poco_dune_stalker',
   'poco_frost_wraith',
   'poco_magma_hound',
+  ...TIBIA_RANGED_MOB_IDS,
 ]);
 
 export const WALL_CLIMBER_MOB_IDS = new Set([
   'giant_spider',
   'abyss_crawler',
   'cave_bat',
+  ...TIBIA_WALL_CLIMBER_MOB_IDS,
 ]);
 
 export const CHARGER_MOB_IDS = new Set([
@@ -166,6 +175,7 @@ export const CHARGER_MOB_IDS = new Set([
   'poco_dune_stalker',
   'poco_magma_hound',
   'wild_wolf',
+  ...TIBIA_CHARGER_MOB_IDS,
 ]);
 
 export const FLYER_MOB_IDS = new Set([
@@ -173,6 +183,7 @@ export const FLYER_MOB_IDS = new Set([
   'dire_owl',
   'golden_eagle',
   'poco_frost_wraith',
+  ...TIBIA_FLYER_MOB_IDS,
 ]);
 
 export const SHOOTER_MOB_IDS = new Set([
@@ -182,6 +193,7 @@ export const SHOOTER_MOB_IDS = new Set([
   'poco_magma_hound',
   'goblin_scout',
   'cave_skeleton',
+  ...TIBIA_RANGED_MOB_IDS,
 ]);
 
 export interface SerializedLootSlime {
@@ -465,6 +477,7 @@ export class MobManager {
           d.id === 'cave_bat')
     );
 
+    const tibiaFloorPool = getWellFloorTibiaMobPool(floor);
     const desiredCount = Math.min(22, Math.max(9, Math.floor(layout.islands.length * 0.5)));
     let spawned = 0;
     for (let i = 1; i < layout.islands.length && spawned < desiredCount; i++) {
@@ -480,8 +493,13 @@ export class MobManager {
         const sx = isl.cx + ox;
         const sy = isl.cy + oy;
         if (!world.wellDungeon.isWalkable(wellId, floor, sx, sy)) continue;
-        const pool = preferHerb && herbPool.length > 0 ? herbPool : biomeCarnivores;
-        const chosen = pool[(i + spawned) % Math.max(1, pool.length)]?.id || 'abyss_crawler';
+        let chosen: string;
+        if (tibiaFloorPool.length > 0 && spawned % 2 === 0) {
+          chosen = pickTibiaMobForWellFloor(floor, i + spawned);
+        } else {
+          const pool = preferHerb && herbPool.length > 0 ? herbPool : biomeCarnivores;
+          chosen = pool[(i + spawned) % Math.max(1, pool.length)]?.id || 'abyss_crawler';
+        }
         this.createMob(chosen, sx, sy, 0, {
           wellId,
           dungeonFloor: floor,
@@ -566,8 +584,11 @@ export class MobManager {
       }
       if (world.wellDungeon.isNearAirPocket(wellId, floor, sx, sy, 2)) continue;
 
-      const chosen = roomPool[(attempt * 3 + floor + clampedTier) % roomPool.length];
-      const created = this.createMob(chosen.id, sx, sy, 0, {
+      const chosenId =
+        attempt % 2 === 0
+          ? pickTibiaMobForWellFloor(floor, attempt + clampedTier + floor)
+          : roomPool[(attempt * 3 + floor + clampedTier) % roomPool.length].id;
+      const created = this.createMob(chosenId, sx, sy, 0, {
         wellId,
         dungeonFloor: floor,
         spawnBiomeId: biomeId,
@@ -582,6 +603,35 @@ export class MobManager {
       this.roomRepopulateCooldowns.set(`${wellId}|${floor}|${clampedTier}`, 42);
     }
     return spawned;
+  }
+
+  /**
+   * Invoca um mob clássico do Tibia adequado ao andar atual do Poço (ex.: ratos nos andares iniciais,
+   * demônios no fundo), respeitando o limite de população do andar.
+   */
+  public spawnTibiaMobForWellFloor(
+    wellId: string,
+    floor: number,
+    spawnX: number,
+    spawnY: number,
+    z: number = 0,
+    spawnBiomeId?: string
+  ): MobInstance | null {
+    if (!wellId || floor <= 0) return null;
+    let floorMobCount = 0;
+    for (const m of this.mobs.values()) {
+      if ((m.wellId ?? null) === wellId && (m.dungeonFloor ?? 0) === floor && !m.isLootSlime && !m.def.isBoss) {
+        floorMobCount++;
+      }
+    }
+    if (floorMobCount >= 24) return null;
+
+    const mobId = pickTibiaMobForWellFloor(floor, Math.abs(Math.round(spawnX) + Math.round(spawnY)) + floor);
+    return this.createMob(mobId, spawnX, spawnY, z, {
+      wellId,
+      dungeonFloor: floor,
+      spawnBiomeId,
+    });
   }
 
   public removeMob(uid: string) {

@@ -10,6 +10,14 @@ import { ITEMS, ItemDefinition } from './itemData';
 import { MOBS, MobDefinition } from './mobData';
 import { RECIPES, CraftingRecipe } from './recipeData';
 import { WORLD_CONFIG, WorldConfig, WorldSeeds } from './worldConfig';
+import { COMMODITY_BASE_PRICES, DUNGEON_COMMODITIES } from './economy';
+import {
+  TIBIA_ITEMS,
+  TIBIA_MOBS,
+  TIBIA_COMMODITY_PRICES,
+  TIBIA_DUNGEON_COMMODITY_IDS,
+} from './tibiaData';
+import { registerTibiaSprites } from './tibiaAssetsRegistry';
 import {
   DEFAULT_WFC_RULESETS,
   DEFAULT_WFC_HIERARCHY_CONFIG,
@@ -31,6 +39,15 @@ import {
   DEFAULT_ROAD_GRAPH_OVERRIDES,
   cloneRoadGraphOverrides,
 } from '../../world/roadNetwork';
+
+// Mescla segura nos catálogos base para que módulos core (engine, combat, player, economy)
+// reconheçam automaticamente os itens e mobs do Tibia sem sobrescrever arquivos core.
+Object.assign(ITEMS, TIBIA_ITEMS);
+Object.assign(MOBS, TIBIA_MOBS);
+Object.assign(COMMODITY_BASE_PRICES, TIBIA_COMMODITY_PRICES);
+for (const commodityId of TIBIA_DUNGEON_COMMODITY_IDS) {
+  DUNGEON_COMMODITIES.add(commodityId);
+}
 
 export interface CustomSpell {
   id: string;
@@ -142,8 +159,8 @@ export interface ModPackageJSON {
 const REGISTRY_STORAGE_KEY = 'tibia_survival_custom_registry_v1';
 
 export class GameRegistry {
-  public static items: Record<string, ItemDefinition> = { ...ITEMS };
-  public static mobs: Record<string, MobDefinition> = { ...MOBS };
+  public static items: Record<string, ItemDefinition> = { ...ITEMS, ...TIBIA_ITEMS };
+  public static mobs: Record<string, MobDefinition> = { ...MOBS, ...TIBIA_MOBS };
   public static recipes: CraftingRecipe[] = [...RECIPES];
   public static biomes: Record<string, CustomBiome> = { ...DEFAULT_BIOMES };
   public static activeBiomeId: string = 'floresta_temperada';
@@ -190,8 +207,9 @@ export class GameRegistry {
     },
   };
 
-  // Inicializa carregando dados customizados do localStorage se existirem
+  // Inicializa registrando presets de sprites do Tibia e carregando dados customizados do localStorage
   public static init() {
+    registerTibiaSprites();
     this.loadFromStorage();
   }
 
@@ -388,8 +406,8 @@ export class GameRegistry {
       if (!raw) return false;
       const parsed = JSON.parse(raw) as ModPackageJSON;
       if (parsed && parsed.items && parsed.mobs && parsed.recipes) {
-        this.items = { ...ITEMS, ...parsed.items };
-        this.mobs = { ...MOBS, ...parsed.mobs };
+        this.items = { ...ITEMS, ...TIBIA_ITEMS, ...parsed.items };
+        this.mobs = { ...MOBS, ...TIBIA_MOBS, ...parsed.mobs };
         this.recipes = parsed.recipes;
         if (parsed.spells) this.spells = { ...this.spells, ...parsed.spells };
         if (parsed.biomes) this.biomes = { ...DEFAULT_BIOMES, ...parsed.biomes };
@@ -776,8 +794,8 @@ export class GameRegistry {
   // Reseta para os dados originais de fábrica
   public static resetToFactoryDefaults() {
     localStorage.removeItem(REGISTRY_STORAGE_KEY);
-    this.items = { ...ITEMS };
-    this.mobs = { ...MOBS };
+    this.items = { ...ITEMS, ...TIBIA_ITEMS };
+    this.mobs = { ...MOBS, ...TIBIA_MOBS };
     this.recipes = [...RECIPES];
     this.biomes = { ...DEFAULT_BIOMES };
     this.activeBiomeId = 'floresta_temperada';

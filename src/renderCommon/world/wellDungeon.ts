@@ -11,6 +11,7 @@
  */
 
 import { TileType, TILE_DEFINITIONS, WORLD_CONFIG, WorldSeeds } from '../game/data/worldConfig';
+import { TIBIA_MOBS_BY_WELL_BLOCK } from '../game/data/tibiaData';
 
 export const MAX_WELL_FLOORS = 100;
 export const WELL_SHORTCUT_INTERVAL = 5;
@@ -408,6 +409,28 @@ export function getDungeonBiomeForFloor(floor: number): DungeonBiomeDef {
   const clamped = Math.max(1, Math.min(MAX_WELL_FLOORS, Math.floor(floor)));
   const blockIdx = Math.min(9, Math.floor((clamped - 1) / 10));
   return DUNGEON_BIOMES[blockIdx];
+}
+
+/**
+ * Retorna a lista balanceada de mobs clássicos do Tibia para um andar específico do Poço
+ * (ex.: ratos, cave rats e morcegos nos andares iniciais; dragões no meio; warlocks e demônios no fundo).
+ */
+export function getWellFloorTibiaMobPool(floor: number): string[] {
+  const clamped = Math.max(1, Math.min(MAX_WELL_FLOORS, Math.floor(floor)));
+  const blockIdx = Math.min(9, Math.floor((clamped - 1) / 10));
+  const basePool = Array.from(TIBIA_MOBS_BY_WELL_BLOCK[blockIdx] || ['tibia_rat', 'cave_rat']);
+  // Andares iniciais combinam morcegos (cave_bat) e ratos clássicos
+  if (blockIdx === 0 && !basePool.includes('cave_bat')) {
+    basePool.push('cave_bat');
+  }
+  return basePool;
+}
+
+export function pickTibiaMobForWellFloor(floor: number, seedIndex: number = 0): string {
+  const pool = getWellFloorTibiaMobPool(floor);
+  if (pool.length === 0) return 'tibia_rat';
+  const idx = Math.abs(Math.floor(seedIndex)) % pool.length;
+  return pool[idx];
 }
 
 /**
@@ -3116,6 +3139,12 @@ export class WellDungeonManager {
         'hunting_bow',
         'apprentice_staff',
         'iron_pickaxe',
+        'tibia_short_sword',
+        'tibia_mace',
+        'tibia_katana',
+        'tibia_brass_helmet',
+        'tibia_brass_armor',
+        'tibia_brass_shield',
       ];
       const midGear = [
         'iron_sword',
@@ -3125,6 +3154,14 @@ export class WellDungeonManager {
         'iron_axe',
         'iron_pickaxe',
         'grappling_hook',
+        'tibia_spike_sword',
+        'tibia_broadsword',
+        'tibia_halberd',
+        'tibia_steel_helmet',
+        'tibia_plate_armor',
+        'tibia_knight_armor',
+        'tibia_dwarven_shield',
+        'tibia_guardian_shield',
       ];
       const deepGear = [
         'sunfire_blade',
@@ -3133,6 +3170,17 @@ export class WellDungeonManager {
         'venom_fang_shield',
         'iron_chestplate',
         'grappling_hook',
+        'tibia_fire_sword',
+        'tibia_giant_sword',
+        'tibia_magic_sword',
+        'tibia_royal_helmet',
+        'tibia_demon_helmet',
+        'tibia_crown_armor',
+        'tibia_golden_armor',
+        'tibia_magic_plate_armor',
+        'tibia_dragon_shield',
+        'tibia_vampire_shield',
+        'tibia_mastermind_shield',
       ];
       const pool = tier >= 5 || (inExtractionVault && tier >= 3) ? deepGear : tier >= 2 || inExtractionVault ? midGear : earlyGear;
       const chosenGear = pool[Math.floor(r2 * pool.length) % pool.length];
@@ -3157,7 +3205,16 @@ export class WellDungeonManager {
       rewards.push({ itemId: tier >= 4 ? 'sapphire_gem' : 'ruby_gem', quantity: (inExtractionVault ? 2 : 1) + Math.floor(tier / 4) });
     }
     if (r2 < 0.48 || inExtractionVault) {
-      rewards.push({ itemId: 'healing_potion_minor', quantity: inExtractionVault ? 2 : 1 });
+      rewards.push({
+        itemId: tier >= 2 && r > 0.52 ? 'tibia_life_fluid' : 'healing_potion_minor',
+        quantity: inExtractionVault ? 2 : 1,
+      });
+    }
+    if (r > 0.72) {
+      rewards.push({
+        itemId: tier >= 4 ? 'tibia_scarab_coin' : 'tibia_gold_coin',
+        quantity: (inExtractionVault ? 3 : 2) + Math.floor(tier / 2),
+      });
     }
     return { success: true, rewardKind: 'resources', rewards, xp: (inExtractionVault ? 36 : 20) + floor * 2 };
   }
