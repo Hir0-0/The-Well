@@ -43,6 +43,52 @@ export function resolveTibiaAssetUrl(relativePath: string): string {
   return `${normalizedBase}assets/tibia/${clean}`;
 }
 
+/**
+ * Resolve o caminho de uma sprite isométrica 32x32 gerada em `public/assets/tibia_iso/`.
+ */
+export function resolveIsoAssetUrl(relativePath: string): string {
+  const clean = relativePath.replace(/^\/+/, '');
+  const base = (typeof import.meta !== 'undefined' && (import.meta as any).env?.BASE_URL) || './';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  return `${normalizedBase}assets/tibia_iso/${clean}`;
+}
+
+// Listas sincronizadas automaticamente por `scripts/generate_iso_sprites_gemini.py --sync-registry`.
+// Assets presentes aqui usam automaticamente `public/assets/tibia_iso/` (32x32 single-frame nítido);
+// os demais fazem fallback seguro para `public/assets/tibia/` sem gerar 404.
+/* ISO_READY_START */
+export const ISO_READY_MOBS: ReadonlySet<string> = new Set([
+  'boss_poco_coracao',
+  'cave_skeleton',
+  'giant_spider',
+  'goblin_scout',
+  'wild_wolf',
+]);
+export const ISO_READY_CHARS: ReadonlySet<string> = new Set([
+  'npc_blacksmith',
+  'player_knight',
+]);
+export const ISO_READY_ITEMS: ReadonlySet<string> = new Set([
+  'sunfire_blade',
+]);
+export const ISO_READY_TERRAIN: ReadonlySet<string> = new Set([
+  'grass',
+  'stone_wall',
+]);
+/* ISO_READY_END */
+
+export function resolveItemAssetUrl(itemId: string): string {
+  return ISO_READY_ITEMS.has(itemId)
+    ? resolveIsoAssetUrl(`items/${itemId}.png`)
+    : resolveTibiaAssetUrl(`items/${itemId}.png`);
+}
+
+export function resolveTerrainAssetUrl(terrainId: string): string {
+  return ISO_READY_TERRAIN.has(terrainId)
+    ? resolveIsoAssetUrl(`terrain/${terrainId}.png`)
+    : resolveTibiaAssetUrl(`terrain/${terrainId}.png`);
+}
+
 export function getTibiaMobSpriteId(mobId: string): string {
   return mobId.startsWith('tibia_') ? `tibia_mob_${mobId.slice(6)}` : `tibia_mob_${mobId}`;
 }
@@ -60,30 +106,36 @@ function makeMobMeta(
   frameCount: number = 3,
   fps: number = 6
 ): TibiaMobSpriteMeta {
+  const useIso = ISO_READY_MOBS.has(mobId);
+  const resolvedFrames = useIso ? 1 : frameCount;
   return {
     spriteId: getTibiaMobSpriteId(mobId),
-    label: `Tibia 32x32: ${mobId}`,
-    url: resolveTibiaAssetUrl(`mobs/${mobId}.png`),
+    label: useIso ? `Tibia Iso 32x32: ${mobId}` : `Tibia 32x32: ${mobId}`,
+    url: useIso ? resolveIsoAssetUrl(`${mobId}.png`) : resolveTibiaAssetUrl(`mobs/${mobId}.png`),
     frameWidth: 32,
     frameHeight: 32,
-    frameCount,
-    columns: frameCount,
+    frameCount: resolvedFrames,
+    columns: resolvedFrames,
     rows: 1,
-    fps,
+    fps: useIso ? 1 : fps,
   };
 }
 
 function makeCharMeta(charId: string, frameCount: number = 3, fps: number = 7): TibiaCharSpriteMeta {
+  const useIso = ISO_READY_CHARS.has(charId);
+  const resolvedFrames = useIso ? 1 : frameCount;
   return {
     spriteId: getTibiaCharSpriteId(charId),
-    label: `Tibia Char 32x32: ${charId}`,
-    url: resolveTibiaAssetUrl(`characters/${charId}.png`),
+    label: useIso ? `Tibia Iso Char 32x32: ${charId}` : `Tibia Char 32x32: ${charId}`,
+    url: useIso
+      ? resolveIsoAssetUrl(`characters/${charId}.png`)
+      : resolveTibiaAssetUrl(`characters/${charId}.png`),
     frameWidth: 32,
     frameHeight: 32,
-    frameCount,
-    columns: frameCount,
+    frameCount: resolvedFrames,
+    columns: resolvedFrames,
     rows: 1,
-    fps,
+    fps: useIso ? 1 : fps,
   };
 }
 
@@ -218,50 +270,50 @@ export const TIBIA_CHAR_ASSETS: Record<TibiaCharAssetKey, string> = Object.fromE
 
 export const TIBIA_ITEM_ASSETS = {
   // --- 44 Itens Clássicos de tibiaData.ts ---
-  tibia_cheese: resolveTibiaAssetUrl('items/tibia_cheese.png'),
-  tibia_meat: resolveTibiaAssetUrl('items/tibia_meat.png'),
-  tibia_ham: resolveTibiaAssetUrl('items/tibia_ham.png'),
-  tibia_dragon_ham: resolveTibiaAssetUrl('items/tibia_dragon_ham.png'),
-  tibia_life_fluid: resolveTibiaAssetUrl('items/tibia_life_fluid.png'),
-  tibia_mana_fluid: resolveTibiaAssetUrl('items/tibia_mana_fluid.png'),
-  tibia_gold_coin: resolveTibiaAssetUrl('items/tibia_gold_coin.png'),
-  tibia_scarab_coin: resolveTibiaAssetUrl('items/tibia_scarab_coin.png'),
-  tibia_small_emerald: resolveTibiaAssetUrl('items/tibia_small_emerald.png'),
-  tibia_short_sword: resolveTibiaAssetUrl('items/tibia_short_sword.png'),
-  tibia_mace: resolveTibiaAssetUrl('items/tibia_mace.png'),
-  tibia_katana: resolveTibiaAssetUrl('items/tibia_katana.png'),
-  tibia_spike_sword: resolveTibiaAssetUrl('items/tibia_spike_sword.png'),
-  tibia_broadsword: resolveTibiaAssetUrl('items/tibia_broadsword.png'),
-  tibia_battle_hammer: resolveTibiaAssetUrl('items/tibia_battle_hammer.png'),
-  tibia_halberd: resolveTibiaAssetUrl('items/tibia_halberd.png'),
-  tibia_two_handed_sword: resolveTibiaAssetUrl('items/tibia_two_handed_sword.png'),
-  tibia_fire_sword: resolveTibiaAssetUrl('items/tibia_fire_sword.png'),
-  tibia_skull_staff: resolveTibiaAssetUrl('items/tibia_skull_staff.png'),
-  tibia_giant_sword: resolveTibiaAssetUrl('items/tibia_giant_sword.png'),
-  tibia_magic_sword: resolveTibiaAssetUrl('items/tibia_magic_sword.png'),
-  tibia_brass_helmet: resolveTibiaAssetUrl('items/tibia_brass_helmet.png'),
-  tibia_viking_helmet: resolveTibiaAssetUrl('items/tibia_viking_helmet.png'),
-  tibia_steel_helmet: resolveTibiaAssetUrl('items/tibia_steel_helmet.png'),
-  tibia_crown_helmet: resolveTibiaAssetUrl('items/tibia_crown_helmet.png'),
-  tibia_royal_helmet: resolveTibiaAssetUrl('items/tibia_royal_helmet.png'),
-  tibia_demon_helmet: resolveTibiaAssetUrl('items/tibia_demon_helmet.png'),
-  tibia_brass_armor: resolveTibiaAssetUrl('items/tibia_brass_armor.png'),
-  tibia_scale_armor: resolveTibiaAssetUrl('items/tibia_scale_armor.png'),
-  tibia_plate_armor: resolveTibiaAssetUrl('items/tibia_plate_armor.png'),
-  tibia_knight_armor: resolveTibiaAssetUrl('items/tibia_knight_armor.png'),
-  tibia_crown_armor: resolveTibiaAssetUrl('items/tibia_crown_armor.png'),
-  tibia_golden_armor: resolveTibiaAssetUrl('items/tibia_golden_armor.png'),
-  tibia_magic_plate_armor: resolveTibiaAssetUrl('items/tibia_magic_plate_armor.png'),
-  tibia_brass_shield: resolveTibiaAssetUrl('items/tibia_brass_shield.png'),
-  tibia_plate_shield: resolveTibiaAssetUrl('items/tibia_plate_shield.png'),
-  tibia_battle_shield: resolveTibiaAssetUrl('items/tibia_battle_shield.png'),
-  tibia_dwarven_shield: resolveTibiaAssetUrl('items/tibia_dwarven_shield.png'),
-  tibia_beholder_shield: resolveTibiaAssetUrl('items/tibia_beholder_shield.png'),
-  tibia_guardian_shield: resolveTibiaAssetUrl('items/tibia_guardian_shield.png'),
-  tibia_dragon_shield: resolveTibiaAssetUrl('items/tibia_dragon_shield.png'),
-  tibia_tower_shield: resolveTibiaAssetUrl('items/tibia_tower_shield.png'),
-  tibia_vampire_shield: resolveTibiaAssetUrl('items/tibia_vampire_shield.png'),
-  tibia_mastermind_shield: resolveTibiaAssetUrl('items/tibia_mastermind_shield.png'),
+  tibia_cheese: resolveItemAssetUrl('tibia_cheese'),
+  tibia_meat: resolveItemAssetUrl('tibia_meat'),
+  tibia_ham: resolveItemAssetUrl('tibia_ham'),
+  tibia_dragon_ham: resolveItemAssetUrl('tibia_dragon_ham'),
+  tibia_life_fluid: resolveItemAssetUrl('tibia_life_fluid'),
+  tibia_mana_fluid: resolveItemAssetUrl('tibia_mana_fluid'),
+  tibia_gold_coin: resolveItemAssetUrl('tibia_gold_coin'),
+  tibia_scarab_coin: resolveItemAssetUrl('tibia_scarab_coin'),
+  tibia_small_emerald: resolveItemAssetUrl('tibia_small_emerald'),
+  tibia_short_sword: resolveItemAssetUrl('tibia_short_sword'),
+  tibia_mace: resolveItemAssetUrl('tibia_mace'),
+  tibia_katana: resolveItemAssetUrl('tibia_katana'),
+  tibia_spike_sword: resolveItemAssetUrl('tibia_spike_sword'),
+  tibia_broadsword: resolveItemAssetUrl('tibia_broadsword'),
+  tibia_battle_hammer: resolveItemAssetUrl('tibia_battle_hammer'),
+  tibia_halberd: resolveItemAssetUrl('tibia_halberd'),
+  tibia_two_handed_sword: resolveItemAssetUrl('tibia_two_handed_sword'),
+  tibia_fire_sword: resolveItemAssetUrl('tibia_fire_sword'),
+  tibia_skull_staff: resolveItemAssetUrl('tibia_skull_staff'),
+  tibia_giant_sword: resolveItemAssetUrl('tibia_giant_sword'),
+  tibia_magic_sword: resolveItemAssetUrl('tibia_magic_sword'),
+  tibia_brass_helmet: resolveItemAssetUrl('tibia_brass_helmet'),
+  tibia_viking_helmet: resolveItemAssetUrl('tibia_viking_helmet'),
+  tibia_steel_helmet: resolveItemAssetUrl('tibia_steel_helmet'),
+  tibia_crown_helmet: resolveItemAssetUrl('tibia_crown_helmet'),
+  tibia_royal_helmet: resolveItemAssetUrl('tibia_royal_helmet'),
+  tibia_demon_helmet: resolveItemAssetUrl('tibia_demon_helmet'),
+  tibia_brass_armor: resolveItemAssetUrl('tibia_brass_armor'),
+  tibia_scale_armor: resolveItemAssetUrl('tibia_scale_armor'),
+  tibia_plate_armor: resolveItemAssetUrl('tibia_plate_armor'),
+  tibia_knight_armor: resolveItemAssetUrl('tibia_knight_armor'),
+  tibia_crown_armor: resolveItemAssetUrl('tibia_crown_armor'),
+  tibia_golden_armor: resolveItemAssetUrl('tibia_golden_armor'),
+  tibia_magic_plate_armor: resolveItemAssetUrl('tibia_magic_plate_armor'),
+  tibia_brass_shield: resolveItemAssetUrl('tibia_brass_shield'),
+  tibia_plate_shield: resolveItemAssetUrl('tibia_plate_shield'),
+  tibia_battle_shield: resolveItemAssetUrl('tibia_battle_shield'),
+  tibia_dwarven_shield: resolveItemAssetUrl('tibia_dwarven_shield'),
+  tibia_beholder_shield: resolveItemAssetUrl('tibia_beholder_shield'),
+  tibia_guardian_shield: resolveItemAssetUrl('tibia_guardian_shield'),
+  tibia_dragon_shield: resolveItemAssetUrl('tibia_dragon_shield'),
+  tibia_tower_shield: resolveItemAssetUrl('tibia_tower_shield'),
+  tibia_vampire_shield: resolveItemAssetUrl('tibia_vampire_shield'),
+  tibia_mastermind_shield: resolveItemAssetUrl('tibia_mastermind_shield'),
 } as const;
 
 export type TibiaItemAssetKey = keyof typeof TIBIA_ITEM_ASSETS;
@@ -375,7 +427,7 @@ export const NATIVE_ITEM_TIBIA_IDS = [
 ] as const;
 
 export const NATIVE_ITEM_TIBIA_ASSETS: Record<string, string> = Object.fromEntries(
-  NATIVE_ITEM_TIBIA_IDS.map((id) => [id, resolveTibiaAssetUrl(`items/${id}.png`)])
+  NATIVE_ITEM_TIBIA_IDS.map((id) => [id, resolveItemAssetUrl(id)])
 );
 
 // ============================================================================
@@ -421,25 +473,25 @@ export const TIBIA_SHEET_ASSETS = {
 } as const;
 
 export const TIBIA_TERRAIN_ASSETS = {
-  grass: resolveTibiaAssetUrl('terrain/grass.png'),
-  grass_mossy: resolveTibiaAssetUrl('terrain/grass_mossy.png'),
-  dirt: resolveTibiaAssetUrl('terrain/dirt.png'),
-  mud: resolveTibiaAssetUrl('terrain/mud.png'),
-  cobblestone: resolveTibiaAssetUrl('terrain/cobblestone.png'),
-  stone_wall: resolveTibiaAssetUrl('terrain/stone_wall.png'),
-  sand: resolveTibiaAssetUrl('terrain/sand.png'),
-  snow: resolveTibiaAssetUrl('terrain/snow.png'),
-  ice: resolveTibiaAssetUrl('terrain/ice.png'),
-  swamp: resolveTibiaAssetUrl('terrain/swamp.png'),
-  water: resolveTibiaAssetUrl('terrain/water.png'),
-  deep_water: resolveTibiaAssetUrl('terrain/deep_water.png'),
-  wood_floor: resolveTibiaAssetUrl('terrain/wood_floor.png'),
-  wood_wall: resolveTibiaAssetUrl('terrain/wood_wall.png'),
-  cave_floor: resolveTibiaAssetUrl('terrain/cave_floor.png'),
-  cave_wall: resolveTibiaAssetUrl('terrain/cave_wall.png'),
-  mountain_rock: resolveTibiaAssetUrl('terrain/mountain_rock.png'),
-  bedrock: resolveTibiaAssetUrl('terrain/bedrock.png'),
-  lava: resolveTibiaAssetUrl('terrain/lava.png'),
+  grass: resolveTerrainAssetUrl('grass'),
+  grass_mossy: resolveTerrainAssetUrl('grass_mossy'),
+  dirt: resolveTerrainAssetUrl('dirt'),
+  mud: resolveTerrainAssetUrl('mud'),
+  cobblestone: resolveTerrainAssetUrl('cobblestone'),
+  stone_wall: resolveTerrainAssetUrl('stone_wall'),
+  sand: resolveTerrainAssetUrl('sand'),
+  snow: resolveTerrainAssetUrl('snow'),
+  ice: resolveTerrainAssetUrl('ice'),
+  swamp: resolveTerrainAssetUrl('swamp'),
+  water: resolveTerrainAssetUrl('water'),
+  deep_water: resolveTerrainAssetUrl('deep_water'),
+  wood_floor: resolveTerrainAssetUrl('wood_floor'),
+  wood_wall: resolveTerrainAssetUrl('wood_wall'),
+  cave_floor: resolveTerrainAssetUrl('cave_floor'),
+  cave_wall: resolveTerrainAssetUrl('cave_wall'),
+  mountain_rock: resolveTerrainAssetUrl('mountain_rock'),
+  bedrock: resolveTerrainAssetUrl('bedrock'),
+  lava: resolveTerrainAssetUrl('lava'),
 } as const;
 
 export type TibiaTerrainAssetKey = keyof typeof TIBIA_TERRAIN_ASSETS;

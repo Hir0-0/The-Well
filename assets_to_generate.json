@@ -1,0 +1,1850 @@
+[
+  {
+    "id": "abyss_crawler",
+    "name": "Ancient Scarab",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/abyss_crawler.png",
+    "output_sprite": "public/assets/tibia_iso/abyss_crawler.png"
+  },
+  {
+    "id": "alpine_marmot",
+    "name": "Dwarf Soldier",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/alpine_marmot.png",
+    "output_sprite": "public/assets/tibia_iso/alpine_marmot.png"
+  },
+  {
+    "id": "arctic_fox",
+    "name": "Winter Wolf",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/arctic_fox.png",
+    "output_sprite": "public/assets/tibia_iso/arctic_fox.png"
+  },
+  {
+    "id": "bandit_raider",
+    "name": "Wild Warrior",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/bandit_raider.png",
+    "output_sprite": "public/assets/tibia_iso/bandit_raider.png"
+  },
+  {
+    "id": "blind_salamander",
+    "name": "Larva",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/blind_salamander.png",
+    "output_sprite": "public/assets/tibia_iso/blind_salamander.png"
+  },
+  {
+    "id": "bog_turtle",
+    "name": "Tortoise",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/bog_turtle.png",
+    "output_sprite": "public/assets/tibia_iso/bog_turtle.png"
+  },
+  {
+    "id": "boss_crypt_lich",
+    "name": "Arquilich Malakor",
+    "category": "boss",
+    "original_sprite": "public/assets/tibia/mobs/boss_crypt_lich.png",
+    "output_sprite": "public/assets/tibia_iso/boss_crypt_lich.png"
+  },
+  {
+    "id": "boss_frost_giant",
+    "name": "Jotun Skadi",
+    "category": "boss",
+    "original_sprite": "public/assets/tibia/mobs/boss_frost_giant.png",
+    "output_sprite": "public/assets/tibia_iso/boss_frost_giant.png"
+  },
+  {
+    "id": "boss_poco_coracao",
+    "name": "Orshabaal (Núcleo Abissal)",
+    "category": "boss",
+    "original_sprite": "public/assets/tibia/mobs/boss_poco_coracao.png",
+    "output_sprite": "public/assets/tibia_iso/boss_poco_coracao.png"
+  },
+  {
+    "id": "boss_poco_cripta",
+    "name": "Banshee Soberana",
+    "category": "boss",
+    "original_sprite": "public/assets/tibia/mobs/boss_poco_cripta.png",
+    "output_sprite": "public/assets/tibia_iso/boss_poco_cripta.png"
+  },
+  {
+    "id": "boss_poco_cristal",
+    "name": "Blue Djinn Sentinela",
+    "category": "boss",
+    "original_sprite": "public/assets/tibia/mobs/boss_poco_cristal.png",
+    "output_sprite": "public/assets/tibia_iso/boss_poco_cristal.png"
+  },
+  {
+    "id": "boss_poco_deserto",
+    "name": "Pharaoh Ashmunrah",
+    "category": "boss",
+    "original_sprite": "public/assets/tibia/mobs/boss_poco_deserto.png",
+    "output_sprite": "public/assets/tibia_iso/boss_poco_deserto.png"
+  },
+  {
+    "id": "boss_poco_pantano",
+    "name": "Elder Beholder",
+    "category": "boss",
+    "original_sprite": "public/assets/tibia/mobs/boss_poco_pantano.png",
+    "output_sprite": "public/assets/tibia_iso/boss_poco_pantano.png"
+  },
+  {
+    "id": "boss_poco_rubi",
+    "name": "Black Knight Barão",
+    "category": "boss",
+    "original_sprite": "public/assets/tibia/mobs/boss_poco_rubi.png",
+    "output_sprite": "public/assets/tibia_iso/boss_poco_rubi.png"
+  },
+  {
+    "id": "boss_poco_ruinas",
+    "name": "Hero Marechal",
+    "category": "boss",
+    "original_sprite": "public/assets/tibia/mobs/boss_poco_ruinas.png",
+    "output_sprite": "public/assets/tibia_iso/boss_poco_ruinas.png"
+  },
+  {
+    "id": "boss_poco_tundra",
+    "name": "Frost Djinn Colosso",
+    "category": "boss",
+    "original_sprite": "public/assets/tibia/mobs/boss_poco_tundra.png",
+    "output_sprite": "public/assets/tibia_iso/boss_poco_tundra.png"
+  },
+  {
+    "id": "boss_poco_verde",
+    "name": "Orc Warlord",
+    "category": "boss",
+    "original_sprite": "public/assets/tibia/mobs/boss_poco_verde.png",
+    "output_sprite": "public/assets/tibia_iso/boss_poco_verde.png"
+  },
+  {
+    "id": "boss_poco_vulcao",
+    "name": "Behemoth da Forja",
+    "category": "boss",
+    "original_sprite": "public/assets/tibia/mobs/boss_poco_vulcao.png",
+    "output_sprite": "public/assets/tibia_iso/boss_poco_vulcao.png"
+  },
+  {
+    "id": "boss_sand_leviathan",
+    "name": "Anúbis Khem",
+    "category": "boss",
+    "original_sprite": "public/assets/tibia/mobs/boss_sand_leviathan.png",
+    "output_sprite": "public/assets/tibia_iso/boss_sand_leviathan.png"
+  },
+  {
+    "id": "boss_swamp_hydra",
+    "name": "Hidra Vespera",
+    "category": "boss",
+    "original_sprite": "public/assets/tibia/mobs/boss_swamp_hydra.png",
+    "output_sprite": "public/assets/tibia_iso/boss_swamp_hydra.png"
+  },
+  {
+    "id": "brown_bear",
+    "name": "Bear",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/brown_bear.png",
+    "output_sprite": "public/assets/tibia_iso/brown_bear.png"
+  },
+  {
+    "id": "cave_bat",
+    "name": "Gazer",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/cave_bat.png",
+    "output_sprite": "public/assets/tibia_iso/cave_bat.png"
+  },
+  {
+    "id": "cave_rat",
+    "name": "Rato das Cavernas (Cave Rat)",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/cave_rat.png",
+    "output_sprite": "public/assets/tibia_iso/cave_rat.png"
+  },
+  {
+    "id": "cave_skeleton",
+    "name": "Skeleton",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/cave_skeleton.png",
+    "output_sprite": "public/assets/tibia_iso/cave_skeleton.png"
+  },
+  {
+    "id": "coast_crab",
+    "name": "Spider",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/coast_crab.png",
+    "output_sprite": "public/assets/tibia_iso/coast_crab.png"
+  },
+  {
+    "id": "corsair_renegade",
+    "name": "Smuggler",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/corsair_renegade.png",
+    "output_sprite": "public/assets/tibia_iso/corsair_renegade.png"
+  },
+  {
+    "id": "desert_fennec",
+    "name": "Elf Scout",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/desert_fennec.png",
+    "output_sprite": "public/assets/tibia_iso/desert_fennec.png"
+  },
+  {
+    "id": "desert_gazelle",
+    "name": "Minotaur Archer",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/desert_gazelle.png",
+    "output_sprite": "public/assets/tibia_iso/desert_gazelle.png"
+  },
+  {
+    "id": "desert_outlaw",
+    "name": "Hunter",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/desert_outlaw.png",
+    "output_sprite": "public/assets/tibia_iso/desert_outlaw.png"
+  },
+  {
+    "id": "dire_cougar",
+    "name": "Lion",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/dire_cougar.png",
+    "output_sprite": "public/assets/tibia_iso/dire_cougar.png"
+  },
+  {
+    "id": "dire_owl",
+    "name": "Gargoyle",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/dire_owl.png",
+    "output_sprite": "public/assets/tibia_iso/dire_owl.png"
+  },
+  {
+    "id": "dune_camel",
+    "name": "Hyena",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/dune_camel.png",
+    "output_sprite": "public/assets/tibia_iso/dune_camel.png"
+  },
+  {
+    "id": "dune_lizard",
+    "name": "Cobra",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/dune_lizard.png",
+    "output_sprite": "public/assets/tibia_iso/dune_lizard.png"
+  },
+  {
+    "id": "forest_deer",
+    "name": "Deer",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/forest_deer.png",
+    "output_sprite": "public/assets/tibia_iso/forest_deer.png"
+  },
+  {
+    "id": "forest_squirrel",
+    "name": "Skunk",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/forest_squirrel.png",
+    "output_sprite": "public/assets/tibia_iso/forest_squirrel.png"
+  },
+  {
+    "id": "giant_spider",
+    "name": "Giant Spider",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/giant_spider.png",
+    "output_sprite": "public/assets/tibia_iso/giant_spider.png"
+  },
+  {
+    "id": "goblin_scout",
+    "name": "Goblin",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/goblin_scout.png",
+    "output_sprite": "public/assets/tibia_iso/goblin_scout.png"
+  },
+  {
+    "id": "golden_eagle",
+    "name": "Wasp",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/golden_eagle.png",
+    "output_sprite": "public/assets/tibia_iso/golden_eagle.png"
+  },
+  {
+    "id": "green_slime",
+    "name": "Orc Spearman",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/green_slime.png",
+    "output_sprite": "public/assets/tibia_iso/green_slime.png"
+  },
+  {
+    "id": "honey_badger",
+    "name": "Badger",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/honey_badger.png",
+    "output_sprite": "public/assets/tibia_iso/honey_badger.png"
+  },
+  {
+    "id": "ice_lynx",
+    "name": "War Wolf",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/ice_lynx.png",
+    "output_sprite": "public/assets/tibia_iso/ice_lynx.png"
+  },
+  {
+    "id": "loot_slime",
+    "name": "Loot Slime",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/loot_slime.png",
+    "output_sprite": "public/assets/tibia_iso/loot_slime.png"
+  },
+  {
+    "id": "marsh_heron",
+    "name": "Witch",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/marsh_heron.png",
+    "output_sprite": "public/assets/tibia_iso/marsh_heron.png"
+  },
+  {
+    "id": "meadow_pheasant",
+    "name": "Black Sheep",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/meadow_pheasant.png",
+    "output_sprite": "public/assets/tibia_iso/meadow_pheasant.png"
+  },
+  {
+    "id": "meadow_sheep",
+    "name": "Sheep",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/meadow_sheep.png",
+    "output_sprite": "public/assets/tibia_iso/meadow_sheep.png"
+  },
+  {
+    "id": "moss_beetle",
+    "name": "Bug",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/moss_beetle.png",
+    "output_sprite": "public/assets/tibia_iso/moss_beetle.png"
+  },
+  {
+    "id": "mountain_elk",
+    "name": "Orc Rider",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/mountain_elk.png",
+    "output_sprite": "public/assets/tibia_iso/mountain_elk.png"
+  },
+  {
+    "id": "mountain_goat",
+    "name": "Dwarf",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/mountain_goat.png",
+    "output_sprite": "public/assets/tibia_iso/mountain_goat.png"
+  },
+  {
+    "id": "poco_dune_scarab",
+    "name": "Crypt Shambler",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/poco_dune_scarab.png",
+    "output_sprite": "public/assets/tibia_iso/poco_dune_scarab.png"
+  },
+  {
+    "id": "poco_dune_stalker",
+    "name": "Stalker",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/poco_dune_stalker.png",
+    "output_sprite": "public/assets/tibia_iso/poco_dune_stalker.png"
+  },
+  {
+    "id": "poco_frost_mite",
+    "name": "Frost Troll",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/poco_frost_mite.png",
+    "output_sprite": "public/assets/tibia_iso/poco_frost_mite.png"
+  },
+  {
+    "id": "poco_frost_wraith",
+    "name": "Ghost",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/poco_frost_wraith.png",
+    "output_sprite": "public/assets/tibia_iso/poco_frost_wraith.png"
+  },
+  {
+    "id": "poco_greenshell",
+    "name": "Orc Shaman",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/poco_greenshell.png",
+    "output_sprite": "public/assets/tibia_iso/poco_greenshell.png"
+  },
+  {
+    "id": "poco_magma_hound",
+    "name": "Fire Elemental",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/poco_magma_hound.png",
+    "output_sprite": "public/assets/tibia_iso/poco_magma_hound.png"
+  },
+  {
+    "id": "prairie_bison",
+    "name": "Minotaur Guard",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/prairie_bison.png",
+    "output_sprite": "public/assets/tibia_iso/prairie_bison.png"
+  },
+  {
+    "id": "red_fox",
+    "name": "Dog",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/red_fox.png",
+    "output_sprite": "public/assets/tibia_iso/red_fox.png"
+  },
+  {
+    "id": "river_otter",
+    "name": "Elf",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/river_otter.png",
+    "output_sprite": "public/assets/tibia_iso/river_otter.png"
+  },
+  {
+    "id": "sand_scorpion",
+    "name": "Scorpion",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/sand_scorpion.png",
+    "output_sprite": "public/assets/tibia_iso/sand_scorpion.png"
+  },
+  {
+    "id": "snow_hare",
+    "name": "Polar Bear",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/snow_hare.png",
+    "output_sprite": "public/assets/tibia_iso/snow_hare.png"
+  },
+  {
+    "id": "swamp_croc",
+    "name": "Swamp Troll",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/swamp_croc.png",
+    "output_sprite": "public/assets/tibia_iso/swamp_croc.png"
+  },
+  {
+    "id": "swamp_frog",
+    "name": "Snake",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/swamp_frog.png",
+    "output_sprite": "public/assets/tibia_iso/swamp_frog.png"
+  },
+  {
+    "id": "tibia_beholder",
+    "name": "Observador (Beholder)",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/tibia_beholder.png",
+    "output_sprite": "public/assets/tibia_iso/tibia_beholder.png"
+  },
+  {
+    "id": "tibia_cyclops",
+    "name": "Ciclope Forjador (Cyclops)",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/tibia_cyclops.png",
+    "output_sprite": "public/assets/tibia_iso/tibia_cyclops.png"
+  },
+  {
+    "id": "tibia_demon",
+    "name": "Demônio Abissal (Demon)",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/tibia_demon.png",
+    "output_sprite": "public/assets/tibia_iso/tibia_demon.png"
+  },
+  {
+    "id": "tibia_demon_skeleton",
+    "name": "Esqueleto Demoníaco",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/tibia_demon_skeleton.png",
+    "output_sprite": "public/assets/tibia_iso/tibia_demon_skeleton.png"
+  },
+  {
+    "id": "tibia_dragon",
+    "name": "Dragão Esmeralda (Dragon)",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/tibia_dragon.png",
+    "output_sprite": "public/assets/tibia_iso/tibia_dragon.png"
+  },
+  {
+    "id": "tibia_dragon_lord",
+    "name": "Senhor Dragão (Dragon Lord)",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/tibia_dragon_lord.png",
+    "output_sprite": "public/assets/tibia_iso/tibia_dragon_lord.png"
+  },
+  {
+    "id": "tibia_fire_devil",
+    "name": "Demônio do Fogo (Fire Devil)",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/tibia_fire_devil.png",
+    "output_sprite": "public/assets/tibia_iso/tibia_fire_devil.png"
+  },
+  {
+    "id": "tibia_ghoul",
+    "name": "Carniçal (Ghoul)",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/tibia_ghoul.png",
+    "output_sprite": "public/assets/tibia_iso/tibia_ghoul.png"
+  },
+  {
+    "id": "tibia_minotaur",
+    "name": "Minotauro Sentinela",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/tibia_minotaur.png",
+    "output_sprite": "public/assets/tibia_iso/tibia_minotaur.png"
+  },
+  {
+    "id": "tibia_mummy",
+    "name": "Múmia Maldita (Mummy)",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/tibia_mummy.png",
+    "output_sprite": "public/assets/tibia_iso/tibia_mummy.png"
+  },
+  {
+    "id": "tibia_necromancer",
+    "name": "Necromante (Necromancer)",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/tibia_necromancer.png",
+    "output_sprite": "public/assets/tibia_iso/tibia_necromancer.png"
+  },
+  {
+    "id": "tibia_orc",
+    "name": "Orc Guerreiro",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/tibia_orc.png",
+    "output_sprite": "public/assets/tibia_iso/tibia_orc.png"
+  },
+  {
+    "id": "tibia_poison_spider",
+    "name": "Aranha Venenosa",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/tibia_poison_spider.png",
+    "output_sprite": "public/assets/tibia_iso/tibia_poison_spider.png"
+  },
+  {
+    "id": "tibia_rat",
+    "name": "Rato de Esgoto (Rat)",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/tibia_rat.png",
+    "output_sprite": "public/assets/tibia_iso/tibia_rat.png"
+  },
+  {
+    "id": "tibia_rotworm",
+    "name": "Verme da Podridão (Rotworm)",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/tibia_rotworm.png",
+    "output_sprite": "public/assets/tibia_iso/tibia_rotworm.png"
+  },
+  {
+    "id": "tibia_scarab",
+    "name": "Escaravelho Real (Scarab)",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/tibia_scarab.png",
+    "output_sprite": "public/assets/tibia_iso/tibia_scarab.png"
+  },
+  {
+    "id": "tibia_slime",
+    "name": "Slime Ácido Clássico",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/tibia_slime.png",
+    "output_sprite": "public/assets/tibia_iso/tibia_slime.png"
+  },
+  {
+    "id": "tibia_troll",
+    "name": "Troll das Profundezas",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/tibia_troll.png",
+    "output_sprite": "public/assets/tibia_iso/tibia_troll.png"
+  },
+  {
+    "id": "tibia_vampire",
+    "name": "Vampiro Sombrio (Vampire)",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/tibia_vampire.png",
+    "output_sprite": "public/assets/tibia_iso/tibia_vampire.png"
+  },
+  {
+    "id": "tibia_warlock",
+    "name": "Feiticeiro Arcano (Warlock)",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/tibia_warlock.png",
+    "output_sprite": "public/assets/tibia_iso/tibia_warlock.png"
+  },
+  {
+    "id": "tibia_yeti",
+    "name": "Yeti das Geleiras",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/tibia_yeti.png",
+    "output_sprite": "public/assets/tibia_iso/tibia_yeti.png"
+  },
+  {
+    "id": "training_dummy",
+    "name": "Boneco de Treino",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/training_dummy.png",
+    "output_sprite": "public/assets/tibia_iso/training_dummy.png"
+  },
+  {
+    "id": "tundra_reindeer",
+    "name": "Dwarf Guard",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/tundra_reindeer.png",
+    "output_sprite": "public/assets/tibia_iso/tundra_reindeer.png"
+  },
+  {
+    "id": "wild_boar",
+    "name": "Pig",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/wild_boar.png",
+    "output_sprite": "public/assets/tibia_iso/wild_boar.png"
+  },
+  {
+    "id": "wild_rabbit",
+    "name": "Rabbit",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/wild_rabbit.png",
+    "output_sprite": "public/assets/tibia_iso/wild_rabbit.png"
+  },
+  {
+    "id": "wild_wolf",
+    "name": "Wolf",
+    "category": "mob",
+    "original_sprite": "public/assets/tibia/mobs/wild_wolf.png",
+    "output_sprite": "public/assets/tibia_iso/wild_wolf.png"
+  },
+  {
+    "id": "world_boss_ignis",
+    "name": "Ignis Rex",
+    "category": "boss",
+    "original_sprite": "public/assets/tibia/mobs/world_boss_ignis.png",
+    "output_sprite": "public/assets/tibia_iso/world_boss_ignis.png"
+  },
+  {
+    "id": "npc_alchemist",
+    "name": "Medieval Alchemist NPC with potion and robes",
+    "category": "character",
+    "original_sprite": "public/assets/tibia/characters/npc_alchemist.png",
+    "output_sprite": "public/assets/tibia_iso/characters/npc_alchemist.png"
+  },
+  {
+    "id": "npc_blacksmith",
+    "name": "Medieval Blacksmith NPC with apron and hammer",
+    "category": "character",
+    "original_sprite": "public/assets/tibia/characters/npc_blacksmith.png",
+    "output_sprite": "public/assets/tibia_iso/characters/npc_blacksmith.png"
+  },
+  {
+    "id": "npc_guard",
+    "name": "Medieval Town Guard NPC with spear and helmet",
+    "category": "character",
+    "original_sprite": "public/assets/tibia/characters/npc_guard.png",
+    "output_sprite": "public/assets/tibia_iso/characters/npc_guard.png"
+  },
+  {
+    "id": "npc_merchant",
+    "name": "Medieval Traveling Merchant NPC with satchel",
+    "category": "character",
+    "original_sprite": "public/assets/tibia/characters/npc_merchant.png",
+    "output_sprite": "public/assets/tibia_iso/characters/npc_merchant.png"
+  },
+  {
+    "id": "player_citizen",
+    "name": "Medieval Villager Adventurer",
+    "category": "character",
+    "original_sprite": "public/assets/tibia/characters/player_citizen.png",
+    "output_sprite": "public/assets/tibia_iso/characters/player_citizen.png"
+  },
+  {
+    "id": "player_hunter",
+    "name": "Forest Ranger Archer with bow and green cloak",
+    "category": "character",
+    "original_sprite": "public/assets/tibia/characters/player_hunter.png",
+    "output_sprite": "public/assets/tibia_iso/characters/player_hunter.png"
+  },
+  {
+    "id": "player_knight",
+    "name": "Medieval Knight Hero with sword and shield",
+    "category": "character",
+    "original_sprite": "public/assets/tibia/characters/player_knight.png",
+    "output_sprite": "public/assets/tibia_iso/characters/player_knight.png"
+  },
+  {
+    "id": "player_mage",
+    "name": "Fantasy Mage Wizard with hooded robe and staff",
+    "category": "character",
+    "original_sprite": "public/assets/tibia/characters/player_mage.png",
+    "output_sprite": "public/assets/tibia_iso/characters/player_mage.png"
+  },
+  {
+    "id": "bedrock",
+    "name": "Dark obsidian bedrock floor tile",
+    "category": "terrain",
+    "original_sprite": "public/assets/tibia/terrain/bedrock.png",
+    "output_sprite": "public/assets/tibia_iso/terrain/bedrock.png"
+  },
+  {
+    "id": "cave_floor",
+    "name": "Dark grey rocky cave floor tile",
+    "category": "terrain",
+    "original_sprite": "public/assets/tibia/terrain/cave_floor.png",
+    "output_sprite": "public/assets/tibia_iso/terrain/cave_floor.png"
+  },
+  {
+    "id": "cave_wall",
+    "name": "Dark rocky cavern wall tile",
+    "category": "terrain",
+    "original_sprite": "public/assets/tibia/terrain/cave_wall.png",
+    "output_sprite": "public/assets/tibia_iso/terrain/cave_wall.png"
+  },
+  {
+    "id": "cobblestone",
+    "name": "Medieval gray cobblestone road tile",
+    "category": "terrain",
+    "original_sprite": "public/assets/tibia/terrain/cobblestone.png",
+    "output_sprite": "public/assets/tibia_iso/terrain/cobblestone.png"
+  },
+  {
+    "id": "deep_water",
+    "name": "Deep dark ocean blue water tile",
+    "category": "terrain",
+    "original_sprite": "public/assets/tibia/terrain/deep_water.png",
+    "output_sprite": "public/assets/tibia_iso/terrain/deep_water.png"
+  },
+  {
+    "id": "dirt",
+    "name": "Brown dirt soil path ground tile",
+    "category": "terrain",
+    "original_sprite": "public/assets/tibia/terrain/dirt.png",
+    "output_sprite": "public/assets/tibia_iso/terrain/dirt.png"
+  },
+  {
+    "id": "grass",
+    "name": "Lush green grass ground tile",
+    "category": "terrain",
+    "original_sprite": "public/assets/tibia/terrain/grass.png",
+    "output_sprite": "public/assets/tibia_iso/terrain/grass.png"
+  },
+  {
+    "id": "grass_mossy",
+    "name": "Mossy dark forest grass ground tile",
+    "category": "terrain",
+    "original_sprite": "public/assets/tibia/terrain/grass_mossy.png",
+    "output_sprite": "public/assets/tibia_iso/terrain/grass_mossy.png"
+  },
+  {
+    "id": "ice",
+    "name": "Frozen blue translucent ice ground tile",
+    "category": "terrain",
+    "original_sprite": "public/assets/tibia/terrain/ice.png",
+    "output_sprite": "public/assets/tibia_iso/terrain/ice.png"
+  },
+  {
+    "id": "lava",
+    "name": "Glowing molten orange lava rock tile",
+    "category": "terrain",
+    "original_sprite": "public/assets/tibia/terrain/lava.png",
+    "output_sprite": "public/assets/tibia_iso/terrain/lava.png"
+  },
+  {
+    "id": "mountain_rock",
+    "name": "Rugged grey mountain rock tile",
+    "category": "terrain",
+    "original_sprite": "public/assets/tibia/terrain/mountain_rock.png",
+    "output_sprite": "public/assets/tibia_iso/terrain/mountain_rock.png"
+  },
+  {
+    "id": "mud",
+    "name": "Dark wet swamp mud ground tile",
+    "category": "terrain",
+    "original_sprite": "public/assets/tibia/terrain/mud.png",
+    "output_sprite": "public/assets/tibia_iso/terrain/mud.png"
+  },
+  {
+    "id": "sand",
+    "name": "Golden desert sand ground tile",
+    "category": "terrain",
+    "original_sprite": "public/assets/tibia/terrain/sand.png",
+    "output_sprite": "public/assets/tibia_iso/terrain/sand.png"
+  },
+  {
+    "id": "snow",
+    "name": "Crisp white winter snow ground tile",
+    "category": "terrain",
+    "original_sprite": "public/assets/tibia/terrain/snow.png",
+    "output_sprite": "public/assets/tibia_iso/terrain/snow.png"
+  },
+  {
+    "id": "stone_wall",
+    "name": "Medieval brick stone wall tile",
+    "category": "terrain",
+    "original_sprite": "public/assets/tibia/terrain/stone_wall.png",
+    "output_sprite": "public/assets/tibia_iso/terrain/stone_wall.png"
+  },
+  {
+    "id": "swamp",
+    "name": "Murky green swamp bog ground tile",
+    "category": "terrain",
+    "original_sprite": "public/assets/tibia/terrain/swamp.png",
+    "output_sprite": "public/assets/tibia_iso/terrain/swamp.png"
+  },
+  {
+    "id": "water",
+    "name": "Shallow blue water ripples tile",
+    "category": "terrain",
+    "original_sprite": "public/assets/tibia/terrain/water.png",
+    "output_sprite": "public/assets/tibia_iso/terrain/water.png"
+  },
+  {
+    "id": "wood_floor",
+    "name": "Wooden plank floor tile",
+    "category": "terrain",
+    "original_sprite": "public/assets/tibia/terrain/wood_floor.png",
+    "output_sprite": "public/assets/tibia_iso/terrain/wood_floor.png"
+  },
+  {
+    "id": "wood_wall",
+    "name": "Medieval timber wooden wall tile",
+    "category": "terrain",
+    "original_sprite": "public/assets/tibia/terrain/wood_wall.png",
+    "output_sprite": "public/assets/tibia_iso/terrain/wood_wall.png"
+  },
+  {
+    "id": "abyssal_aether_crystal",
+    "name": "Núcleo Etéreo do Poço",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/abyssal_aether_crystal.png",
+    "output_sprite": "public/assets/tibia_iso/items/abyssal_aether_crystal.png"
+  },
+  {
+    "id": "apprentice_staff",
+    "name": "Cajado do Aprendiz",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/apprentice_staff.png",
+    "output_sprite": "public/assets/tibia_iso/items/apprentice_staff.png"
+  },
+  {
+    "id": "banner_red",
+    "name": "Estandarte Escarlate",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/banner_red.png",
+    "output_sprite": "public/assets/tibia_iso/items/banner_red.png"
+  },
+  {
+    "id": "battle_axe",
+    "name": "Machado de Batalha",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/battle_axe.png",
+    "output_sprite": "public/assets/tibia_iso/items/battle_axe.png"
+  },
+  {
+    "id": "berry_wine",
+    "name": "Vinho Tinto de Bagas",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/berry_wine.png",
+    "output_sprite": "public/assets/tibia_iso/items/berry_wine.png"
+  },
+  {
+    "id": "bone",
+    "name": "Osso Resistente",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/bone.png",
+    "output_sprite": "public/assets/tibia_iso/items/bone.png"
+  },
+  {
+    "id": "bread",
+    "name": "Pão de Centeio Assado",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/bread.png",
+    "output_sprite": "public/assets/tibia_iso/items/bread.png"
+  },
+  {
+    "id": "campfire_item",
+    "name": "Fogueira de Acampamento",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/campfire_item.png",
+    "output_sprite": "public/assets/tibia_iso/items/campfire_item.png"
+  },
+  {
+    "id": "coal",
+    "name": "Carvão Mineral",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/coal.png",
+    "output_sprite": "public/assets/tibia_iso/items/coal.png"
+  },
+  {
+    "id": "cooked_meat",
+    "name": "Carne Grelhada na Brasa",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/cooked_meat.png",
+    "output_sprite": "public/assets/tibia_iso/items/cooked_meat.png"
+  },
+  {
+    "id": "copper_axe",
+    "name": "Machado de Cobre",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/copper_axe.png",
+    "output_sprite": "public/assets/tibia_iso/items/copper_axe.png"
+  },
+  {
+    "id": "copper_bar",
+    "name": "Barra de Cobre",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/copper_bar.png",
+    "output_sprite": "public/assets/tibia_iso/items/copper_bar.png"
+  },
+  {
+    "id": "copper_ore",
+    "name": "Minério de Cobre",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/copper_ore.png",
+    "output_sprite": "public/assets/tibia_iso/items/copper_ore.png"
+  },
+  {
+    "id": "copper_pickaxe",
+    "name": "Picareta de Cobre",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/copper_pickaxe.png",
+    "output_sprite": "public/assets/tibia_iso/items/copper_pickaxe.png"
+  },
+  {
+    "id": "crown_of_ancients",
+    "name": "Coroa dos Antigos",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/crown_of_ancients.png",
+    "output_sprite": "public/assets/tibia_iso/items/crown_of_ancients.png"
+  },
+  {
+    "id": "dragon_heart",
+    "name": "Coração de Dragão Ancestral",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/dragon_heart.png",
+    "output_sprite": "public/assets/tibia_iso/items/dragon_heart.png"
+  },
+  {
+    "id": "dragonscale_armor",
+    "name": "Armadura de Escamas Dracônicas",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/dragonscale_armor.png",
+    "output_sprite": "public/assets/tibia_iso/items/dragonscale_armor.png"
+  },
+  {
+    "id": "dungeon_base_kit",
+    "name": "Base de Produção Abissal",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/dungeon_base_kit.png",
+    "output_sprite": "public/assets/tibia_iso/items/dungeon_base_kit.png"
+  },
+  {
+    "id": "dungeon_bridge_kit",
+    "name": "Ponte Suspensa de Âncora",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/dungeon_bridge_kit.png",
+    "output_sprite": "public/assets/tibia_iso/items/dungeon_bridge_kit.png"
+  },
+  {
+    "id": "dungeon_rope_kit",
+    "name": "Corda de Escalada Abissal",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/dungeon_rope_kit.png",
+    "output_sprite": "public/assets/tibia_iso/items/dungeon_rope_kit.png"
+  },
+  {
+    "id": "dungeon_stairs_kit",
+    "name": "Escada de Descida do Poço",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/dungeon_stairs_kit.png",
+    "output_sprite": "public/assets/tibia_iso/items/dungeon_stairs_kit.png"
+  },
+  {
+    "id": "farm_plot_item",
+    "name": "Canteiro de Cultivo",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/farm_plot_item.png",
+    "output_sprite": "public/assets/tibia_iso/items/farm_plot_item.png"
+  },
+  {
+    "id": "fish_stew",
+    "name": "Ensopado de Pescador",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/fish_stew.png",
+    "output_sprite": "public/assets/tibia_iso/items/fish_stew.png"
+  },
+  {
+    "id": "flour",
+    "name": "Farinha Moída",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/flour.png",
+    "output_sprite": "public/assets/tibia_iso/items/flour.png"
+  },
+  {
+    "id": "flower_pot",
+    "name": "Vaso com Flores",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/flower_pot.png",
+    "output_sprite": "public/assets/tibia_iso/items/flower_pot.png"
+  },
+  {
+    "id": "frostbite_greataxe",
+    "name": "Machado de Guerra Glacial",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/frostbite_greataxe.png",
+    "output_sprite": "public/assets/tibia_iso/items/frostbite_greataxe.png"
+  },
+  {
+    "id": "gold_ore",
+    "name": "Pepita de Ouro Puro",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/gold_ore.png",
+    "output_sprite": "public/assets/tibia_iso/items/gold_ore.png"
+  },
+  {
+    "id": "grappling_hook",
+    "name": "Grappling Hook (Gancho Abissal)",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/grappling_hook.png",
+    "output_sprite": "public/assets/tibia_iso/items/grappling_hook.png"
+  },
+  {
+    "id": "healing_potion_greater",
+    "name": "Poção de Cura Maior",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/healing_potion_greater.png",
+    "output_sprite": "public/assets/tibia_iso/items/healing_potion_greater.png"
+  },
+  {
+    "id": "healing_potion_minor",
+    "name": "Poção de Cura Menor",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/healing_potion_minor.png",
+    "output_sprite": "public/assets/tibia_iso/items/healing_potion_minor.png"
+  },
+  {
+    "id": "hearthstone_item",
+    "name": "Pedra do Lar (Retorno)",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/hearthstone_item.png",
+    "output_sprite": "public/assets/tibia_iso/items/hearthstone_item.png"
+  },
+  {
+    "id": "herbal_tea",
+    "name": "Chá Quente Calmante",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/herbal_tea.png",
+    "output_sprite": "public/assets/tibia_iso/items/herbal_tea.png"
+  },
+  {
+    "id": "herbs",
+    "name": "Ervas Silvestres",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/herbs.png",
+    "output_sprite": "public/assets/tibia_iso/items/herbs.png"
+  },
+  {
+    "id": "house_bed_item",
+    "name": "Cama de Carvalho Macio",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/house_bed_item.png",
+    "output_sprite": "public/assets/tibia_iso/items/house_bed_item.png"
+  },
+  {
+    "id": "hunting_bow",
+    "name": "Arco de Caçador",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/hunting_bow.png",
+    "output_sprite": "public/assets/tibia_iso/items/hunting_bow.png"
+  },
+  {
+    "id": "ice_crystal_item",
+    "name": "Cristal Glacial",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/ice_crystal_item.png",
+    "output_sprite": "public/assets/tibia_iso/items/ice_crystal_item.png"
+  },
+  {
+    "id": "iron_axe",
+    "name": "Machado de Ferro",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/iron_axe.png",
+    "output_sprite": "public/assets/tibia_iso/items/iron_axe.png"
+  },
+  {
+    "id": "iron_bar",
+    "name": "Barra de Ferro",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/iron_bar.png",
+    "output_sprite": "public/assets/tibia_iso/items/iron_bar.png"
+  },
+  {
+    "id": "iron_chestplate",
+    "name": "Peitoral de Ferro",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/iron_chestplate.png",
+    "output_sprite": "public/assets/tibia_iso/items/iron_chestplate.png"
+  },
+  {
+    "id": "iron_helmet",
+    "name": "Elmo de Ferro",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/iron_helmet.png",
+    "output_sprite": "public/assets/tibia_iso/items/iron_helmet.png"
+  },
+  {
+    "id": "iron_ore",
+    "name": "Minério de Ferro",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/iron_ore.png",
+    "output_sprite": "public/assets/tibia_iso/items/iron_ore.png"
+  },
+  {
+    "id": "iron_pickaxe",
+    "name": "Picareta de Ferro",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/iron_pickaxe.png",
+    "output_sprite": "public/assets/tibia_iso/items/iron_pickaxe.png"
+  },
+  {
+    "id": "iron_sickle",
+    "name": "Foice de Colheita",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/iron_sickle.png",
+    "output_sprite": "public/assets/tibia_iso/items/iron_sickle.png"
+  },
+  {
+    "id": "iron_sword",
+    "name": "Espada Longa de Ferro",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/iron_sword.png",
+    "output_sprite": "public/assets/tibia_iso/items/iron_sword.png"
+  },
+  {
+    "id": "leather",
+    "name": "Couro Animal",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/leather.png",
+    "output_sprite": "public/assets/tibia_iso/items/leather.png"
+  },
+  {
+    "id": "leather_armor",
+    "name": "Gibão de Couro",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/leather_armor.png",
+    "output_sprite": "public/assets/tibia_iso/items/leather_armor.png"
+  },
+  {
+    "id": "leather_helmet",
+    "name": "Capacete de Couro",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/leather_helmet.png",
+    "output_sprite": "public/assets/tibia_iso/items/leather_helmet.png"
+  },
+  {
+    "id": "mana_potion",
+    "name": "Elixir de Mana Azul",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/mana_potion.png",
+    "output_sprite": "public/assets/tibia_iso/items/mana_potion.png"
+  },
+  {
+    "id": "moon_nectar",
+    "name": "Néctar da Flor Lunar",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/moon_nectar.png",
+    "output_sprite": "public/assets/tibia_iso/items/moon_nectar.png"
+  },
+  {
+    "id": "plank",
+    "name": "Tábua de Carvalho",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/plank.png",
+    "output_sprite": "public/assets/tibia_iso/items/plank.png"
+  },
+  {
+    "id": "plant_fiber",
+    "name": "Fibras Vegetais",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/plant_fiber.png",
+    "output_sprite": "public/assets/tibia_iso/items/plant_fiber.png"
+  },
+  {
+    "id": "raw_fish",
+    "name": "Peixe Fresco",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/raw_fish.png",
+    "output_sprite": "public/assets/tibia_iso/items/raw_fish.png"
+  },
+  {
+    "id": "raw_stone",
+    "name": "Pedra Bruta",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/raw_stone.png",
+    "output_sprite": "public/assets/tibia_iso/items/raw_stone.png"
+  },
+  {
+    "id": "regen_leaf",
+    "name": "Folha de Erva-Estrela",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/regen_leaf.png",
+    "output_sprite": "public/assets/tibia_iso/items/regen_leaf.png"
+  },
+  {
+    "id": "rift_aegis",
+    "name": "Égide da Fenda",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/rift_aegis.png",
+    "output_sprite": "public/assets/tibia_iso/items/rift_aegis.png"
+  },
+  {
+    "id": "rift_blade",
+    "name": "Lâmina da Fenda Dimensional",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/rift_blade.png",
+    "output_sprite": "public/assets/tibia_iso/items/rift_blade.png"
+  },
+  {
+    "id": "rift_elixir",
+    "name": "Elixir Dimensional",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/rift_elixir.png",
+    "output_sprite": "public/assets/tibia_iso/items/rift_elixir.png"
+  },
+  {
+    "id": "rift_shard",
+    "name": "Fragmento da Fenda",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/rift_shard.png",
+    "output_sprite": "public/assets/tibia_iso/items/rift_shard.png"
+  },
+  {
+    "id": "ruby_gem",
+    "name": "Rubi Lapidado Brilhante",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/ruby_gem.png",
+    "output_sprite": "public/assets/tibia_iso/items/ruby_gem.png"
+  },
+  {
+    "id": "sapphire_gem",
+    "name": "Safira das Profundezas",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/sapphire_gem.png",
+    "output_sprite": "public/assets/tibia_iso/items/sapphire_gem.png"
+  },
+  {
+    "id": "skill_manual_arcane_spark",
+    "name": "Tomo: Raio Arcano",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/skill_manual_arcane_spark.png",
+    "output_sprite": "public/assets/tibia_iso/items/skill_manual_arcane_spark.png"
+  },
+  {
+    "id": "skill_manual_fireball",
+    "name": "Tomo: Bola de Fogo",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/skill_manual_fireball.png",
+    "output_sprite": "public/assets/tibia_iso/items/skill_manual_fireball.png"
+  },
+  {
+    "id": "skill_manual_first_aid",
+    "name": "Manual: Primeiros Socorros",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/skill_manual_first_aid.png",
+    "output_sprite": "public/assets/tibia_iso/items/skill_manual_first_aid.png"
+  },
+  {
+    "id": "skill_manual_ice_shard",
+    "name": "Tomo: Seta de Gelo",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/skill_manual_ice_shard.png",
+    "output_sprite": "public/assets/tibia_iso/items/skill_manual_ice_shard.png"
+  },
+  {
+    "id": "skill_manual_lightning",
+    "name": "Tomo: Tormenta Elétrica",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/skill_manual_lightning.png",
+    "output_sprite": "public/assets/tibia_iso/items/skill_manual_lightning.png"
+  },
+  {
+    "id": "skill_manual_poison_dart",
+    "name": "Manual: Dardo Tóxico",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/skill_manual_poison_dart.png",
+    "output_sprite": "public/assets/tibia_iso/items/skill_manual_poison_dart.png"
+  },
+  {
+    "id": "skill_manual_power_strike",
+    "name": "Manual: Golpe Furioso",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/skill_manual_power_strike.png",
+    "output_sprite": "public/assets/tibia_iso/items/skill_manual_power_strike.png"
+  },
+  {
+    "id": "skill_manual_quick_snipe",
+    "name": "Manual: Tiro Certeiro",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/skill_manual_quick_snipe.png",
+    "output_sprite": "public/assets/tibia_iso/items/skill_manual_quick_snipe.png"
+  },
+  {
+    "id": "skill_manual_second_wind",
+    "name": "Manual: Segundo Fôlego",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/skill_manual_second_wind.png",
+    "output_sprite": "public/assets/tibia_iso/items/skill_manual_second_wind.png"
+  },
+  {
+    "id": "skill_manual_shield_wall",
+    "name": "Manual: Muralha de Escudo",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/skill_manual_shield_wall.png",
+    "output_sprite": "public/assets/tibia_iso/items/skill_manual_shield_wall.png"
+  },
+  {
+    "id": "slime_goo",
+    "name": "Gel de Slime",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/slime_goo.png",
+    "output_sprite": "public/assets/tibia_iso/items/slime_goo.png"
+  },
+  {
+    "id": "speed_ring",
+    "name": "Anel dos Ventos Nômades",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/speed_ring.png",
+    "output_sprite": "public/assets/tibia_iso/items/speed_ring.png"
+  },
+  {
+    "id": "spider_silk",
+    "name": "Fio de Seda de Aranha",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/spider_silk.png",
+    "output_sprite": "public/assets/tibia_iso/items/spider_silk.png"
+  },
+  {
+    "id": "stamina_elixir",
+    "name": "Tônico Revigorante",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/stamina_elixir.png",
+    "output_sprite": "public/assets/tibia_iso/items/stamina_elixir.png"
+  },
+  {
+    "id": "stone_axe",
+    "name": "Machado de Pedra",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/stone_axe.png",
+    "output_sprite": "public/assets/tibia_iso/items/stone_axe.png"
+  },
+  {
+    "id": "stone_brick",
+    "name": "Tijolo de Pedra",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/stone_brick.png",
+    "output_sprite": "public/assets/tibia_iso/items/stone_brick.png"
+  },
+  {
+    "id": "stone_floor_item",
+    "name": "Piso de Paralelepípedo",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/stone_floor_item.png",
+    "output_sprite": "public/assets/tibia_iso/items/stone_floor_item.png"
+  },
+  {
+    "id": "stone_pickaxe",
+    "name": "Picareta de Pedra",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/stone_pickaxe.png",
+    "output_sprite": "public/assets/tibia_iso/items/stone_pickaxe.png"
+  },
+  {
+    "id": "stone_wall_item",
+    "name": "Parede de Pedra Talhada",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/stone_wall_item.png",
+    "output_sprite": "public/assets/tibia_iso/items/stone_wall_item.png"
+  },
+  {
+    "id": "string",
+    "name": "Corda Trançada",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/string.png",
+    "output_sprite": "public/assets/tibia_iso/items/string.png"
+  },
+  {
+    "id": "sunfire_blade",
+    "name": "Lâmina Solar do Faraó",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/sunfire_blade.png",
+    "output_sprite": "public/assets/tibia_iso/items/sunfire_blade.png"
+  },
+  {
+    "id": "thorn_resin",
+    "name": "Resina de Espinheiro",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/thorn_resin.png",
+    "output_sprite": "public/assets/tibia_iso/items/thorn_resin.png"
+  },
+  {
+    "id": "tibia_battle_hammer",
+    "name": "Battle Hammer",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_battle_hammer.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_battle_hammer.png"
+  },
+  {
+    "id": "tibia_battle_shield",
+    "name": "Battle Shield",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_battle_shield.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_battle_shield.png"
+  },
+  {
+    "id": "tibia_beholder_shield",
+    "name": "Beholder Shield",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_beholder_shield.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_beholder_shield.png"
+  },
+  {
+    "id": "tibia_brass_armor",
+    "name": "Brass Armor",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_brass_armor.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_brass_armor.png"
+  },
+  {
+    "id": "tibia_brass_helmet",
+    "name": "Brass Helmet",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_brass_helmet.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_brass_helmet.png"
+  },
+  {
+    "id": "tibia_brass_shield",
+    "name": "Brass Shield",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_brass_shield.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_brass_shield.png"
+  },
+  {
+    "id": "tibia_broadsword",
+    "name": "Broadsword",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_broadsword.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_broadsword.png"
+  },
+  {
+    "id": "tibia_cheese",
+    "name": "Cheese",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_cheese.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_cheese.png"
+  },
+  {
+    "id": "tibia_crown_armor",
+    "name": "Crown Armor",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_crown_armor.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_crown_armor.png"
+  },
+  {
+    "id": "tibia_crown_helmet",
+    "name": "Crown Helmet",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_crown_helmet.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_crown_helmet.png"
+  },
+  {
+    "id": "tibia_demon_helmet",
+    "name": "Demon Helmet",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_demon_helmet.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_demon_helmet.png"
+  },
+  {
+    "id": "tibia_dragon_ham",
+    "name": "Dragon Ham",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_dragon_ham.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_dragon_ham.png"
+  },
+  {
+    "id": "tibia_dragon_shield",
+    "name": "Dragon Shield",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_dragon_shield.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_dragon_shield.png"
+  },
+  {
+    "id": "tibia_dwarven_shield",
+    "name": "Dwarven Shield",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_dwarven_shield.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_dwarven_shield.png"
+  },
+  {
+    "id": "tibia_fire_sword",
+    "name": "Fire Sword",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_fire_sword.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_fire_sword.png"
+  },
+  {
+    "id": "tibia_giant_sword",
+    "name": "Giant Sword",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_giant_sword.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_giant_sword.png"
+  },
+  {
+    "id": "tibia_gold_coin",
+    "name": "Gold Coin",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_gold_coin.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_gold_coin.png"
+  },
+  {
+    "id": "tibia_golden_armor",
+    "name": "Golden Armor",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_golden_armor.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_golden_armor.png"
+  },
+  {
+    "id": "tibia_guardian_shield",
+    "name": "Guardian Shield",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_guardian_shield.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_guardian_shield.png"
+  },
+  {
+    "id": "tibia_halberd",
+    "name": "Halberd",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_halberd.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_halberd.png"
+  },
+  {
+    "id": "tibia_ham",
+    "name": "Ham",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_ham.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_ham.png"
+  },
+  {
+    "id": "tibia_katana",
+    "name": "Katana",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_katana.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_katana.png"
+  },
+  {
+    "id": "tibia_knight_armor",
+    "name": "Knight Armor",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_knight_armor.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_knight_armor.png"
+  },
+  {
+    "id": "tibia_life_fluid",
+    "name": "Life Fluid",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_life_fluid.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_life_fluid.png"
+  },
+  {
+    "id": "tibia_mace",
+    "name": "Mace",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_mace.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_mace.png"
+  },
+  {
+    "id": "tibia_magic_plate_armor",
+    "name": "Magic Plate Armor",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_magic_plate_armor.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_magic_plate_armor.png"
+  },
+  {
+    "id": "tibia_magic_sword",
+    "name": "Magic Sword",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_magic_sword.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_magic_sword.png"
+  },
+  {
+    "id": "tibia_mana_fluid",
+    "name": "Mana Fluid",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_mana_fluid.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_mana_fluid.png"
+  },
+  {
+    "id": "tibia_mastermind_shield",
+    "name": "Mastermind Shield",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_mastermind_shield.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_mastermind_shield.png"
+  },
+  {
+    "id": "tibia_meat",
+    "name": "Meat",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_meat.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_meat.png"
+  },
+  {
+    "id": "tibia_plate_armor",
+    "name": "Plate Armor",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_plate_armor.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_plate_armor.png"
+  },
+  {
+    "id": "tibia_plate_shield",
+    "name": "Plate Shield",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_plate_shield.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_plate_shield.png"
+  },
+  {
+    "id": "tibia_royal_helmet",
+    "name": "Royal Helmet",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_royal_helmet.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_royal_helmet.png"
+  },
+  {
+    "id": "tibia_scale_armor",
+    "name": "Scale Armor",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_scale_armor.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_scale_armor.png"
+  },
+  {
+    "id": "tibia_scarab_coin",
+    "name": "Scarab Coin",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_scarab_coin.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_scarab_coin.png"
+  },
+  {
+    "id": "tibia_short_sword",
+    "name": "Short Sword",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_short_sword.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_short_sword.png"
+  },
+  {
+    "id": "tibia_skull_staff",
+    "name": "Skull Staff",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_skull_staff.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_skull_staff.png"
+  },
+  {
+    "id": "tibia_small_emerald",
+    "name": "Small Emerald",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_small_emerald.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_small_emerald.png"
+  },
+  {
+    "id": "tibia_spike_sword",
+    "name": "Spike Sword",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_spike_sword.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_spike_sword.png"
+  },
+  {
+    "id": "tibia_steel_helmet",
+    "name": "Steel Helmet",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_steel_helmet.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_steel_helmet.png"
+  },
+  {
+    "id": "tibia_tower_shield",
+    "name": "Tower Shield",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_tower_shield.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_tower_shield.png"
+  },
+  {
+    "id": "tibia_two_handed_sword",
+    "name": "Two Handed Sword",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_two_handed_sword.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_two_handed_sword.png"
+  },
+  {
+    "id": "tibia_vampire_shield",
+    "name": "Vampire Shield",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_vampire_shield.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_vampire_shield.png"
+  },
+  {
+    "id": "tibia_viking_helmet",
+    "name": "Viking Helmet",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/tibia_viking_helmet.png",
+    "output_sprite": "public/assets/tibia_iso/items/tibia_viking_helmet.png"
+  },
+  {
+    "id": "toxic_herb_item",
+    "name": "Erva Peçonhenta do Pântano",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/toxic_herb_item.png",
+    "output_sprite": "public/assets/tibia_iso/items/toxic_herb_item.png"
+  },
+  {
+    "id": "venom_fang_shield",
+    "name": "Égide da Hidra Vespera",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/venom_fang_shield.png",
+    "output_sprite": "public/assets/tibia_iso/items/venom_fang_shield.png"
+  },
+  {
+    "id": "wall_torch",
+    "name": "Tocha de Suporte",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/wall_torch.png",
+    "output_sprite": "public/assets/tibia_iso/items/wall_torch.png"
+  },
+  {
+    "id": "wall_torch_item",
+    "name": "Tocha Fixa de Parede",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/wall_torch_item.png",
+    "output_sprite": "public/assets/tibia_iso/items/wall_torch_item.png"
+  },
+  {
+    "id": "warmth_brew",
+    "name": "Caldo das Chamas",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/warmth_brew.png",
+    "output_sprite": "public/assets/tibia_iso/items/warmth_brew.png"
+  },
+  {
+    "id": "wheat",
+    "name": "Feixe de Trigo",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/wheat.png",
+    "output_sprite": "public/assets/tibia_iso/items/wheat.png"
+  },
+  {
+    "id": "wheat_beer",
+    "name": "Caneca de Cerveja de Trigo",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/wheat_beer.png",
+    "output_sprite": "public/assets/tibia_iso/items/wheat_beer.png"
+  },
+  {
+    "id": "wheat_seeds",
+    "name": "Sementes de Trigo",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/wheat_seeds.png",
+    "output_sprite": "public/assets/tibia_iso/items/wheat_seeds.png"
+  },
+  {
+    "id": "wild_apple",
+    "name": "Maçã Silvestre Fresca",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/wild_apple.png",
+    "output_sprite": "public/assets/tibia_iso/items/wild_apple.png"
+  },
+  {
+    "id": "wild_berries",
+    "name": "Bagas Vermelhas",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/wild_berries.png",
+    "output_sprite": "public/assets/tibia_iso/items/wild_berries.png"
+  },
+  {
+    "id": "witch_brew",
+    "name": "Elixir da Bruxa Oculta",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/witch_brew.png",
+    "output_sprite": "public/assets/tibia_iso/items/witch_brew.png"
+  },
+  {
+    "id": "wolf_meat",
+    "name": "Carne Crua",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/wolf_meat.png",
+    "output_sprite": "public/assets/tibia_iso/items/wolf_meat.png"
+  },
+  {
+    "id": "wolf_pelt",
+    "name": "Pele de Lobo",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/wolf_pelt.png",
+    "output_sprite": "public/assets/tibia_iso/items/wolf_pelt.png"
+  },
+  {
+    "id": "wood_log",
+    "name": "Tora de Madeira",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/wood_log.png",
+    "output_sprite": "public/assets/tibia_iso/items/wood_log.png"
+  },
+  {
+    "id": "wooden_chair",
+    "name": "Cadeira de Taberna",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/wooden_chair.png",
+    "output_sprite": "public/assets/tibia_iso/items/wooden_chair.png"
+  },
+  {
+    "id": "wooden_chest_item",
+    "name": "Baú de Carvalho (40 Slots)",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/wooden_chest_item.png",
+    "output_sprite": "public/assets/tibia_iso/items/wooden_chest_item.png"
+  },
+  {
+    "id": "wooden_door_item",
+    "name": "Porta de Madeira Funcional",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/wooden_door_item.png",
+    "output_sprite": "public/assets/tibia_iso/items/wooden_door_item.png"
+  },
+  {
+    "id": "wooden_fence_item",
+    "name": "Cerca de Madeira",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/wooden_fence_item.png",
+    "output_sprite": "public/assets/tibia_iso/items/wooden_fence_item.png"
+  },
+  {
+    "id": "wooden_floor_item",
+    "name": "Piso de Tábuas",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/wooden_floor_item.png",
+    "output_sprite": "public/assets/tibia_iso/items/wooden_floor_item.png"
+  },
+  {
+    "id": "wooden_shield",
+    "name": "Escudo de Carvalho",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/wooden_shield.png",
+    "output_sprite": "public/assets/tibia_iso/items/wooden_shield.png"
+  },
+  {
+    "id": "wooden_sword",
+    "name": "Espada de Madeira",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/wooden_sword.png",
+    "output_sprite": "public/assets/tibia_iso/items/wooden_sword.png"
+  },
+  {
+    "id": "wooden_table",
+    "name": "Mesa Rústica",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/wooden_table.png",
+    "output_sprite": "public/assets/tibia_iso/items/wooden_table.png"
+  },
+  {
+    "id": "wooden_wall_item",
+    "name": "Mural de Madeira",
+    "category": "item",
+    "original_sprite": "public/assets/tibia/items/wooden_wall_item.png",
+    "output_sprite": "public/assets/tibia_iso/items/wooden_wall_item.png"
+  }
+]

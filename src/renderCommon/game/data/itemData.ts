@@ -1234,7 +1234,7 @@ export const ITEMS: Record<string, ItemDefinition> = {
     name: 'Lâmina Solar do Faraó',
     type: 'weapon',
     customSpriteId: 'tibia_item_sunfire_blade',
-    spritePath: './assets/tibia/items/sunfire_blade.png',
+    spritePath: './assets/tibia_iso/items/sunfire_blade.png',
     description: 'Espada dourada guardada por Anúbis Khem nas Dunas do Sol Vermelho. Arde com fogo solar.',
     weight: 3.2,
     rarity: 'legendary',

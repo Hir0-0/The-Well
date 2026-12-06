@@ -1,0 +1,332 @@
+[
+  {
+    "id": "training_dummy",
+    "name": "Boneco de Treino",
+    "original_sprite": "public/assets/tibia/mobs/training_dummy.png"
+  },
+  {
+    "id": "green_slime",
+    "name": "Orc Spearman",
+    "original_sprite": "public/assets/tibia/mobs/green_slime.png"
+  },
+  {
+    "id": "wild_rabbit",
+    "name": "Rabbit",
+    "original_sprite": "public/assets/tibia/mobs/wild_rabbit.png"
+  },
+  {
+    "id": "wild_wolf",
+    "name": "Wolf",
+    "original_sprite": "public/assets/tibia/mobs/wild_wolf.png"
+  },
+  {
+    "id": "cave_skeleton",
+    "name": "Skeleton",
+    "original_sprite": "public/assets/tibia/mobs/cave_skeleton.png"
+  },
+  {
+    "id": "brown_bear",
+    "name": "Bear",
+    "original_sprite": "public/assets/tibia/mobs/brown_bear.png"
+  },
+  {
+    "id": "giant_spider",
+    "name": "Giant Spider",
+    "original_sprite": "public/assets/tibia/mobs/giant_spider.png"
+  },
+  {
+    "id": "goblin_scout",
+    "name": "Goblin",
+    "original_sprite": "public/assets/tibia/mobs/goblin_scout.png"
+  },
+  {
+    "id": "bandit_raider",
+    "name": "Wild Warrior",
+    "original_sprite": "public/assets/tibia/mobs/bandit_raider.png"
+  },
+  {
+    "id": "desert_outlaw",
+    "name": "Hunter",
+    "original_sprite": "public/assets/tibia/mobs/desert_outlaw.png"
+  },
+  {
+    "id": "corsair_renegade",
+    "name": "Smuggler",
+    "original_sprite": "public/assets/tibia/mobs/corsair_renegade.png"
+  },
+  {
+    "id": "boss_crypt_lich",
+    "name": "Arquilich Malakor",
+    "original_sprite": "public/assets/tibia/mobs/boss_crypt_lich.png"
+  },
+  {
+    "id": "boss_frost_giant",
+    "name": "Jotun Skadi",
+    "original_sprite": "public/assets/tibia/mobs/boss_frost_giant.png"
+  },
+  {
+    "id": "boss_sand_leviathan",
+    "name": "Anúbis Khem",
+    "original_sprite": "public/assets/tibia/mobs/boss_sand_leviathan.png"
+  },
+  {
+    "id": "boss_swamp_hydra",
+    "name": "Hidra Vespera",
+    "original_sprite": "public/assets/tibia/mobs/boss_swamp_hydra.png"
+  },
+  {
+    "id": "world_boss_ignis",
+    "name": "Ignis Rex",
+    "original_sprite": "public/assets/tibia/mobs/world_boss_ignis.png"
+  },
+  {
+    "id": "forest_deer",
+    "name": "Deer",
+    "original_sprite": "public/assets/tibia/mobs/forest_deer.png"
+  },
+  {
+    "id": "meadow_sheep",
+    "name": "Sheep",
+    "original_sprite": "public/assets/tibia/mobs/meadow_sheep.png"
+  },
+  {
+    "id": "wild_boar",
+    "name": "Pig",
+    "original_sprite": "public/assets/tibia/mobs/wild_boar.png"
+  },
+  {
+    "id": "red_fox",
+    "name": "Dog",
+    "original_sprite": "public/assets/tibia/mobs/red_fox.png"
+  },
+  {
+    "id": "forest_squirrel",
+    "name": "Skunk",
+    "original_sprite": "public/assets/tibia/mobs/forest_squirrel.png"
+  },
+  {
+    "id": "meadow_pheasant",
+    "name": "Black Sheep",
+    "original_sprite": "public/assets/tibia/mobs/meadow_pheasant.png"
+  },
+  {
+    "id": "prairie_bison",
+    "name": "Minotaur Guard",
+    "original_sprite": "public/assets/tibia/mobs/prairie_bison.png"
+  },
+  {
+    "id": "dire_owl",
+    "name": "Gargoyle",
+    "original_sprite": "public/assets/tibia/mobs/dire_owl.png"
+  },
+  {
+    "id": "honey_badger",
+    "name": "Badger",
+    "original_sprite": "public/assets/tibia/mobs/honey_badger.png"
+  },
+  {
+    "id": "mountain_elk",
+    "name": "Orc Rider",
+    "original_sprite": "public/assets/tibia/mobs/mountain_elk.png"
+  },
+  {
+    "id": "snow_hare",
+    "name": "Polar Bear",
+    "original_sprite": "public/assets/tibia/mobs/snow_hare.png"
+  },
+  {
+    "id": "arctic_fox",
+    "name": "Winter Wolf",
+    "original_sprite": "public/assets/tibia/mobs/arctic_fox.png"
+  },
+  {
+    "id": "tundra_reindeer",
+    "name": "Dwarf Guard",
+    "original_sprite": "public/assets/tibia/mobs/tundra_reindeer.png"
+  },
+  {
+    "id": "ice_lynx",
+    "name": "War Wolf",
+    "original_sprite": "public/assets/tibia/mobs/ice_lynx.png"
+  },
+  {
+    "id": "mountain_goat",
+    "name": "Dwarf",
+    "original_sprite": "public/assets/tibia/mobs/mountain_goat.png"
+  },
+  {
+    "id": "golden_eagle",
+    "name": "Wasp",
+    "original_sprite": "public/assets/tibia/mobs/golden_eagle.png"
+  },
+  {
+    "id": "alpine_marmot",
+    "name": "Dwarf Soldier",
+    "original_sprite": "public/assets/tibia/mobs/alpine_marmot.png"
+  },
+  {
+    "id": "dire_cougar",
+    "name": "Lion",
+    "original_sprite": "public/assets/tibia/mobs/dire_cougar.png"
+  },
+  {
+    "id": "desert_gazelle",
+    "name": "Minotaur Archer",
+    "original_sprite": "public/assets/tibia/mobs/desert_gazelle.png"
+  },
+  {
+    "id": "dune_camel",
+    "name": "Hyena",
+    "original_sprite": "public/assets/tibia/mobs/dune_camel.png"
+  },
+  {
+    "id": "sand_scorpion",
+    "name": "Scorpion",
+    "original_sprite": "public/assets/tibia/mobs/sand_scorpion.png"
+  },
+  {
+    "id": "desert_fennec",
+    "name": "Elf Scout",
+    "original_sprite": "public/assets/tibia/mobs/desert_fennec.png"
+  },
+  {
+    "id": "dune_lizard",
+    "name": "Cobra",
+    "original_sprite": "public/assets/tibia/mobs/dune_lizard.png"
+  },
+  {
+    "id": "swamp_frog",
+    "name": "Snake",
+    "original_sprite": "public/assets/tibia/mobs/swamp_frog.png"
+  },
+  {
+    "id": "marsh_heron",
+    "name": "Witch",
+    "original_sprite": "public/assets/tibia/mobs/marsh_heron.png"
+  },
+  {
+    "id": "swamp_croc",
+    "name": "Swamp Troll",
+    "original_sprite": "public/assets/tibia/mobs/swamp_croc.png"
+  },
+  {
+    "id": "bog_turtle",
+    "name": "Tortoise",
+    "original_sprite": "public/assets/tibia/mobs/bog_turtle.png"
+  },
+  {
+    "id": "moss_beetle",
+    "name": "Bug",
+    "original_sprite": "public/assets/tibia/mobs/moss_beetle.png"
+  },
+  {
+    "id": "coast_crab",
+    "name": "Spider",
+    "original_sprite": "public/assets/tibia/mobs/coast_crab.png"
+  },
+  {
+    "id": "river_otter",
+    "name": "Elf",
+    "original_sprite": "public/assets/tibia/mobs/river_otter.png"
+  },
+  {
+    "id": "cave_bat",
+    "name": "Gazer",
+    "original_sprite": "public/assets/tibia/mobs/cave_bat.png"
+  },
+  {
+    "id": "blind_salamander",
+    "name": "Larva",
+    "original_sprite": "public/assets/tibia/mobs/blind_salamander.png"
+  },
+  {
+    "id": "loot_slime",
+    "name": "Loot Slime",
+    "original_sprite": "public/assets/tibia/mobs/loot_slime.png"
+  },
+  {
+    "id": "abyss_crawler",
+    "name": "Ancient Scarab",
+    "original_sprite": "public/assets/tibia/mobs/abyss_crawler.png"
+  },
+  {
+    "id": "poco_greenshell",
+    "name": "Orc Shaman",
+    "original_sprite": "public/assets/tibia/mobs/poco_greenshell.png"
+  },
+  {
+    "id": "poco_dune_scarab",
+    "name": "Crypt Shambler",
+    "original_sprite": "public/assets/tibia/mobs/poco_dune_scarab.png"
+  },
+  {
+    "id": "poco_frost_mite",
+    "name": "Frost Troll",
+    "original_sprite": "public/assets/tibia/mobs/poco_frost_mite.png"
+  },
+  {
+    "id": "poco_dune_stalker",
+    "name": "Stalker",
+    "original_sprite": "public/assets/tibia/mobs/poco_dune_stalker.png"
+  },
+  {
+    "id": "poco_frost_wraith",
+    "name": "Ghost",
+    "original_sprite": "public/assets/tibia/mobs/poco_frost_wraith.png"
+  },
+  {
+    "id": "poco_magma_hound",
+    "name": "Fire Elemental",
+    "original_sprite": "public/assets/tibia/mobs/poco_magma_hound.png"
+  },
+  {
+    "id": "boss_poco_verde",
+    "name": "Orc Warlord",
+    "original_sprite": "public/assets/tibia/mobs/boss_poco_verde.png"
+  },
+  {
+    "id": "boss_poco_deserto",
+    "name": "Pharaoh Ashmunrah",
+    "original_sprite": "public/assets/tibia/mobs/boss_poco_deserto.png"
+  },
+  {
+    "id": "boss_poco_pantano",
+    "name": "Elder Beholder",
+    "original_sprite": "public/assets/tibia/mobs/boss_poco_pantano.png"
+  },
+  {
+    "id": "boss_poco_tundra",
+    "name": "Frost Djinn Colosso",
+    "original_sprite": "public/assets/tibia/mobs/boss_poco_tundra.png"
+  },
+  {
+    "id": "boss_poco_cripta",
+    "name": "Banshee Soberana",
+    "original_sprite": "public/assets/tibia/mobs/boss_poco_cripta.png"
+  },
+  {
+    "id": "boss_poco_vulcao",
+    "name": "Behemoth da Forja",
+    "original_sprite": "public/assets/tibia/mobs/boss_poco_vulcao.png"
+  },
+  {
+    "id": "boss_poco_cristal",
+    "name": "Blue Djinn Sentinela",
+    "original_sprite": "public/assets/tibia/mobs/boss_poco_cristal.png"
+  },
+  {
+    "id": "boss_poco_ruinas",
+    "name": "Hero Marechal",
+    "original_sprite": "public/assets/tibia/mobs/boss_poco_ruinas.png"
+  },
+  {
+    "id": "boss_poco_rubi",
+    "name": "Black Knight Barão",
+    "original_sprite": "public/assets/tibia/mobs/boss_poco_rubi.png"
+  },
+  {
+    "id": "boss_poco_coracao",
+    "name": "Orshabaal (Núcleo Abissal)",
+    "original_sprite": "public/assets/tibia/mobs/boss_poco_coracao.png"
+  }
+]
