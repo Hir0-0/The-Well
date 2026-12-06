@@ -107,6 +107,7 @@ function detectSoftwareWebGL(): boolean {
 interface PooledBillboard {
   sprite: THREE.Sprite;
   slotTex: THREE.Texture;
+  boundSourceKey?: string;
   shadow: THREE.Mesh;
 }
 
@@ -217,10 +218,11 @@ export class Renderer25D implements IRenderer {
   private readonly playerBillboard: PooledBillboard;
   private readonly lootGlowTex: THREE.CanvasTexture;
   private readonly elementAuraTextures: Record<ElementType | 'frozen', THREE.CanvasTexture>;
-  private readonly mobPool: Array<PooledBillboard & { hpBg: THREE.Mesh; hpFill: THREE.Mesh; glow: THREE.Sprite; auraSprite: THREE.Sprite; boundMobId?: string }> = [];
+  private readonly mobPool: Array<PooledBillboard & { hpBg: THREE.Mesh; hpFill: THREE.Mesh; glow: THREE.Sprite; auraSprite: THREE.Sprite; boundUid?: string; boundMobId?: string }> = [];
+  private readonly mobSlotByUid: Map<string, number> = new Map();
   private readonly npcPool: PooledBillboard[] = [];
   private readonly lootPool: PooledBillboard[] = [];
-  private readonly projectilePool: Array<{ sprite: THREE.Sprite; slotTex: THREE.Texture }> = [];
+  private readonly projectilePool: Array<{ sprite: THREE.Sprite; slotTex: THREE.Texture; boundSourceKey?: string }> = [];
   private readonly floatingTextPool: PooledFloatingText[] = [];
   // Patch 5.3 Etapa 4: Partículas de faísca de impacto em 2.5D (zero alocação por frame)
   private readonly maxSparks = 60;
@@ -876,15 +878,51 @@ export class Renderer25D implements IRenderer {
     }
 
     const targetElevY = getSurfaceY(world, player.renderX, player.renderY, pz, bFloor);
+    const dimensionChanged = isInWellDungeon !== this.wasInWellDungeon;
+    if (dimensionChanged) {
+      // Limpa vínculos de billboards e efeitos transitórios da câmera anterior (Isométrica <-> Side-Scroll)
+      this.mobSlotByUid.clear();
+      for (const m of this.mobPool) {
+        m.boundUid = undefined;
+        m.sprite.visible = false;
+        m.sprite.material.rotation = 0;
+        m.sprite.material.color.setHex(0xffffff);
+        m.shadow.visible = false;
+        m.hpBg.visible = false;
+        m.hpFill.visible = false;
+        m.glow.visible = false;
+        m.auraSprite.visible = false;
+      }
+      for (const n of this.npcPool) {
+        n.sprite.visible = false;
+        n.shadow.visible = false;
+      }
+      for (const l of this.lootPool) {
+        l.sprite.visible = false;
+        l.shadow.visible = false;
+      }
+      for (const p of this.projectilePool) {
+        p.sprite.visible = false;
+      }
+      for (const ft of this.floatingTextPool) {
+        ft.sprite.visible = false;
+      }
+      this.targetRing.visible = false;
+      this.telegraphRing.visible = false;
+      this.telegraphFill.visible = false;
+      this.grappleRope.visible = false;
+      this.grappleClaw.visible = false;
+      this.sparkGeo.setDrawRange(0, 0);
+    }
+
     if (isInWellDungeon) {
       if (Math.abs(this.perspCamera.fov - this.lateralFixedFov) > 0.01) {
         this.perspCamera.fov = this.lateralFixedFov;
         this.perspCamera.updateProjectionMatrix();
       }
-      if (!this.wasInWellDungeon) {
+      if (dimensionChanged) {
         this.focusX = player.renderX + 0.5;
         this.perspFocusY = -player.renderY - 0.5;
-        this.wasInWellDungeon = true;
       }
       this.perspCamera.position.set(
         this.focusX + shakeWorldX,
@@ -894,11 +932,10 @@ export class Renderer25D implements IRenderer {
       this.perspCamera.lookAt(this.focusX + shakeWorldX, this.perspFocusY + 0.35 + shakeWorldY, 0);
       this.perspCamera.updateMatrixWorld();
     } else {
-      if (this.wasInWellDungeon) {
+      if (dimensionChanged) {
         this.focusX = player.renderX + 0.5;
         this.focusZ = player.renderY + 0.5;
         this.focusY = targetElevY;
-        this.wasInWellDungeon = false;
       }
       const TWO_PI = Math.PI * 2;
       const targetYaw = normalizeYawStep(cfg.cameraYawStep) * (Math.PI / 4);
@@ -1068,10 +1105,10 @@ export class Renderer25D implements IRenderer {
       ? mobManager.mobs.get(combatManager.targetMobUid) ?? null
       : null;
     if (isInWellDungeon) {
-      this.spriteBank.bindPlayerLateral(this.playerBillboard.slotTex, player, gameTime);
+      const playerReady = this.spriteBank.bindPlayerLateral(this.playerBillboard, player, gameTime);
       const latFeetY = -player.renderY - 1.0;
       const playerBob = player.isMoving && player.isGrounded ? (player.walkStepFrame === 1 ? 0.05 : 0.01) : 0;
-      this.playerBillboard.sprite.visible = true;
+      this.playerBillboard.sprite.visible = playerReady;
       this.playerBillboard.sprite.position.set(
         player.renderX + 0.5,
         latFeetY + playerBob,
@@ -1086,9 +1123,9 @@ export class Renderer25D implements IRenderer {
     } else {
       const rawPlayerDir8 = resolvePlayerDir8(player, targetMob);
       const playerDir8 = (((rawPlayerDir8 - camYawStepOffset) % 8 + 8) % 8) as Dir8;
-      this.spriteBank.bindPlayer(this.playerBillboard.slotTex, player, playerDir8, gameTime);
+      const playerReady = this.spriteBank.bindPlayer(this.playerBillboard, player, playerDir8, gameTime);
       const playerBob = player.isMoving ? (player.walkStepFrame === 1 ? 0.07 : 0.015) : 0;
-      this.playerBillboard.sprite.visible = true;
+      this.playerBillboard.sprite.visible = playerReady;
       this.playerBillboard.sprite.position.set(
         player.renderX + 0.5,
         targetElevY + playerBob,
@@ -1127,46 +1164,88 @@ export class Renderer25D implements IRenderer {
     }
 
     // 4. Billboards de Mobs (8 direções, sombra, HP bar, anel de alvo e AoE telegraph)
-    let mobIdx = 0;
+    // Cada mob mantém seu próprio slot fixo por `uid` para evitar troca/reuso aleatório de textura WebGL.
     let targetRingShown = false;
     let telegraphShown = false;
     const combatNow = combatManager.combatNowSec > 0 ? combatManager.combatNowSec : worldTimeSec;
 
+    const visibleMobs: Array<[string, MobInstance]> = [];
+    const visibleUidSet = new Set<string>();
     for (const [uid, mob] of mobManager.mobs.entries()) {
-      if (mobIdx >= this.maxMobs) break;
+      if (visibleMobs.length >= this.maxMobs) break;
       if ((mob.wellId ?? null) !== (player.activeWellId ?? null)) continue;
       if ((mob.dungeonFloor ?? 0) !== player.dungeonFloor) continue;
       if ((mob.z ?? 0) !== pz || (mob.buildingFloor ?? 0) !== bFloor) continue;
       if (Math.hypot(mob.renderX - player.renderX, mob.renderY - player.renderY) > 26) continue;
+      visibleMobs.push([uid, mob]);
+      visibleUidSet.add(uid);
+    }
 
-      const slot = this.mobPool[mobIdx++];
+    // Libera slots de mobs que saíram do alcance, mudaram de andar ou morreram
+    for (const [uid, slotIdx] of Array.from(this.mobSlotByUid.entries())) {
+      if (!visibleUidSet.has(uid)) {
+        this.mobSlotByUid.delete(uid);
+        const oldSlot = this.mobPool[slotIdx];
+        oldSlot.boundUid = undefined;
+        oldSlot.sprite.visible = false;
+        oldSlot.sprite.material.rotation = 0;
+        oldSlot.sprite.material.color.setHex(0xffffff);
+        oldSlot.shadow.visible = false;
+        oldSlot.hpBg.visible = false;
+        oldSlot.hpFill.visible = false;
+        oldSlot.glow.visible = false;
+        oldSlot.auraSprite.visible = false;
+      }
+    }
+
+    for (const [uid, mob] of visibleMobs) {
+      let slotIdx = this.mobSlotByUid.get(uid);
+      if (slotIdx === undefined) {
+        // Prefere reutilizar um slot livre que já possui a mesma espécie (`boundMobId === mob.mobId`)
+        let preferredIdx = -1;
+        let fallbackIdx = -1;
+        for (let i = 0; i < this.mobPool.length; i++) {
+          if (this.mobPool[i].boundUid !== undefined) continue;
+          if (fallbackIdx === -1) fallbackIdx = i;
+          if (this.mobPool[i].boundMobId === mob.mobId) {
+            preferredIdx = i;
+            break;
+          }
+        }
+        slotIdx = preferredIdx !== -1 ? preferredIdx : fallbackIdx;
+        if (slotIdx === -1) break;
+        this.mobSlotByUid.set(uid, slotIdx);
+        this.mobPool[slotIdx].boundUid = uid;
+      }
+
+      const slot = this.mobPool[slotIdx];
+      slot.boundMobId = mob.mobId;
+
       const my = isInWellDungeon ? -mob.renderY - 1.0 : getSurfaceY(world, mob.renderX, mob.renderY, pz, bFloor);
       const mz = isInWellDungeon ? 0.12 : mob.renderY + 0.5;
       const rawDir8 = isInWellDungeon
         ? ((mob.isMoving ? mob.targetTileX - mob.startTileX < 0 : player.renderX < mob.renderX) ? 6 : 2) as Dir8
         : resolveMobDir8(mob, player);
       const dir8 = (((rawDir8 - camYawStepOffset) % 8 + 8) % 8) as Dir8;
-      this.spriteBank.bindMob(slot.slotTex, mob, dir8, gameTime);
-      if (slot.boundMobId !== mob.mobId) {
-        slot.boundMobId = mob.mobId;
-        slot.slotTex.needsUpdate = true;
-        (slot.sprite.material as THREE.SpriteMaterial).needsUpdate = true;
-      }
+      const spriteReady = this.spriteBank.bindMob(slot, mob, dir8, gameTime);
 
       const isHitFlashing = (mob.hitFlashUntilSec ?? 0) > combatNow;
       const scale = (mob.def.isBoss ? 1.55 : 0.98) * (isHitFlashing ? 1.12 : 1.0);
       const bob = mob.isMoving ? Math.abs(Math.sin(gameTime * 9 + mob.tileX)) * 0.05 : 0;
       const wallOffsetX = isInWellDungeon && mob.isClimbingWall ? (mob.climbWallSide || 1) * 0.14 : 0;
-      slot.sprite.visible = true;
+      slot.sprite.visible = spriteReady;
       slot.sprite.scale.set(scale, scale * 1.1, 1);
       slot.sprite.position.set(mob.renderX + 0.5 + wallOffsetX, my + bob + (isHitFlashing ? 0.06 : 0), mz);
       slot.sprite.material.rotation =
         isInWellDungeon && mob.isClimbingWall ? (mob.climbWallSide || 1) * 0.62 : 0;
       const sprMat = slot.sprite.material as THREE.SpriteMaterial;
+      const isMobFrozen = (mob.frozenUntilSec ?? 0) > combatNow;
       if (isHitFlashing) {
         sprMat.color.setRGB(1.85, 1.75, 1.65);
+      } else if (isMobFrozen) {
+        sprMat.color.setHex(0x99f6e4);
       } else {
-        sprMat.color.setRGB(1, 1, 1);
+        sprMat.color.setHex(0xffffff);
       }
 
       if (mob.isLootSlime) {
@@ -1213,8 +1292,6 @@ export class Renderer25D implements IRenderer {
       }
 
       // Patch 5.3 Etapa 2: Ícone de Aura Elemental + tinta de Congelamento em 2.5D
-      const isMobFrozen = (mob.frozenUntilSec ?? 0) > combatNow;
-      slot.sprite.material.color.setHex(isMobFrozen ? 0x99f6e4 : 0xffffff);
       const auraKey: ElementType | 'frozen' | null = isMobFrozen
         ? 'frozen'
         : mob.elementalAura && combatNow < mob.elementalAura.expiresAtSec
@@ -1259,16 +1336,6 @@ export class Renderer25D implements IRenderer {
         }
       }
     }
-    for (let i = mobIdx; i < this.mobPool.length; i++) {
-      this.mobPool[i].sprite.visible = false;
-      this.mobPool[i].sprite.material.rotation = 0;
-      this.mobPool[i].sprite.material.color.setHex(0xffffff);
-      this.mobPool[i].shadow.visible = false;
-      this.mobPool[i].hpBg.visible = false;
-      this.mobPool[i].hpFill.visible = false;
-      this.mobPool[i].glow.visible = false;
-      this.mobPool[i].auraSprite.visible = false;
-    }
     if (!targetRingShown) this.targetRing.visible = false;
     if (!telegraphShown) {
       this.telegraphRing.visible = false;
@@ -1295,7 +1362,7 @@ export class Renderer25D implements IRenderer {
           ? (player.renderX < nx ? 6 : 2) as Dir8
           : resolveNpcDir8(npc.isMoving, player.renderX - nx, player.renderY - ny, 'down');
         const dir8 = (((rawDir8 - camYawStepOffset) % 8 + 8) % 8) as Dir8;
-        this.spriteBank.bindMerchant(slot.slotTex, npc, dir8, gameTime);
+        this.spriteBank.bindMerchant(slot, npc, dir8, gameTime);
 
         slot.sprite.visible = true;
         slot.sprite.scale.set(1.02, 1.14, 1);
@@ -1323,7 +1390,7 @@ export class Renderer25D implements IRenderer {
               amb.facing
             );
         const dir8 = (((rawDir8 - camYawStepOffset) % 8 + 8) % 8) as Dir8;
-        this.spriteBank.bindAmbientNpc(slot.slotTex, amb, dir8, gameTime);
+        this.spriteBank.bindAmbientNpc(slot, amb, dir8, gameTime);
 
         const bob = amb.isMoving ? Math.abs(Math.sin(gameTime * 8 + amb.tileX)) * 0.04 : 0;
         slot.sprite.visible = true;
@@ -1342,7 +1409,7 @@ export class Renderer25D implements IRenderer {
         const surfY = getSurfaceY(world, envoy.tileX, envoy.tileY, pz, 0);
         const rawDir8 = resolveNpcDir8(false, player.renderX - envoy.tileX, player.renderY - envoy.tileY, 'down');
         const dir8 = (((rawDir8 - camYawStepOffset) % 8 + 8) % 8) as Dir8;
-        this.spriteBank.bindFactionEnvoy(slot.slotTex, envoy, dir8, gameTime);
+        this.spriteBank.bindFactionEnvoy(slot, envoy, dir8, gameTime);
         slot.sprite.visible = true;
         slot.sprite.scale.set(1.02, 1.14, 1);
         slot.sprite.position.set(envoy.tileX + 0.5, surfY, envoy.tileY + 0.5);
@@ -1365,7 +1432,7 @@ export class Renderer25D implements IRenderer {
           ? ((merc.facing === 'left' ? 6 : 2) as Dir8)
           : resolveNpcDir8(merc.isMoving, player.renderX - merc.renderX, player.renderY - merc.renderY, merc.facing);
         const dir8 = (((rawDir8 - camYawStepOffset) % 8 + 8) % 8) as Dir8;
-        this.spriteBank.bindMercenary(slot.slotTex, merc, dir8, gameTime);
+        this.spriteBank.bindMercenary(slot, merc, dir8, gameTime);
 
         const bob = merc.isMoving ? Math.abs(Math.sin(gameTime * 9 + merc.tileX)) * 0.05 : 0;
         slot.sprite.visible = true;
@@ -1414,7 +1481,7 @@ export class Renderer25D implements IRenderer {
         const lz = isInWellDungeon ? 0.12 : loot.tileY + 0.5;
         const hover = loot.isPlayerCorpse ? 0 : Math.sin(gameTime * 3.5 + loot.tileX) * 0.05;
         const isRare = loot.items.some((it) => it.itemId.startsWith('skill_manual'));
-        this.spriteBank.bindLoot(slot.slotTex, loot.isPlayerCorpse, isRare, gameTime);
+        this.spriteBank.bindLoot(slot, loot.isPlayerCorpse, isRare, gameTime);
 
         slot.sprite.visible = true;
         slot.sprite.scale.set(0.78, 0.78, 1);
@@ -1437,7 +1504,7 @@ export class Renderer25D implements IRenderer {
       const progress = Math.min(1, Math.max(0, elapsed / Math.max(0.05, proj.durationSec)));
 
       const slot = this.projectilePool[projIdx++];
-      this.spriteBank.bindProjectile(slot.slotTex, proj, progress);
+      this.spriteBank.bindProjectile(slot, proj, progress);
 
       if (isInWellDungeon && proj.isGravityLateral && proj.x !== undefined && proj.y !== undefined) {
         slot.sprite.visible = true;
@@ -1622,6 +1689,7 @@ export class Renderer25D implements IRenderer {
       tex.dispose();
     }
 
+    this.mobSlotByUid.clear();
     for (const m of this.mobPool) {
       m.slotTex.dispose();
       m.sprite.material.dispose();

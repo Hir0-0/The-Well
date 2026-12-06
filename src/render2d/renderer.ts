@@ -29,6 +29,8 @@ import {
   getActivePublicBeds,
 } from '../renderCommon/game/diegeticWorld';
 import { GameRegistry } from '../renderCommon/game/data/customRegistry';
+import { MOBS } from '../renderCommon/game/data/mobData';
+import { ensureMobSpriteRegistered, isFixedBossMobId } from '../renderCommon/game/data/tibiaAssetsRegistry';
 import type { IRenderer, RenderMode } from '../renderCommon/renderConfig';
 import { getDungeonBiomeForFloor, getDungeonLightingState } from '../renderCommon/world/wellDungeon';
 import { drawLayeredCharacterFrame, DEFAULT_CHARACTER_APPEARANCE } from '../renderCommon/game/characterAppearance';
@@ -2252,33 +2254,21 @@ export class GameRenderer implements IRenderer {
   ) {
     const def = mob.def;
     const canonicalMobId = mob.mobId || def.id;
-    const canonicalDef = GameRegistry.mobs[canonicalMobId] || def;
+    const canonicalDef = MOBS[canonicalMobId] || GameRegistry.mobs[canonicalMobId] || def;
+    const isBoss = !!(canonicalDef.isBoss || canonicalDef.isWorldBoss || isFixedBossMobId(canonicalMobId));
     const resolvedSpritePath = canonicalDef.spritePath || def.spritePath;
-    const resolvedSpriteId = canonicalDef.customSpriteId || def.customSpriteId || (resolvedSpritePath ? `tibia_path_${canonicalMobId}` : undefined);
+    const fallbackSpriteId = isBoss
+      ? canonicalDef.customSpriteId
+      : canonicalDef.customSpriteId || def.customSpriteId;
+    const spriteId = ensureMobSpriteRegistered(
+      canonicalMobId,
+      canonicalDef.name,
+      fallbackSpriteId,
+      resolvedSpritePath
+    );
 
     // Se o mob possui sprite real do Tibia (spritePath ou customSpriteId), ignora 100% o fallback procedural
-    if (!ignoreCustomSprite && (resolvedSpritePath || resolvedSpriteId)) {
-      const spriteId = resolvedSpriteId!;
-      if (resolvedSpritePath && !SpriteManager.getInstance().getSprite(spriteId)) {
-        SpriteManager.getInstance().registerSprite(
-          {
-            id: spriteId,
-            name: canonicalDef.name,
-            category: 'mob',
-            type: 'single',
-            frameWidth: 32,
-            frameHeight: 32,
-            frameCount: 1,
-            columns: 1,
-            rows: 1,
-            fps: 6,
-            loop: true,
-            dataUrl: resolvedSpritePath,
-            isPreset: true,
-          },
-          false
-        );
-      }
+    if (!ignoreCustomSprite && spriteId) {
       ctx.save();
       ctx.imageSmoothingEnabled = false;
       SpriteManager.getInstance().drawSprite(

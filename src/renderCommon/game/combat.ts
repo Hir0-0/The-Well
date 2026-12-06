@@ -167,9 +167,22 @@ export class CombatManager {
   // Patch 5.3 Etapa 2: Escudo elemental gerado pela reação Cristalização (Terra)
   public playerElementalShieldHp: number = 0;
   public playerElementalShieldRemainingSec: number = 0;
+  private isProcessingPlayerDeath: boolean = false;
+  private lastPlayerDeathSec: number = -999;
 
   public setTarget(mobUid: string | null) {
     this.targetMobUid = mobUid;
+  }
+
+  public clearTransientVisuals(nowSec?: number) {
+    this.projectiles.length = 0;
+    this.sparks.length = 0;
+    this.targetMobUid = null;
+    if (nowSec === undefined) {
+      this.floatingTexts.length = 0;
+    } else {
+      this.floatingTexts = this.floatingTexts.filter((ft) => Math.abs(nowSec - ft.createdAt) < 0.15);
+    }
   }
 
   public spawnSparks(worldX: number, worldY: number, color: string, count: number, nowSec: number) {
@@ -1300,6 +1313,7 @@ export class CombatManager {
     this.onCombatJuice?.({ kind: 'reaction', intensity: 5.5, hitstopSec: 0.035, color: proj.color || '#f97316' });
     this.addFloatingText(cx, cy - 0.3, '🔥 EXPLOSÃO!', '#f97316', nowSec);
     for (const m of Array.from(mobManager.mobs.values())) {
+      if (!mobManager.mobs.has(m.uid)) continue;
       if ((m.wellId ?? null) !== (proj.wellId ?? null) || (m.dungeonFloor ?? 0) !== (proj.dungeonFloor ?? 0)) {
         continue;
       }
@@ -1309,14 +1323,18 @@ export class CombatManager {
           const elemRes = this.applyElementalHit(m, projEl, dmg, player, mobManager, nowSec, onLog, skillBonuses, world);
           hitDmg = elemRes.finalDamage;
         }
-        m.currentHp -= hitDmg;
+        if (m.def.id === 'training_dummy') {
+          m.currentHp = Math.max(1, m.currentHp - hitDmg);
+        } else {
+          m.currentHp -= hitDmg;
+        }
         m.hitFlashUntilSec = nowSec + 0.11;
         m.isAggro = true;
         this.setTarget(m.uid);
         this.registerCombatCombo(nowSec);
         this.applyLifesteal(player, hitDmg, nowSec);
         this.addFloatingText(m.renderX + 0.5, m.renderY - 0.3, `-${hitDmg}`, '#ef4444', nowSec);
-        if (m.currentHp <= 0) {
+        if (m.currentHp <= 0 && m.def.id !== 'training_dummy') {
           this.handleMobDeath(m, player, mobManager, nowSec, onLog, skillBonuses);
         }
       }
@@ -1862,6 +1880,11 @@ export class CombatManager {
     killerName: string,
     onLog: (msg: string, type: 'combat' | 'info' | 'death' | 'harvest') => void
   ) {
+    if ((slime as any)._deathProcessed) return;
+    (slime as any)._deathProcessed = true;
+    if (this.targetMobUid === slime.uid) {
+      this.targetMobUid = null;
+    }
     const items =
       slime.droppedPayload && slime.droppedPayload.length > 0
         ? slime.droppedPayload.map((it) => ({ ...it }))
@@ -1993,6 +2016,28 @@ export class CombatManager {
   }
 
   public handlePlayerDeath(
+    player: Player,
+    killerMob: MobInstance | null,
+    nowSec: number,
+    onLog: (msg: string, type: 'combat' | 'info' | 'death' | 'harvest') => void,
+    world?: WorldManager,
+    mobManager?: MobManager,
+    deathReason?: string
+  ) {
+    const deathClock = this.combatNowSec > 0 ? this.combatNowSec : nowSec;
+    if (this.isProcessingPlayerDeath || Math.abs(deathClock - this.lastPlayerDeathSec) < 0.25) {
+      return;
+    }
+    this.isProcessingPlayerDeath = true;
+    this.lastPlayerDeathSec = deathClock;
+    try {
+      this.handlePlayerDeathInner(player, killerMob, nowSec, onLog, world, mobManager, deathReason);
+    } finally {
+      this.isProcessingPlayerDeath = false;
+    }
+  }
+
+  private handlePlayerDeathInner(
     player: Player,
     killerMob: MobInstance | null,
     nowSec: number,

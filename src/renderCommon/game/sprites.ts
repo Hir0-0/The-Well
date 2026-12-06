@@ -222,14 +222,18 @@ export class SpriteManager {
     const img = this.imageCache.get(spriteId);
     if (!sp || !img || !img.complete || img.naturalWidth === 0) return false;
 
-    const totalFrames = Math.max(1, sp.frameCount || 1);
-    const cols = Math.max(1, sp.columns || totalFrames);
     const fw = Math.max(1, sp.frameWidth || img.naturalWidth);
     const fh = Math.max(1, sp.frameHeight || img.naturalHeight);
+    const inferredCols =
+      (sp.columns || 1) <= 1 && (sp.rows || 1) <= 1 && img.naturalWidth > fw && img.naturalHeight <= fh
+        ? Math.max(1, Math.floor(img.naturalWidth / fw))
+        : Math.max(1, sp.columns || sp.frameCount || 1);
+    const totalFrames = Math.max(inferredCols, sp.frameCount || 1);
+    const cols = inferredCols;
 
     let frameIdx = 0;
-    if (sp.type === 'sheet' && totalFrames > 1 && isAnimated) {
-      const rawIdx = Math.floor(gameTime * Math.max(1, sp.fps || 8));
+    if ((sp.type === 'sheet' || totalFrames > 1) && totalFrames > 1 && isAnimated) {
+      const rawIdx = Math.max(0, Math.floor(Math.max(0, gameTime) * Math.max(1, sp.fps || 8)));
       frameIdx = sp.loop ? rawIdx % totalFrames : Math.min(totalFrames - 1, rawIdx);
     }
 

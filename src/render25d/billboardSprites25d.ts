@@ -12,6 +12,10 @@ import { SpriteManager } from '../renderCommon/game/sprites';
 import { Model3DManager } from '../renderCommon/game/models3d';
 import { GameRegistry } from '../renderCommon/game/data/customRegistry';
 import { MOBS } from '../renderCommon/game/data/mobData';
+import {
+  ensureMobSpriteRegistered,
+  isFixedBossMobId,
+} from '../renderCommon/game/data/tibiaAssetsRegistry';
 import type { Player, Direction } from '../renderCommon/game/player';
 import type { MobInstance } from '../renderCommon/game/mobs';
 import type { MerchantNPC } from '../renderCommon/game/npcManager';
@@ -83,6 +87,12 @@ export function resolveNpcDir8(
   return vectorToDir8(0, 0, fallback);
 }
 
+export interface SpriteSlotTarget {
+  sprite: THREE.Sprite;
+  slotTex: THREE.Texture;
+  boundSourceKey?: string;
+}
+
 export function createPooledSpriteSlotTexture(): THREE.Texture {
   const tex = new THREE.Texture();
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -95,25 +105,46 @@ export function createPooledSpriteSlotTexture(): THREE.Texture {
 }
 
 export function applySpriteFrame(
-  slotTex: THREE.Texture,
-  atlasTex: THREE.Texture,
+  slot: SpriteSlotTarget,
+  image: HTMLImageElement | HTMLCanvasElement,
+  sourceKey: string,
   col: number,
   row: number,
   cols: number,
   rows: number,
   flipX: boolean = false
 ) {
-  if (slotTex.source !== atlasTex.source) {
-    slotTex.source = atlasTex.source;
-    slotTex.source.needsUpdate = true;
-    slotTex.needsUpdate = true;
+  if (slot.boundSourceKey !== sourceKey) {
+    // Em WebGL2 (Three.js r150+), gl.texStorage2D aloca dimensões imutáveis por THREE.Texture.
+    // Mutar slotTex.source entre spritesheets de dimensões diferentes (ex.: 1x1, 64x32, 96x32, 192x32)
+    // corrompe ou trava o textura na GPU. Criamos uma nova THREE.Texture apenas quando a origem muda.
+    const prevTex = slot.slotTex;
+    const freshTex = new THREE.Texture(image);
+    freshTex.colorSpace = THREE.SRGBColorSpace;
+    freshTex.magFilter = THREE.NearestFilter;
+    freshTex.minFilter = THREE.NearestFilter;
+    freshTex.wrapS = THREE.RepeatWrapping;
+    freshTex.wrapT = THREE.ClampToEdgeWrapping;
+    freshTex.generateMipmaps = false;
+    freshTex.needsUpdate = true;
+
+    slot.slotTex = freshTex;
+    slot.boundSourceKey = sourceKey;
+    const mat = slot.sprite.material as THREE.SpriteMaterial;
+    mat.map = freshTex;
+    mat.needsUpdate = true;
+    prevTex.dispose();
   }
+
+  const slotTex = slot.slotTex;
   const safeCols = Math.max(1, cols);
   const safeRows = Math.max(1, rows);
+  const safeCol = ((col % safeCols) + safeCols) % safeCols;
+  const safeRow = ((row % safeRows) + safeRows) % safeRows;
   const su = 1 / safeCols;
   const sv = 1 / safeRows;
-  const u0 = (col % safeCols) * su;
-  const v0 = 1 - ((row % safeRows) + 1) * sv;
+  const u0 = safeCol * su;
+  const v0 = 1 - (safeRow + 1) * sv;
 
   if (flipX) {
     slotTex.repeat.set(-su, sv);
@@ -137,7 +168,6 @@ interface HumanoidStyle {
 
 export class BillboardSpriteBank25D {
   private readonly atlasCache: Map<string, THREE.CanvasTexture> = new Map();
-  private readonly customTextureCache: Map<string, { dataUrl: string; tex: THREE.Texture }> = new Map();
   private readonly emptyTex: THREE.CanvasTexture;
 
   private readonly lootBagTex: THREE.CanvasTexture;
@@ -173,9 +203,10 @@ export class BillboardSpriteBank25D {
   }
 
   public bindCustomOrProcedural(
-    slotTex: THREE.Texture,
+    slot: SpriteSlotTarget,
     customSpriteId: string | undefined,
-    fallbackAtlas: THREE.Texture,
+    fallbackAtlas: THREE.CanvasTexture | null,
+    fallbackSourceKey: string,
     fallbackCols: number,
     fallbackRows: number,
     dir8: Dir8,
@@ -186,43 +217,54 @@ export class BillboardSpriteBank25D {
       const sp = SpriteManager.getInstance().getSprite(customSpriteId);
       const img = SpriteManager.getInstance().getImage(customSpriteId);
       if (sp && img && img.complete && img.naturalWidth > 0) {
-        let entry = this.customTextureCache.get(customSpriteId);
-        if (!entry || entry.dataUrl !== sp.dataUrl) {
-          if (entry) entry.tex.dispose();
-          const cTex = new THREE.Texture(img);
-          cTex.colorSpace = THREE.SRGBColorSpace;
-          cTex.magFilter = THREE.NearestFilter;
-          cTex.minFilter = THREE.NearestFilter;
-          cTex.generateMipmaps = false;
-          cTex.needsUpdate = true;
-          entry = { dataUrl: sp.dataUrl, tex: cTex };
-          this.customTextureCache.set(customSpriteId, entry);
-        }
-
-        const cols = Math.max(1, sp.columns || sp.frameCount || 1);
+        const fw = Math.max(1, sp.frameWidth || 32);
+        const fh = Math.max(1, sp.frameHeight || 32);
         const rows = Math.max(1, sp.rows || 1);
-        const totalInRow = rows >= 8 ? cols : Math.max(1, sp.frameCount || cols);
-        const step = isMoving ? Math.floor(gameTime * Math.max(2, sp.fps || 8)) % totalInRow : 0;
+        const cols =
+          (sp.columns || 1) <= 1 && rows <= 1 && img.naturalWidth > fw && img.naturalHeight <= fh
+            ? Math.max(1, Math.floor(img.naturalWidth / fw))
+            : Math.max(1, sp.columns || sp.frameCount || 1);
+        const totalInRow = rows >= 8 ? cols : Math.max(cols, sp.frameCount || cols);
+        const step = isMoving
+          ? Math.max(0, Math.floor(Math.max(0, gameTime) * Math.max(2, sp.fps || 8))) % totalInRow
+          : 0;
+        const sourceKey = `custom:${customSpriteId}:${img.naturalWidth}x${img.naturalHeight}:${sp.dataUrl}`;
 
         if (rows >= 8) {
-          applySpriteFrame(slotTex, entry.tex, step, dir8, cols, rows, false);
+          applySpriteFrame(slot, img, sourceKey, step, dir8, cols, rows, false);
         } else {
           // Spritesheet horizontal de 1 linha: espelha para Oeste (NW, W, SW)
           const flipX = dir8 === 5 || dir8 === 6 || dir8 === 7;
           const col = step % cols;
           const row = Math.floor(step / cols) % rows;
-          applySpriteFrame(slotTex, entry.tex, col, row, cols, rows, flipX);
+          applySpriteFrame(slot, img, sourceKey, col, row, cols, rows, flipX);
         }
         return true;
       }
+      // Se existe sprite do Tibia aguardando download e não há fallback procedural desejado,
+      // retorna false sem fazer upload de textura 1x1 vazia.
+      if (!fallbackAtlas) {
+        return false;
+      }
     }
 
-    const walkCol = isMoving ? 1 + (Math.floor(gameTime * 8) % 2) : 0;
-    applySpriteFrame(slotTex, fallbackAtlas, walkCol, dir8, fallbackCols, fallbackRows, false);
-    return false;
+    if (!fallbackAtlas) return false;
+
+    const walkCol = isMoving ? 1 + (Math.max(0, Math.floor(Math.max(0, gameTime) * 8)) % 2) : 0;
+    applySpriteFrame(
+      slot,
+      fallbackAtlas.image as HTMLCanvasElement,
+      fallbackSourceKey,
+      walkCol,
+      dir8,
+      fallbackCols,
+      fallbackRows,
+      false
+    );
+    return true;
   }
 
-  public bindPlayer(slotTex: THREE.Texture, player: Player, dir8: Dir8, gameTime: number) {
+  public bindPlayer(slot: SpriteSlotTarget, player: Player, dir8: Dir8, gameTime: number): boolean {
     const overrideId =
       Model3DManager.getInstance().getSprite2DOverride('sprite_player') ||
       GameRegistry.playerSpriteId ||
@@ -230,8 +272,7 @@ export class BillboardSpriteBank25D {
 
     if (overrideId) {
       // Ignora completamente o fallback procedural quando existe sprite do Tibia/customizado
-      this.bindCustomOrProcedural(slotTex, overrideId, this.emptyTex, 1, 1, dir8, player.isMoving, gameTime);
-      return;
+      return this.bindCustomOrProcedural(slot, overrideId, null, '', 1, 1, dir8, player.isMoving, gameTime);
     }
 
     const hasArmor = player.equipment.armor?.itemId === 'iron_chestplate';
@@ -250,10 +291,10 @@ export class BillboardSpriteBank25D {
       this.atlasCache.set(key, atlas);
     }
 
-    this.bindCustomOrProcedural(slotTex, undefined, atlas, 3, 8, dir8, player.isMoving, gameTime);
+    return this.bindCustomOrProcedural(slot, undefined, atlas, `atlas:${key}`, 3, 8, dir8, player.isMoving, gameTime);
   }
 
-  public bindPlayerLateral(slotTex: THREE.Texture, player: Player, gameTime: number) {
+  public bindPlayerLateral(slot: SpriteSlotTarget, player: Player, gameTime: number): boolean {
     const overrideId =
       Model3DManager.getInstance().getSprite2DOverride('sprite_player') ||
       GameRegistry.playerSpriteId ||
@@ -264,32 +305,27 @@ export class BillboardSpriteBank25D {
       const sp = SpriteManager.getInstance().getSprite(overrideId);
       const img = SpriteManager.getInstance().getImage(overrideId);
       if (sp && img && img.complete && img.naturalWidth > 0) {
-        let entry = this.customTextureCache.get(overrideId);
-        if (!entry || entry.dataUrl !== sp.dataUrl) {
-          if (entry) entry.tex.dispose();
-          const cTex = new THREE.Texture(img);
-          cTex.colorSpace = THREE.SRGBColorSpace;
-          cTex.magFilter = THREE.NearestFilter;
-          cTex.minFilter = THREE.NearestFilter;
-          cTex.generateMipmaps = false;
-          cTex.needsUpdate = true;
-          entry = { dataUrl: sp.dataUrl, tex: cTex };
-          this.customTextureCache.set(overrideId, entry);
-        }
-        const cols = Math.max(1, sp.columns || sp.frameCount || 1);
+        const fw = Math.max(1, sp.frameWidth || 32);
+        const fh = Math.max(1, sp.frameHeight || 32);
         const rows = Math.max(1, sp.rows || 1);
-        const totalInRow = rows >= 8 ? cols : Math.max(1, sp.frameCount || cols);
-        const step = player.isMoving ? Math.floor(gameTime * Math.max(2, sp.fps || 8)) % totalInRow : 0;
+        const cols =
+          (sp.columns || 1) <= 1 && rows <= 1 && img.naturalWidth > fw && img.naturalHeight <= fh
+            ? Math.max(1, Math.floor(img.naturalWidth / fw))
+            : Math.max(1, sp.columns || sp.frameCount || 1);
+        const totalInRow = rows >= 8 ? cols : Math.max(cols, sp.frameCount || cols);
+        const step = player.isMoving
+          ? Math.max(0, Math.floor(Math.max(0, gameTime) * Math.max(2, sp.fps || 8))) % totalInRow
+          : 0;
+        const sourceKey = `custom:${overrideId}:${img.naturalWidth}x${img.naturalHeight}:${sp.dataUrl}`;
         if (rows >= 8) {
-          applySpriteFrame(slotTex, entry.tex, step, 2, cols, rows, flipX);
+          applySpriteFrame(slot, img, sourceKey, step, 2, cols, rows, flipX);
         } else {
-          applySpriteFrame(slotTex, entry.tex, step % cols, Math.floor(step / cols) % rows, cols, rows, flipX);
+          applySpriteFrame(slot, img, sourceKey, step % cols, Math.floor(step / cols) % rows, cols, rows, flipX);
         }
-        return;
+        return true;
       }
-      // Aguarda carregamento da sprite 32x32 do Tibia sem sobrepor ou piscar fallback procedural
-      applySpriteFrame(slotTex, this.emptyTex, 0, 0, 1, 1, false);
-      return;
+      // Aguarda carregamento da sprite 32x32 do Tibia sem fazer upload de 1x1 ou piscar fallback procedural
+      return false;
     }
 
     const hasArmor = player.equipment.armor?.itemId === 'iron_chestplate';
@@ -308,11 +344,12 @@ export class BillboardSpriteBank25D {
       this.atlasCache.set(key, atlas);
     }
 
-    const walkCol = player.isMoving ? 1 + (Math.floor(gameTime * 8) % 2) : 0;
-    applySpriteFrame(slotTex, atlas, walkCol, 2, 3, 8, flipX);
+    const walkCol = player.isMoving ? 1 + (Math.max(0, Math.floor(Math.max(0, gameTime) * 8)) % 2) : 0;
+    applySpriteFrame(slot, atlas.image as HTMLCanvasElement, `atlas:${key}`, walkCol, 2, 3, 8, flipX);
+    return true;
   }
 
-  public bindMerchant(slotTex: THREE.Texture, npc: MerchantNPC, dir8: Dir8, gameTime: number) {
+  public bindMerchant(slot: SpriteSlotTarget, npc: MerchantNPC, dir8: Dir8, gameTime: number) {
     const key = `merchant_${npc.role}_${npc.color}_${npc.secondaryColor}`;
     let atlas = this.atlasCache.get(key);
     if (!atlas) {
@@ -340,9 +377,10 @@ export class BillboardSpriteBank25D {
       GameRegistry.npcSprites[npc.id];
 
     this.bindCustomOrProcedural(
-      slotTex,
+      slot,
       overrideId,
       atlas,
+      `atlas:${key}`,
       3,
       8,
       dir8,
@@ -351,7 +389,7 @@ export class BillboardSpriteBank25D {
     );
   }
 
-  public bindAmbientNpc(slotTex: THREE.Texture, npc: AmbientNpc, dir8: Dir8, gameTime: number) {
+  public bindAmbientNpc(slot: SpriteSlotTarget, npc: AmbientNpc, dir8: Dir8, gameTime: number) {
     const key = `amb_${npc.role}_${npc.primaryColor}_${npc.secondaryColor}`;
     let atlas = this.atlasCache.get(key);
     if (!atlas) {
@@ -391,10 +429,10 @@ export class BillboardSpriteBank25D {
       m3d.getSprite2DOverride(npc.id) ||
       GameRegistry.npcSprites[npc.id] ||
       GameRegistry.npcSprites[`ambient_${npc.role}`];
-    this.bindCustomOrProcedural(slotTex, customId, atlas, 3, 8, dir8, npc.isMoving, gameTime);
+    this.bindCustomOrProcedural(slot, customId, atlas, `atlas:${key}`, 3, 8, dir8, npc.isMoving, gameTime);
   }
 
-  public bindFactionEnvoy(slotTex: THREE.Texture, envoy: DiegeticFactionEnvoy, dir8: Dir8, gameTime: number) {
+  public bindFactionEnvoy(slot: SpriteSlotTarget, envoy: DiegeticFactionEnvoy, dir8: Dir8, gameTime: number) {
     const key = `envoy_${envoy.id}_${envoy.color}_${envoy.secondaryColor}`;
     let atlas = this.atlasCache.get(key);
     if (!atlas) {
@@ -412,10 +450,10 @@ export class BillboardSpriteBank25D {
     const customId =
       Model3DManager.getInstance().getSprite2DOverride(envoy.id) ||
       GameRegistry.npcSprites[envoy.id];
-    this.bindCustomOrProcedural(slotTex, customId, atlas, 3, 8, dir8, false, gameTime);
+    this.bindCustomOrProcedural(slot, customId, atlas, `atlas:${key}`, 3, 8, dir8, false, gameTime);
   }
 
-  public bindMercenary(slotTex: THREE.Texture, merc: MercenaryState, dir8: Dir8, gameTime: number) {
+  public bindMercenary(slot: SpriteSlotTarget, merc: MercenaryState, dir8: Dir8, gameTime: number) {
     const key = `merc_${merc.def.id}_${merc.def.color}_${merc.def.secondaryColor}`;
     let atlas = this.atlasCache.get(key);
     if (!atlas) {
@@ -433,82 +471,70 @@ export class BillboardSpriteBank25D {
     const customId =
       Model3DManager.getInstance().getSprite2DOverride(merc.def.id) ||
       GameRegistry.npcSprites[merc.def.id];
-    this.bindCustomOrProcedural(slotTex, customId, atlas, 3, 8, dir8, merc.isMoving, gameTime);
+    this.bindCustomOrProcedural(slot, customId, atlas, `atlas:${key}`, 3, 8, dir8, merc.isMoving, gameTime);
   }
 
-  public bindMob(slotTex: THREE.Texture, mob: MobInstance, dir8: Dir8, gameTime: number) {
+  public bindMob(slot: SpriteSlotTarget, mob: MobInstance, dir8: Dir8, gameTime: number): boolean {
     const canonicalId = mob.mobId || mob.def.id;
-    const canonicalDef = GameRegistry.mobs[canonicalId] || MOBS[canonicalId] || mob.def;
+    const canonicalDef = MOBS[canonicalId] || GameRegistry.mobs[canonicalId] || mob.def;
+    const isBoss = !!(canonicalDef.isBoss || canonicalDef.isWorldBoss || isFixedBossMobId(canonicalId));
     const spritePath = canonicalDef.spritePath || mob.def.spritePath;
-    const customId =
-      Model3DManager.getInstance().getSprite2DOverride(`mob_${canonicalId}`) ||
-      canonicalDef.customSpriteId ||
-      mob.def.customSpriteId ||
-      (spritePath ? `tibia_path_${canonicalId}` : undefined);
+
+    // Bosses possuem sprite 100% fixa e imutável; mobs comuns usam mapeamento determinístico por canonicalId.
+    const editorOverride = isBoss
+      ? undefined
+      : Model3DManager.getInstance().getSprite2DOverride(`mob_${canonicalId}`);
+    const resolvedId =
+      editorOverride ||
+      ensureMobSpriteRegistered(
+        canonicalId,
+        canonicalDef.name,
+        isBoss ? canonicalDef.customSpriteId : canonicalDef.customSpriteId || mob.def.customSpriteId,
+        spritePath
+      );
 
     const isAnimated =
       mob.isMoving || canonicalId === 'green_slime' || canonicalId === 'loot_slime' || canonicalId === 'tibia_slime';
 
-    if (spritePath || customId) {
+    if (resolvedId) {
       // Se existe sprite do Tibia (spritePath/customSpriteId), ignora 100% o fallback procedural
-      const resolvedId = customId!;
-      if (spritePath && !SpriteManager.getInstance().getSprite(resolvedId)) {
-        SpriteManager.getInstance().registerSprite(
-          {
-            id: resolvedId,
-            name: canonicalDef.name,
-            category: 'mob',
-            type: 'single',
-            frameWidth: 32,
-            frameHeight: 32,
-            frameCount: 1,
-            columns: 1,
-            rows: 1,
-            fps: 6,
-            loop: true,
-            dataUrl: spritePath,
-            isPreset: true,
-          },
-          false
-        );
-      }
-      this.bindCustomOrProcedural(slotTex, resolvedId, this.emptyTex, 1, 1, dir8, isAnimated, gameTime);
-      return;
+      return this.bindCustomOrProcedural(slot, resolvedId, null, '', 1, 1, dir8, isAnimated, gameTime);
     }
 
-    // Fallback procedural APENAS se o mob não possuir spritePath nem customSpriteId
-    const key = `mob_${canonicalId}_${canonicalDef.spriteColor || '#ef4444'}_${canonicalDef.isBoss ? 'boss' : 'n'}`;
+    // Fallback procedural APENAS se o mob não possuir spritePath nem customSpriteId (mods sem PNG)
+    const key = `mob_${canonicalId}_${canonicalDef.spriteColor || '#ef4444'}_${isBoss ? 'boss' : 'n'}`;
     let atlas = this.atlasCache.get(key);
     if (!atlas) {
       atlas = this.buildMobAtlas(mob);
       this.atlasCache.set(key, atlas);
     }
 
-    this.bindCustomOrProcedural(slotTex, undefined, atlas, 3, 8, dir8, isAnimated, gameTime);
+    return this.bindCustomOrProcedural(slot, undefined, atlas, `atlas:${key}`, 3, 8, dir8, isAnimated, gameTime);
   }
 
-  public bindLoot(slotTex: THREE.Texture, isCorpse: boolean, isRare: boolean, gameTime: number = 0) {
+  public bindLoot(slot: SpriteSlotTarget, isCorpse: boolean, isRare: boolean, gameTime: number = 0) {
     const tex = isCorpse ? this.lootCorpseTex : isRare ? this.lootRareTex : this.lootBagTex;
     const slotKey = isCorpse ? 'loot_corpse' : isRare ? 'loot_rare' : 'loot_bag';
     const customId = Model3DManager.getInstance().getSprite2DOverride(slotKey);
     if (customId) {
-      this.bindCustomOrProcedural(slotTex, customId, tex, 1, 1, 0, true, gameTime);
+      this.bindCustomOrProcedural(slot, customId, tex, `loot:${slotKey}`, 1, 1, 0, true, gameTime);
       return;
     }
-    applySpriteFrame(slotTex, tex, 0, 0, 1, 1, false);
+    applySpriteFrame(slot, tex.image as HTMLCanvasElement, `loot:${slotKey}`, 0, 0, 1, 1, false);
   }
 
-  public bindProjectile(slotTex: THREE.Texture, proj: CombatProjectile, progress: number) {
+  public bindProjectile(slot: SpriteSlotTarget, proj: CombatProjectile, progress: number) {
     const tex = this.projectileTextures[proj.kind] || this.projectileTextures.spark;
+    const projKey = `proj:${proj.kind}`;
     const customId = Model3DManager.getInstance().getSprite2DOverride(`proj_${proj.kind}`);
     const dx = proj.targetX - proj.startX;
     if (customId) {
       const dir8: Dir8 = dx < -0.05 ? 6 : 2;
-      this.bindCustomOrProcedural(slotTex, customId, tex, 4, 1, dir8, true, progress * 1.2);
+      this.bindCustomOrProcedural(slot, customId, tex, projKey, 4, 1, dir8, true, progress * 1.2);
       return;
     }
-    const frame = Math.min(3, Math.floor(progress * 4));
-    applySpriteFrame(slotTex, tex, frame, 0, 4, 1, dx < -0.05);
+    const frame = Math.min(3, Math.max(0, Math.floor(progress * 4)));
+    applySpriteFrame(slot, tex.image as HTMLCanvasElement, projKey, frame, 0, 4, 1, dx < -0.05);
   }
 
   private buildHumanoidAtlas(style: HumanoidStyle): THREE.CanvasTexture {
@@ -903,8 +929,7 @@ export class BillboardSpriteBank25D {
   public dispose() {
     for (const tex of this.atlasCache.values()) tex.dispose();
     this.atlasCache.clear();
-    for (const entry of this.customTextureCache.values()) entry.tex.dispose();
-    this.customTextureCache.clear();
+    this.emptyTex.dispose();
     this.lootBagTex.dispose();
     this.lootCorpseTex.dispose();
     this.lootRareTex.dispose();

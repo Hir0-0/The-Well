@@ -7,6 +7,7 @@
 
 import { MOBS, MobDefinition, DUNGEON_ARENA_BOSS_BY_BLOCK } from './data/mobData';
 import { GameRegistry } from './data/customRegistry';
+import { resolveCanonicalMobSpriteMeta } from './data/tibiaAssetsRegistry';
 import {
   TIBIA_RANGED_MOB_IDS,
   TIBIA_FLYER_MOB_IDS,
@@ -252,7 +253,16 @@ export class MobManager {
     if (!def) return null;
 
     const uid = `mob_${this.nextUid++}`;
-    const mobDef: MobDefinition = { ...def };
+    const canonicalMeta = resolveCanonicalMobSpriteMeta(mobId);
+    const mobDef: MobDefinition = {
+      ...def,
+      ...(canonicalMeta
+        ? {
+            customSpriteId: canonicalMeta.spriteId,
+            spritePath: canonicalMeta.url,
+          }
+        : {}),
+    };
     if (opts?.isLootSlime && opts?.ownerName) {
       mobDef.name = `Loot Slime (${opts.ownerName})`;
     }
@@ -278,7 +288,7 @@ export class MobManager {
       currentHp: opts?.currentHp ?? mobDef.maxHp,
       lastAttackSec: -999,
       isAggro: mobDef.isBoss ? false : !!mobDef.isAggressive,
-      walkCycleTimer: Math.random() * 10,
+      walkCycleTimer: 0,
       bossPhase: mobDef.isBoss ? 1 : undefined,
       behaviorState: 'wandering',
       isOffspring: opts?.isOffspring,

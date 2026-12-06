@@ -138,7 +138,7 @@ export const TIBIA_MOB_SPRITE_META = {
   wild_boar: makeMobMeta('wild_boar', 3, 6),
   red_fox: makeMobMeta('red_fox', 3, 7),
   forest_squirrel: makeMobMeta('forest_squirrel', 3, 7),
-  meadow_pheasant: makeMobMeta('meadow_pheasant', 2, 7),
+  meadow_pheasant: makeMobMeta('meadow_pheasant', 3, 6),
   prairie_bison: makeMobMeta('prairie_bison', 3, 5),
   dire_owl: makeMobMeta('dire_owl', 3, 6),
   honey_badger: makeMobMeta('honey_badger', 3, 6),
@@ -156,8 +156,8 @@ export const TIBIA_MOB_SPRITE_META = {
   sand_scorpion: makeMobMeta('sand_scorpion', 3, 7),
   desert_fennec: makeMobMeta('desert_fennec', 3, 7),
   dune_lizard: makeMobMeta('dune_lizard', 3, 6),
-  swamp_frog: makeMobMeta('swamp_frog', 6, 6),
-  marsh_heron: makeMobMeta('marsh_heron', 2, 6),
+  swamp_frog: makeMobMeta('swamp_frog', 5, 6),
+  marsh_heron: makeMobMeta('marsh_heron', 3, 6),
   swamp_croc: makeMobMeta('swamp_croc', 3, 6),
   bog_turtle: makeMobMeta('bog_turtle', 3, 5),
   moss_beetle: makeMobMeta('moss_beetle', 3, 6),
@@ -558,3 +558,103 @@ export function registerTibiaSprites(): void {
     );
   }
 }
+
+/**
+ * Mapa imutável e determinístico de sprites exclusivas de todos os Bosses (Regionais, World Boss e Arena do Poço).
+ * Cada Boss possui um spriteId único e fixo que nunca pode ser alterado por aleatoriedade ou overrides em cache.
+ */
+export const BOSS_FIXED_SPRITE_META: Readonly<Record<string, TibiaMobSpriteMeta>> = Object.freeze({
+  boss_crypt_lich: TIBIA_MOB_SPRITE_META.boss_crypt_lich,
+  boss_frost_giant: TIBIA_MOB_SPRITE_META.boss_frost_giant,
+  boss_sand_leviathan: TIBIA_MOB_SPRITE_META.boss_sand_leviathan,
+  boss_swamp_hydra: TIBIA_MOB_SPRITE_META.boss_swamp_hydra,
+  world_boss_ignis: TIBIA_MOB_SPRITE_META.world_boss_ignis,
+  boss_poco_verde: TIBIA_MOB_SPRITE_META.boss_poco_verde,
+  boss_poco_deserto: TIBIA_MOB_SPRITE_META.boss_poco_deserto,
+  boss_poco_pantano: TIBIA_MOB_SPRITE_META.boss_poco_pantano,
+  boss_poco_tundra: TIBIA_MOB_SPRITE_META.boss_poco_tundra,
+  boss_poco_cripta: TIBIA_MOB_SPRITE_META.boss_poco_cripta,
+  boss_poco_vulcao: TIBIA_MOB_SPRITE_META.boss_poco_vulcao,
+  boss_poco_cristal: TIBIA_MOB_SPRITE_META.boss_poco_cristal,
+  boss_poco_ruinas: TIBIA_MOB_SPRITE_META.boss_poco_ruinas,
+  boss_poco_rubi: TIBIA_MOB_SPRITE_META.boss_poco_rubi,
+  boss_poco_coracao: TIBIA_MOB_SPRITE_META.boss_poco_coracao,
+});
+
+export function isFixedBossMobId(mobId: string): boolean {
+  return Object.prototype.hasOwnProperty.call(BOSS_FIXED_SPRITE_META, mobId);
+}
+
+/**
+ * Resolve de forma 100% determinística a metadata de sprite para qualquer mob ou boss a partir do `mobId`.
+ * Bosses sempre retornam sua entrada fixa e imutável em BOSS_FIXED_SPRITE_META.
+ */
+export function resolveCanonicalMobSpriteMeta(mobId: string): TibiaMobSpriteMeta | undefined {
+  if (isFixedBossMobId(mobId)) {
+    return BOSS_FIXED_SPRITE_META[mobId];
+  }
+  const table = TIBIA_MOB_SPRITE_META as Record<string, TibiaMobSpriteMeta>;
+  return table[mobId];
+}
+
+/**
+ * Garante que a sprite determinística de um mob/boss esteja registrada no SpriteManager com
+ * as dimensões e colunas corretas da spritesheet, evitando registro acidental como `single` (1 coluna).
+ */
+export function ensureMobSpriteRegistered(
+  mobId: string,
+  mobName: string,
+  fallbackSpriteId?: string,
+  fallbackSpritePath?: string
+): string | undefined {
+  registerTibiaSprites();
+  const manager = SpriteManager.getInstance();
+  const canonicalMeta = resolveCanonicalMobSpriteMeta(mobId);
+  if (canonicalMeta) {
+    if (!manager.getSprite(canonicalMeta.spriteId)) {
+      manager.registerSprite(
+        {
+          id: canonicalMeta.spriteId,
+          name: canonicalMeta.label,
+          category: 'mob',
+          type: canonicalMeta.frameCount > 1 ? 'sheet' : 'single',
+          frameWidth: canonicalMeta.frameWidth,
+          frameHeight: canonicalMeta.frameHeight,
+          frameCount: canonicalMeta.frameCount,
+          columns: canonicalMeta.columns,
+          rows: canonicalMeta.rows,
+          fps: canonicalMeta.fps,
+          loop: true,
+          dataUrl: canonicalMeta.url,
+          isPreset: true,
+        },
+        false
+      );
+    }
+    return canonicalMeta.spriteId;
+  }
+
+  const resolvedId = fallbackSpriteId || (fallbackSpritePath ? `tibia_path_${mobId}` : undefined);
+  if (resolvedId && fallbackSpritePath && !manager.getSprite(resolvedId)) {
+    manager.registerSprite(
+      {
+        id: resolvedId,
+        name: mobName,
+        category: 'mob',
+        type: 'sheet',
+        frameWidth: 32,
+        frameHeight: 32,
+        frameCount: 1,
+        columns: 1,
+        rows: 1,
+        fps: 6,
+        loop: true,
+        dataUrl: fallbackSpritePath,
+        isPreset: true,
+      },
+      false
+    );
+  }
+  return resolvedId;
+}
+

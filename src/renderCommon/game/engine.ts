@@ -367,6 +367,7 @@ export class GameEngine {
   private diegeticModalNonce: number = 0;
   public buildingPreview: { tileX: number; tileY: number; isValid: boolean; structureType: string; isDemolish?: boolean } | null = null;
   private lastChunkKey: string = '';
+  private lastDimensionKey: string = '';
 
   public skillManager: SkillManager = new SkillManager();
   public skillTree: SkillTree8x8Manager = new SkillTree8x8Manager();
@@ -1051,6 +1052,8 @@ export class GameEngine {
 
   public destroy() {
     this.stop();
+    this.combatManager.clearTransientVisuals();
+    this.mobManager.parabolicProjectiles.length = 0;
     try {
       this.renderer.dispose?.();
     } catch (err) {
@@ -1193,6 +1196,17 @@ export class GameEngine {
     const effectiveLighting = this.getEffectiveLighting();
     const isNight = effectiveLighting.isNight;
     const weatherSnap = this.weatherManager.getSnapshot(this.player.z, this.worldEventManager.isBlizzardActive);
+
+    const currentDimensionKey = `${this.player.activeWellId ?? 'overworld'}:${this.player.dungeonFloor ?? 0}`;
+    if (this.lastDimensionKey !== '' && this.lastDimensionKey !== currentDimensionKey) {
+      this.combatManager.clearTransientVisuals(this.worldTimeSec);
+      this.mobManager.parabolicProjectiles.length = 0;
+      this.buildingPreview = null;
+      if ((this.player.dungeonFloor ?? 0) === 0) {
+        this.isGrappleMode = false;
+      }
+    }
+    this.lastDimensionKey = currentDimensionKey;
 
     this.renderer.updateCamera(this.player, dt);
 

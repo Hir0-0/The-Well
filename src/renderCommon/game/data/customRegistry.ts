@@ -17,7 +17,12 @@ import {
   TIBIA_COMMODITY_PRICES,
   TIBIA_DUNGEON_COMMODITY_IDS,
 } from './tibiaData';
-import { registerTibiaSprites, getTibiaTerrainSpriteId } from './tibiaAssetsRegistry';
+import {
+  registerTibiaSprites,
+  getTibiaTerrainSpriteId,
+  resolveCanonicalMobSpriteMeta,
+  isFixedBossMobId,
+} from './tibiaAssetsRegistry';
 import {
   DEFAULT_WFC_RULESETS,
   DEFAULT_WFC_HIERARCHY_CONFIG,
@@ -257,7 +262,16 @@ export class GameRegistry {
 
   // Registra ou atualiza um Mob
   public static saveMob(mob: MobDefinition) {
-    this.mobs[mob.id] = mob;
+    const fixedMeta = isFixedBossMobId(mob.id) ? resolveCanonicalMobSpriteMeta(mob.id) : undefined;
+    if (fixedMeta) {
+      this.mobs[mob.id] = {
+        ...mob,
+        customSpriteId: fixedMeta.spriteId,
+        spritePath: fixedMeta.url,
+      };
+    } else {
+      this.mobs[mob.id] = mob;
+    }
     this.persist();
   }
 
@@ -450,9 +464,21 @@ export class GameRegistry {
         const mergedMobs: Record<string, MobDefinition> = { ...MOBS, ...TIBIA_MOBS, ...parsed.mobs };
         for (const [id, def] of Object.entries(mergedMobs)) {
           const baseDef = MOBS[id] || TIBIA_MOBS[id];
-          if (baseDef) {
-            if (!def.customSpriteId && baseDef.customSpriteId) def.customSpriteId = baseDef.customSpriteId;
-            if (!def.spritePath && baseDef.spritePath) def.spritePath = baseDef.spritePath;
+          const canonicalMeta = resolveCanonicalMobSpriteMeta(id);
+          if (canonicalMeta) {
+            mergedMobs[id] = {
+              ...(baseDef || {}),
+              ...def,
+              customSpriteId: canonicalMeta.spriteId,
+              spritePath: canonicalMeta.url,
+            };
+          } else if (baseDef) {
+            mergedMobs[id] = {
+              ...baseDef,
+              ...def,
+              customSpriteId: def.customSpriteId || baseDef.customSpriteId,
+              spritePath: def.spritePath || baseDef.spritePath,
+            };
           }
         }
         this.mobs = mergedMobs;
@@ -595,7 +621,10 @@ export class GameRegistry {
       for (const [id, m] of Object.entries(data.mobs)) {
         if (!m.name) m.name = id;
         if (!m.maxHp) m.maxHp = 50;
-        this.mobs[id] = m;
+        const fixedMeta = isFixedBossMobId(id) ? resolveCanonicalMobSpriteMeta(id) : undefined;
+        this.mobs[id] = fixedMeta
+          ? { ...m, customSpriteId: fixedMeta.spriteId, spritePath: fixedMeta.url }
+          : m;
       }
     }
 

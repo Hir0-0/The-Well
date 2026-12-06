@@ -806,6 +806,15 @@ export class Terrain25DBuilder {
     const activeKeys = new Set<string>();
 
     if (wellSig !== this.lastAbyssSig) {
+      // Libera imediatamente setores GPU da dimensão/câmera anterior (Isométrica <-> Side-Scroll / troca de andar)
+      // para evitar vazamento de geometrias/materiais em VRAM durante transições.
+      const suffix = `,${wellSig}`;
+      for (const [k, entry] of Array.from(this.sectors.entries())) {
+        if (!k.endsWith(suffix)) {
+          this.disposeSector(entry);
+          this.sectors.delete(k);
+        }
+      }
       this.rebuildAbyssLayer(world);
       this.lastAbyssSig = wellSig;
     }
